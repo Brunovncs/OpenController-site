@@ -3,7 +3,7 @@
 -- Only the server's secret key (service_role) can read or write any of this: RLS is on with no
 -- policies, and anon/authenticated have no grants.
 --
--- Privacy: no IP, no cookie id, no full URL of the referrer is stored. `visitor` is a hash of
+-- Privacy: no IP, no cookie id, no full URL of the referrer is stored. Location stops at the city. `visitor` is a hash of
 -- (a salt for the day, IP, user agent) computed on the server; the salt is deleted the next day,
 -- so a hash can't be linked across days or back to anyone.
 
@@ -30,6 +30,10 @@ create table if not exists public.events (
   value double precision,
   props jsonb
 );
+-- Vercel's city guess for the IP and its center rounded to 0.1° (about 10 km), for the map.
+alter table public.events add column if not exists city text;
+alter table public.events add column if not exists lat real;
+alter table public.events add column if not exists lon real;
 create index if not exists events_at on public.events (at);
 create index if not exists events_type_at on public.events (type, at);
 create index if not exists events_visitor_at on public.events (visitor, at);
@@ -122,6 +126,14 @@ entries as (
 ),
 dl as (select distinct visitor from e where type = 'click' and name = 'download'),
 tst as (select distinct visitor from e where type = 'test'),
+-- One dot per city (or per country, for views from before cities were kept or without one).
+places as (
+  select v.country, v.city, avg(v.lat) as lat, avg(v.lon) as lon, count(distinct v.visitor) as visitors,
+    count(distinct dl.visitor) as downloaders, max(v.at) as last
+  from v left join dl using (visitor) where v.country is not null group by 1, 2
+),
+-- The last day whatever the period, for the "now" strip.
+day as (select * from events where type in ('view', 'click') and at >= now() - interval '2 days'),
 leaving as (
   select path, avg(value) as secs, avg((props->>'scroll')::numeric) as scroll
   from e where type = 'leave' group by path
@@ -166,8 +178,23 @@ select jsonb_build_object(
         from v group by 1) x using (h)),
   'recent', (select coalesce(jsonb_agg(s), '[]'::jsonb) from (
       select to_char(at at time zone p_tz, 'YYYY-MM-DD"T"HH24:MI') as at, path, coalesce(source, 'direct') as source,
-        ref_host, utm_campaign as campaign, country, device
+        ref_host, utm_campaign as campaign, country, city, device
       from v order by v.at desc limit 60) s),
+  'places', (select coalesce(jsonb_agg(s), '[]'::jsonb) from (
+      select country, city, round(lat::numeric, 1) as lat, round(lon::numeric, 1) as lon, visitors, downloaders,
+        floor(extract(epoch from now() - last) / 60)::int as mins
+      from places order by visitors desc limit 600) s),
+  'live', (select jsonb_build_object(
+      'now5', count(distinct visitor) filter (where type = 'view' and at >= now() - interval '5 minutes'),
+      'now30', count(distinct visitor) filter (where type = 'view' and at >= now() - interval '30 minutes'),
+      'hour', count(distinct visitor) filter (where type = 'view' and at >= now() - interval '1 hour'),
+      'today', count(distinct visitor) filter (where type = 'view' and at >= (date_trunc('day', now() at time zone p_tz) at time zone p_tz)),
+      'yesterday', count(distinct visitor) filter (where type = 'view' and at >= (date_trunc('day', now() at time zone p_tz) at time zone p_tz) - interval '1 day'
+        and at < now() - interval '1 day'),
+      'downloadsToday', count(*) filter (where type = 'click' and name = 'download' and at >= (date_trunc('day', now() at time zone p_tz) at time zone p_tz)),
+      'lastView', floor(extract(epoch from now() - max(at) filter (where type = 'view')) / 60)::int,
+      'lastDownload', floor(extract(epoch from now() - max(at) filter (where type = 'click' and name = 'download')) / 60)::int
+    ) from day),
   'sources', (select coalesce(jsonb_agg(s), '[]'::jsonb) from (
       select coalesce(en.source, 'direct') as source, count(*) as visitors,
         count(dl.visitor) as downloaders, count(tst.visitor) as testers

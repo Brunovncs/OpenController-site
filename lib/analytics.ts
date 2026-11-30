@@ -1,6 +1,6 @@
 /**
  * Anonymous visit statistics, server side. Nothing here identifies a person: no cookie id, no IP
- * and no full referrer URL is stored. A visitor is a hash of (today's salt, IP, user agent), and
+ * and no full referrer URL is stored. Location is only Vercel's city guess for the IP. A visitor is a hash of (today's salt, IP, user agent), and
  * the salt is deleted the next day (`day_salt()` in supabase/schema.sql), so the same person is a
  * different visitor tomorrow and the hash can't be traced back.
  */
@@ -121,9 +121,25 @@ export function parseUa(ua: string) {
   return { os, device, browser };
 }
 
+/** Vercel's guess of the city from the IP, and its center rounded to 0.1° (about 10 km): enough for a dot on a map. */
+function place(request: Request) {
+  const header = (name: string) => request.headers.get(`x-vercel-ip-${name}`);
+  const coord = (v: string | null, max: number) => {
+    const n = v ? Number(v) : NaN;
+    return Number.isFinite(n) && Math.abs(n) <= max ? Math.round(n * 10) / 10 : null;
+  };
+  let city: string | null = null;
+  try {
+    city = header("city") ? decodeURIComponent(header("city")!).slice(0, 80) : null;
+  } catch {}
+  const lat = coord(header("latitude"), 90);
+  const lon = coord(header("longitude"), 180);
+  return { city, lat: lon === null ? null : lat, lon: lat === null ? null : lon };
+}
+
 export function context(request: Request) {
   const ua = request.headers.get("user-agent") ?? "";
-  return { ...parseUa(ua), country: request.headers.get("x-vercel-ip-country")?.slice(0, 2) ?? null };
+  return { ...parseUa(ua), country: request.headers.get("x-vercel-ip-country")?.slice(0, 2) ?? null, ...place(request) };
 }
 
 /**

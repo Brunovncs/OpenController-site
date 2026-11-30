@@ -1,4 +1,7 @@
+import { AutoRefresh } from "@/components/admin/AutoRefresh";
 import { AdminActions } from "@/components/admin/Passkey";
+import { type Place, WorldMap } from "@/components/admin/WorldMap";
+import centroids from "@/data/country-centroids.json";
 import { requireAdmin } from "@/lib/admin";
 import { AI_SOURCES } from "@/lib/analytics";
 import { dbReady, rpc } from "@/lib/db";
@@ -11,7 +14,10 @@ type Stats = {
   unit: "hour" | "day";
   timeline: Bucket[];
   hours: { h: number; visitors: number; views: number }[];
-  recent: { at: string; path: string; source: string; ref_host: string | null; campaign: string | null; country: string | null; device: string | null }[];
+  recent: { at: string; path: string; source: string; ref_host: string | null; campaign: string | null; country: string | null; city?: string | null; device: string | null }[];
+  /** Missing until the schema.sql with cities is run; the map then falls back to countries. */
+  places?: { country: string; city: string | null; lat: number | null; lon: number | null; visitors: number; downloaders: number; mins: number | null }[];
+  live?: { now5: number; now30: number; hour: number; today: number; yesterday: number; downloadsToday: number; lastView: number | null; lastDownload: number | null };
   sources: { source: string; visitors: number; downloaders: number; testers: number }[];
   referrers: Row[];
   campaigns: Row[];
@@ -51,9 +57,13 @@ const country = (code: string) => {
   }
 };
 
-function Section({ title, note, children }: { title: string; note?: string; children: React.ReactNode }) {
+const where = (code: string | null, city?: string | null) => [city, code ? country(code) : null].filter(Boolean).join(", ") || "–";
+const ago = (m: number | null) => (m === null ? "–" : m < 1 ? "agora" : m < 60 ? `há ${m} min` : m < 1440 ? `há ${Math.floor(m / 60)} h` : `há ${Math.floor(m / 1440)} d`);
+const change = (now: number, before: number) => (before ? Math.round(((now - before) / before) * 100) : null);
+
+function Section({ id, title, note, children }: { id?: string; title: string; note?: string; children: React.ReactNode }) {
   return (
-    <section className="border-t border-line py-8">
+    <section id={id} className="scroll-mt-4 border-t border-line py-8">
       <h2 className="text-[18px] font-semibold tracking-tight">{title}</h2>
       {note ? <p className="mt-1 max-w-3xl text-[13px] text-faint">{note}</p> : null}
       <div className="mt-4">{children}</div>
@@ -103,13 +113,79 @@ function Table<T>({ rows, cols, bar, empty = "Nada ainda.", max = 15 }: { rows: 
   );
 }
 
-function Tile({ label, value, sub }: { label: string; value: string; sub?: string }) {
+/** `trend` compares with the period just before; `good` says which way is good news, if any. */
+function Tile({ label, value, sub, trend, good = "up" }: { label: string; value: string; sub?: string; trend?: [number, number]; good?: "up" | "down" | null }) {
+  const d = trend ? change(...trend) : null;
+  const tone = d === null || d === 0 || good === null ? "text-faint" : (d > 0) === (good === "up") ? "text-ok" : "text-warn";
   return (
     <div className="card p-4">
       <p className="text-[12.5px] text-faint">{label}</p>
-      <p className="mt-1 font-mono text-[26px] tabular-nums leading-none">{value}</p>
+      <p className="mt-1 flex items-baseline gap-2">
+        <span className="font-mono text-[26px] tabular-nums leading-none">{value}</span>
+        {d !== null ? (
+          <span className={`font-mono text-[12px] tabular-nums ${tone}`} title={`Período anterior: ${fmt.format(trend![1])}`}>
+            {d > 0 ? "▲" : d < 0 ? "▼" : "="} {Math.abs(d)}%
+          </span>
+        ) : null}
+      </p>
       {sub ? <p className="mt-1.5 text-[12px] text-muted">{sub}</p> : null}
     </div>
+  );
+}
+
+/** The few numbers worth a glance right now, whatever the period picked. */
+function Live({ live }: { live: NonNullable<Stats["live"]> }) {
+  const items: [string, React.ReactNode][] = [
+    ["na última hora", fmt.format(live.hour)],
+    ["hoje", <>{fmt.format(live.today)} <span className="text-faint">/ {fmt.format(live.yesterday)} ontem até agora</span></>],
+    ["downloads hoje", fmt.format(live.downloadsToday)],
+    ["último acesso", ago(live.lastView)],
+    ["último download", ago(live.lastDownload)],
+  ];
+  return (
+    <div className="card flex flex-wrap items-center gap-x-6 gap-y-2 px-4 py-3 text-[13px]">
+      <span className="flex items-center gap-2 font-medium">
+        <span className="relative flex size-2.5">
+          {live.now5 ? <span className="absolute inline-flex size-full rounded-full bg-ok opacity-75 motion-safe:animate-ping" /> : null}
+          <span className={`relative inline-flex size-2.5 rounded-full ${live.now5 ? "bg-ok" : "bg-faint"}`} />
+        </span>
+        <span className="font-mono tabular-nums">{fmt.format(live.now5)}</span> agora
+        <span className="font-normal text-faint">· {fmt.format(live.now30)} em 30 min</span>
+      </span>
+      {items.map(([label, value]) => (
+        <span key={label} className="text-muted">
+          {label} <span className="font-mono tabular-nums text-fg">{value}</span>
+        </span>
+      ))}
+    </div>
+  );
+}
+
+type Signal = { tone: "good" | "warn" | "info"; text: React.ReactNode; href?: string };
+
+const TONE = { warn: "bg-warn", good: "bg-ok", info: "bg-accent" };
+
+function Signals({ items }: { items: Signal[] }) {
+  if (!items.length) return <p className="text-[13px] text-faint">Nada fora do normal no período.</p>;
+  return (
+    <ul className="grid gap-2 md:grid-cols-2">
+      {items.map((s, i) => (
+        <li key={i} className="card flex items-start gap-3 px-4 py-3 text-[13px]">
+          <span className={`mt-[6px] size-2 shrink-0 rounded-full ${TONE[s.tone]}`} aria-hidden />
+          <span className="text-fg/90">
+            {s.text}
+            {s.href ? (
+              <>
+                {" "}
+                <a href={s.href} className="text-accent hover:underline">
+                  ver
+                </a>
+              </>
+            ) : null}
+          </span>
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -239,6 +315,76 @@ function Funnel({ title, steps, errors }: { title: string; steps: [string, numbe
 
 const sourceLabel = (s: string) => (AI_SOURCES.has(s) ? `${s} · IA` : s);
 
+/** The map's dots: a city where one was recorded, the country's center otherwise. */
+function places(stats: Stats): Place[] {
+  const rows = stats.places ?? stats.countries.map((c) => ({ country: c.key, city: null, lat: null, lon: null, visitors: c.visitors, downloaders: 0, mins: null }));
+  const centers: Record<string, number[]> = centroids;
+  return rows.flatMap((r) => {
+    const at = r.city && r.lat !== null && r.lon !== null ? [r.lat, r.lon] : centers[r.country];
+    if (!at) return [];
+    return [{ key: `${r.country}|${r.city ?? ""}`, name: where(r.country, r.city), lat: at[0], lon: at[1], visitors: r.visitors, downloaders: r.downloaders, mins: r.mins, approx: !r.city }];
+  });
+}
+
+/**
+ * What changed or needs a look, worded so it can be acted on: comparisons with the period just
+ * before (only when that one had enough visits to compare), and the open loose ends.
+ */
+function signals(stats: Stats, prev: Stats, release: string | null): Signal[] {
+  const out: Signal[] = [];
+  const t = stats.totals;
+  const p = prev.totals;
+
+  if (p.visitors >= 30) {
+    const d = change(t.visitors, p.visitors)!;
+    if (Math.abs(d) >= 15)
+      out.push({ tone: d > 0 ? "good" : "warn", text: `Visitantes ${d > 0 ? "subiram" : "caíram"} ${Math.abs(d)}% em relação ao período anterior (${fmt.format(t.visitors)} contra ${fmt.format(p.visitors)}).` });
+    const now = t.visitors ? (t.downloaders / t.visitors) * 100 : 0;
+    const before = (p.downloaders / p.visitors) * 100;
+    if (t.visitors >= 30 && Math.abs(now - before) >= 5)
+      out.push({ tone: now > before ? "good" : "warn", text: `Quem clica em baixar ${now > before ? "subiu" : "caiu"} de ${Math.round(before)}% para ${Math.round(now)}% dos visitantes.`, href: "#origens" });
+
+    const earlier = new Map(prev.sources.map((s) => [s.source, s.visitors]));
+    stats.sources
+      .filter((s) => s.visitors >= 10 && s.visitors - (earlier.get(s.source) ?? 0) >= 10 && s.visitors >= 2 * (earlier.get(s.source) ?? 0))
+      .slice(0, 2)
+      .forEach((s) => {
+        const b = earlier.get(s.source) ?? 0;
+        out.push({ tone: "good", text: b ? `${sourceLabel(s.source)} trouxe ${fmt.format(s.visitors)} visitantes, contra ${fmt.format(b)} antes.` : `${sourceLabel(s.source)} começou a mandar gente: ${fmt.format(s.visitors)} visitantes.`, href: "#origens" });
+      });
+
+    const seen = new Set(prev.countries.map((c) => c.key));
+    const fresh = stats.countries.filter((c) => c.key !== "?" && !seen.has(c.key)).slice(0, 4);
+    if (fresh.length) out.push({ tone: "info", text: `Primeiras visitas de ${fresh.map((c) => country(c.key)).join(", ")}.`, href: "#mapa" });
+  }
+
+  const empty = stats.searches.filter((s) => s.empty > 0);
+  if (empty.length)
+    out.push({ tone: "warn", text: `${fmt.format(empty.length)} ${empty.length === 1 ? "busca ficou" : "buscas ficaram"} sem resultado. A mais comum: “${empty[0].query}”.`, href: "#buscas" });
+
+  const unknown = stats.tests.filter((x) => x.name === "unknown");
+  if (unknown.length)
+    out.push({ tone: "info", text: `${fmt.format(unknown.length)} ${unknown.length === 1 ? "controle desconhecido testado" : "controles desconhecidos testados"} no site, candidatos ao app: ${unknown.slice(0, 2).map((u) => u.label).join("; ")}.`, href: "#controles" });
+
+  if (t.appReports) {
+    const latest = release ? stats.appReports.filter((r) => r.version === release).reduce((n, r) => n + Number(r.n), 0) : 0;
+    out.push({
+      tone: "warn",
+      text: `${fmt.format(t.appReports)} ${t.appReports === 1 ? "report do app" : "reports do app"} no período${release ? `, ${fmt.format(latest)} da versão atual (${release})` : ""}.`,
+      href: "#reports",
+    });
+  }
+
+  const failed = stats.funnels.filter((f) => /:(error|failed)$/.test(f.name)).reduce((n, f) => n + f.n, 0);
+  if (failed) out.push({ tone: "warn", text: `${fmt.format(failed)} ${failed === 1 ? "envio de formulário falhou" : "envios de formulário falharam"}.`, href: "#formularios" });
+
+  const asked = stats.bots.filter((b) => /-User$/.test(String(b.bot))).reduce((n, b) => n + Number(b.hits), 0);
+  if (asked) out.push({ tone: "info", text: `Assistentes de IA abriram páginas do site ${fmt.format(asked)} vezes para responder a alguém.`, href: "#robos" });
+
+  const order = { warn: 0, good: 1, info: 2 };
+  return out.sort((a, b) => order[a.tone] - order[b.tone]);
+}
+
 export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
   await requireAdmin();
   if (!dbReady()) return <p className="p-8">Banco de dados não configurado.</p>;
@@ -246,18 +392,25 @@ export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
   const days = RANGES.some((r) => String(r.days) === sp.d) ? Number(sp.d) : 30;
   const to = new Date();
   const from = new Date(to.getTime() - days * 86_400_000);
-  const [stats, release, stars] = await Promise.all([
+  const before = new Date(from.getTime() - days * 86_400_000);
+  const [stats, prev, release, stars] = await Promise.all([
     rpc<Stats>("admin_stats", { p_from: from.toISOString(), p_to: to.toISOString() }),
+    rpc<Stats>("admin_stats", { p_from: before.toISOString(), p_to: from.toISOString() }),
     getLatestRelease(),
     getStars(),
   ]);
   const t = stats.totals;
+  const pt = prev.totals;
+  const trend = pt.visitors >= 30;
+  const map = places(stats);
+  const cities = map.filter((p) => !p.approx);
 
   const funnelCount = (name: string, field: "n" | "visitors" = "visitors") => stats.funnels.filter((f) => f.name === name).reduce((s, f) => s + f[field], 0);
   const funnelErrors = (prefix: string) =>
     stats.funnels.filter((f) => f.name === `${prefix}:error` || f.name === `${prefix}:failed`).map((f) => [`${f.name.split(":")[1]} ${f.label ?? ""}`.trim(), f.n] as [string, number]);
   const clicksOf = (name: string) => stats.clicks.filter((c) => c.name === name);
-  const aiVisitors = stats.sources.filter((s) => AI_SOURCES.has(s.source)).reduce((n, s) => n + s.visitors, 0);
+  const aiOf = (s: Stats) => s.sources.filter((x) => AI_SOURCES.has(x.source)).reduce((n, x) => n + x.visitors, 0);
+  const aiVisitors = aiOf(stats);
   const unknownTests = stats.tests.filter((x) => x.name === "unknown");
 
   return (
@@ -266,11 +419,18 @@ export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
         <div>
           <h1 className="text-[22px] font-semibold tracking-tight">OpenController admin</h1>
           <p className="text-[12.5px] text-faint">
-            {release ? `v${release.version}` : ""} {stars !== null ? `· ${stars} estrelas` : ""} · horários de Brasília
+            {release ? `v${release.version}` : ""} {stars !== null ? `· ${stars} estrelas` : ""} · horários de Brasília · atualiza sozinho a cada minuto
           </p>
         </div>
         <AdminActions />
+        <AutoRefresh />
       </header>
+
+      {stats.live ? (
+        <div className="pb-5">
+          <Live live={stats.live} />
+        </div>
+      ) : null}
 
       <nav className="flex flex-wrap gap-1.5 pb-6" aria-label="Período">
         {RANGES.map((r) => (
@@ -286,13 +446,50 @@ export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
       </nav>
 
       <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-6">
-        <Tile label="Visitantes" value={fmt.format(t.visitors)} sub={`${fmt.format(t.views)} páginas vistas`} />
-        <Tile label="Clicaram em baixar" value={fmt.format(t.downloaders)} sub={`${pct(t.downloaders, t.visitors)} dos visitantes`} />
-        <Tile label="Testaram um controle" value={fmt.format(t.testers)} sub={`${pct(t.testers, t.visitors)} dos visitantes`} />
-        <Tile label="Vieram de IA" value={fmt.format(aiVisitors)} sub={`${pct(aiVisitors, t.visitors)} dos visitantes`} />
-        <Tile label="Buscas" value={fmt.format(t.searches)} sub={`${stats.searches.filter((s) => s.empty > 0).length} sem resultado`} />
-        <Tile label="Reports do app" value={fmt.format(t.appReports)} />
+        <Tile label="Visitantes" value={fmt.format(t.visitors)} sub={`${fmt.format(t.views)} páginas vistas`} trend={trend ? [t.visitors, pt.visitors] : undefined} />
+        <Tile label="Clicaram em baixar" value={fmt.format(t.downloaders)} sub={`${pct(t.downloaders, t.visitors)} dos visitantes`} trend={trend ? [t.downloaders, pt.downloaders] : undefined} />
+        <Tile label="Testaram um controle" value={fmt.format(t.testers)} sub={`${pct(t.testers, t.visitors)} dos visitantes`} trend={trend ? [t.testers, pt.testers] : undefined} />
+        <Tile label="Vieram de IA" value={fmt.format(aiVisitors)} sub={`${pct(aiVisitors, t.visitors)} dos visitantes`} trend={trend ? [aiVisitors, aiOf(prev)] : undefined} />
+        <Tile label="Buscas" value={fmt.format(t.searches)} sub={`${stats.searches.filter((s) => s.empty > 0).length} sem resultado`} trend={trend ? [t.searches, pt.searches] : undefined} good={null} />
+        <Tile label="Reports do app" value={fmt.format(t.appReports)} trend={trend ? [t.appReports, pt.appReports] : undefined} good="down" />
       </div>
+      {trend ? <p className="mt-2 text-[12px] text-faint">Setas comparam com os {days === 1 ? "24 h" : `${days} dias`} anteriores.</p> : null}
+
+      <Section title="Pra olhar" note="O que mudou em relação ao período anterior e o que ficou pendente.">
+        <Signals items={signals(stats, prev, release?.version ?? null)} />
+      </Section>
+
+      <Section
+        id="mapa"
+        title="De onde acessam"
+        note="Cidade estimada pela Vercel a partir do IP, sem guardar o IP. Visitas de antes de 30/11/2026 só têm o país e ficam no centro dele."
+      >
+        <WorldMap places={map} />
+        <div className="mt-6 grid gap-8 lg:grid-cols-2">
+          <Table
+            rows={cities}
+            bar={(r) => r.visitors}
+            empty="As cidades aparecem conforme chegam visitas novas."
+            max={12}
+            cols={[
+              { label: "Cidade", value: (r) => r.name },
+              { label: "Visitantes", value: (r) => fmt.format(r.visitors), num: true },
+              { label: "Baixaram", value: (r) => pct(r.downloaders, r.visitors), num: true },
+              { label: "Última", value: (r) => ago(r.mins), num: true },
+            ]}
+          />
+          <Table
+            rows={stats.countries}
+            bar={(r) => r.visitors}
+            max={12}
+            cols={[
+              { label: "País", value: (r) => country(r.key) },
+              { label: "Visitantes", value: (r) => fmt.format(r.visitors), num: true },
+              { label: "% do total", value: (r) => pct(r.visitors, t.visitors), num: true },
+            ]}
+          />
+        </div>
+      </Section>
 
       <Section
         title={stats.unit === "hour" ? "Visitantes por hora" : "Visitantes por dia"}
@@ -314,13 +511,13 @@ export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
             { label: "Quando", value: (r) => when(r.at) },
             { label: "Página", value: (r) => r.path },
             { label: "Origem", value: (r) => [sourceLabel(r.source), r.campaign].filter(Boolean).join(" · ") },
-            { label: "País", value: (r) => (r.country ? country(r.country) : "–") },
+            { label: "Lugar", value: (r) => where(r.country, r.city) },
             { label: "Aparelho", value: (r) => r.device ?? "–" },
           ]}
         />
       </Section>
 
-      <Section title="De onde vêm" note="Pela primeira página de cada visitante no dia. UTM vence o referrer; o ChatGPT costuma mandar utm_source=chatgpt.com.">
+      <Section id="origens" title="De onde vêm" note="Pela primeira página de cada visitante no dia. UTM vence o referrer; o ChatGPT costuma mandar utm_source=chatgpt.com.">
         <div className="grid gap-8 lg:grid-cols-2">
           <Table
             rows={stats.sources}
@@ -421,7 +618,7 @@ export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
         </div>
       </Section>
 
-      <Section title="Buscas" note="O que as pessoas digitaram. Sem resultado é o que o site ainda não responde.">
+      <Section id="buscas" title="Buscas" note="O que as pessoas digitaram. Sem resultado é o que o site ainda não responde.">
         <div className="grid gap-8 lg:grid-cols-2">
           {(["controllers", "faq"] as const).map((name) => (
             <Table
@@ -438,7 +635,7 @@ export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
         </div>
       </Section>
 
-      <Section title="Controles testados no site" note="Desconhecido é um controle com id USB que a lista não tem: candidato a entrar no app.">
+      <Section id="controles" title="Controles testados no site" note="Desconhecido é um controle com id USB que a lista não tem: candidato a entrar no app.">
         <div className="grid gap-8 lg:grid-cols-2">
           <Table
             rows={stats.tests.filter((x) => x.name !== "unknown")}
@@ -460,7 +657,7 @@ export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
         </div>
       </Section>
 
-      <Section title="Formulários" note="Quantas pessoas abriram, tentaram enviar e conseguiram. A queda entre abrir e enviar é quem desistiu.">
+      <Section id="formularios" title="Formulários" note="Quantas pessoas abriram, tentaram enviar e conseguiram. A queda entre abrir e enviar é quem desistiu.">
         <div className="grid gap-3 md:grid-cols-2">
           <Funnel
             title="Pedir um controle"
@@ -492,7 +689,7 @@ export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
         </div>
       </Section>
 
-      <Section title="Reports do app" note="Problemas enviados pelo próprio OpenController, por versão e sistema. O conteúdo vai só para o email.">
+      <Section id="reports" title="Reports do app" note="Problemas enviados pelo próprio OpenController, por versão e sistema. O conteúdo vai só para o email.">
         <Table
           rows={stats.appReports}
           bar={(r) => Number(r.n)}
@@ -506,8 +703,7 @@ export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
       </Section>
 
       <Section title="Quem visita">
-        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-          <Table rows={stats.countries} bar={(r) => r.visitors} cols={[{ label: "País", value: (r) => country(r.key) }, { label: "Visitantes", value: (r) => fmt.format(r.visitors), num: true }]} />
+        <div className="grid gap-8 md:grid-cols-2">
           <Table rows={stats.systems} bar={(r) => r.visitors} cols={[{ label: "Sistema", value: (r) => r.key }, { label: "Visitantes", value: (r) => fmt.format(r.visitors), num: true }]} />
           <Table rows={stats.devices} bar={(r) => r.visitors} cols={[{ label: "Aparelho", value: (r) => r.key }, { label: "Visitantes", value: (r) => fmt.format(r.visitors), num: true }]} />
           <Table rows={stats.browsers} bar={(r) => r.visitors} cols={[{ label: "Navegador", value: (r) => r.key }, { label: "Visitantes", value: (r) => fmt.format(r.visitors), num: true }]} />
@@ -515,7 +711,7 @@ export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
         </div>
       </Section>
 
-      <Section title="Robôs de busca e de IA" note="ChatGPT-User, Claude-User e Perplexity-User são o assistente abrindo uma página porque alguém perguntou algo a ele.">
+      <Section id="robos" title="Robôs de busca e de IA" note="ChatGPT-User, Claude-User e Perplexity-User são o assistente abrindo uma página porque alguém perguntou algo a ele.">
         <div className="grid gap-8 lg:grid-cols-2">
           <Table
             rows={stats.bots}

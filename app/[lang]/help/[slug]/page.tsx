@@ -14,7 +14,7 @@ import { jsonLdScript, pageMeta } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site";
 import { rich, strip } from "@/lib/text";
 
-export const revalidate = 3600;
+export const revalidate = false;
 export const dynamicParams = false;
 
 export function generateStaticParams() {

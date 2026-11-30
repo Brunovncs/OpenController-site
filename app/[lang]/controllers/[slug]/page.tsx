@@ -17,7 +17,7 @@ import { MODELS } from "@/lib/models";
 import { guideJsonLd, jsonLdScript, pageMeta } from "@/lib/seo";
 import { fmt, rich } from "@/lib/text";
 
-export const revalidate = 3600;
+export const revalidate = false;
 export const dynamicParams = false;
 
 export function generateStaticParams() {

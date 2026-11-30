@@ -38,8 +38,11 @@ export type ReleaseNotes = {
   notes: string;
 };
 
-const REVALIDATE = 3600;
-/** Cleared by app/api/revalidate when the app's release workflow publishes a version. */
+/**
+ * Kept until the next deploy or until app/api/revalidate clears it when the app's release workflow
+ * publishes a version. No timer: hourly refreshes regenerated every page and blew the ISR write quota.
+ */
+const REVALIDATE = false;
 export const RELEASE_TAG = "release";
 
 function headers(): HeadersInit {

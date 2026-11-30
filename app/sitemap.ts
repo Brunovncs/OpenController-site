@@ -4,7 +4,7 @@ import { GUIDES, guidePath } from "@/lib/guides";
 import { HELP_SLUGS, helpPath } from "@/lib/help";
 import { absUrl, languages, LANGS } from "@/lib/i18n";
 
-export const revalidate = 3600;
+export const revalidate = false;
 
 /** Every page in every language, each listing the others through hreflang alternates. */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {

@@ -10,7 +10,7 @@ import { setLang, t } from "@/lib/i18n-server";
 import { jsonLdScript, pageMeta } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site";
 
-export const revalidate = 3600;
+export const revalidate = false;
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/help">): Promise<Metadata> {
   const lang = (await params).lang as Lang;

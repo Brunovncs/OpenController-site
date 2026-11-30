@@ -4,7 +4,8 @@ import { RELEASE_TAG } from "@/lib/github";
 
 /**
  * Called by the app's release workflow right after it publishes a version, so the download
- * buttons link the new one at once instead of up to two hours later. The secret is in the
+ * buttons link the new one. The pages have no timer, so without this they would keep the old
+ * version until the next deploy. The secret is in the
  * environment (REVALIDATE_SECRET) and in the app repository's SITE_REVALIDATE_SECRET.
  */
 export async function POST(request: Request) {

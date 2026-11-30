@@ -11,7 +11,7 @@ import { MODELS } from "@/lib/models";
 import { pageMeta } from "@/lib/seo";
 import { plural, rich } from "@/lib/text";
 
-export const revalidate = 3600;
+export const revalidate = false;
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/controllers">): Promise<Metadata> {
   const lang = (await params).lang as Lang;

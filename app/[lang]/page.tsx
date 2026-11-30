@@ -20,7 +20,7 @@ import { SINCE, getLatestRelease, getStars, hasFeature } from "@/lib/github";
 import { isLang, type Lang } from "@/lib/i18n";
 import { homeJsonLd, jsonLdScript, pageMeta } from "@/lib/seo";
 
-export const revalidate = 3600;
+export const revalidate = false;
 
 export async function generateMetadata({ params }: PageProps<"/[lang]">): Promise<Metadata> {
   const { lang } = await params;

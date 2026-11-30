@@ -11,7 +11,7 @@ import { pageMeta } from "@/lib/seo";
 import { RELEASES_URL } from "@/lib/site";
 import { fmt, rich } from "@/lib/text";
 
-export const revalidate = 3600;
+export const revalidate = false;
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/changelog">): Promise<Metadata> {
   const lang = (await params).lang as Lang;

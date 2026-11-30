@@ -21,39 +21,39 @@ async function call(action: string, data: object = {}) {
   return json;
 }
 
+/** One request at a time: idle, waiting on the passkey prompt, or done with an outcome. */
+type Status = { kind: "idle" } | { kind: "busy" } | { kind: "done"; text: string } | { kind: "error"; text: string };
+const IDLE: Status = { kind: "idle" };
+
 const errorText = (e: unknown) => (e instanceof Error && e.name === "NotAllowedError" ? "Cancelado." : e instanceof Error ? e.message : "Falhou.");
 
 export function PasskeyLogin({ setup }: { setup: boolean }) {
   const [token, setToken] = useState("");
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState("");
+  const [status, setStatus] = useState<Status>(IDLE);
+  const busy = status.kind === "busy";
 
   async function signIn() {
-    setBusy(true);
-    setError("");
+    setStatus({ kind: "busy" });
     try {
       const { options, challengeId } = await call("login-options");
       const response = await startAuthentication({ optionsJSON: options as Parameters<typeof startAuthentication>[0]["optionsJSON"] });
       await call("login", { challengeId, response });
       location.replace("/admin");
     } catch (e) {
-      setError(errorText(e));
-      setBusy(false);
+      setStatus({ kind: "error", text: errorText(e) });
     }
   }
 
   async function register(e: React.FormEvent) {
     e.preventDefault();
-    setBusy(true);
-    setError("");
+    setStatus({ kind: "busy" });
     try {
       const { options, challengeId } = await call("register-options", { setupToken: token });
       const response = await startRegistration({ optionsJSON: options as Parameters<typeof startRegistration>[0]["optionsJSON"] });
       await call("register", { challengeId, response, setupToken: token, name: "Primeira passkey" });
       location.replace("/admin");
     } catch (e) {
-      setError(errorText(e));
-      setBusy(false);
+      setStatus({ kind: "error", text: errorText(e) });
     }
   }
 
@@ -71,18 +71,18 @@ export function PasskeyLogin({ setup }: { setup: boolean }) {
             aria-label="Token de configuração"
             className="h-11 w-full rounded-lg border border-line-strong bg-transparent px-3 font-mono text-[13px] outline-none focus:border-fg"
           />
-          <button type="submit" disabled={busy || token.length < 20} className="btn btn-primary h-11 w-full justify-center disabled:opacity-50">
-            Criar passkey
+          <button type="submit" disabled={busy || token.length < 20} className="btn btn-primary h-11 w-full justify-center disabled:cursor-not-allowed disabled:opacity-50">
+            {busy ? "Aguardando a passkey…" : "Criar passkey"}
           </button>
         </form>
       ) : (
-        <button type="button" onClick={signIn} disabled={busy} className="btn btn-primary mt-5 h-11 w-full justify-center disabled:opacity-50">
-          Entrar com passkey
+        <button type="button" onClick={signIn} disabled={busy} className="btn btn-primary mt-5 h-11 w-full justify-center disabled:cursor-not-allowed disabled:opacity-50">
+          {busy ? "Aguardando a passkey…" : "Entrar com passkey"}
         </button>
       )}
-      {error ? (
+      {status.kind === "error" ? (
         <p role="alert" className="mt-3 text-[13px] text-warn">
-          {error}
+          {status.text}
         </p>
       ) : null}
     </div>
@@ -90,17 +90,17 @@ export function PasskeyLogin({ setup }: { setup: boolean }) {
 }
 
 export function AdminActions() {
-  const [note, setNote] = useState("");
+  const [status, setStatus] = useState<Status>(IDLE);
 
   async function addPasskey() {
-    setNote("");
+    setStatus({ kind: "busy" });
     try {
       const { options, challengeId } = await call("register-options");
       const response = await startRegistration({ optionsJSON: options as Parameters<typeof startRegistration>[0]["optionsJSON"] });
       await call("register", { challengeId, response, name: "Passkey extra" });
-      setNote("Passkey adicionada.");
+      setStatus({ kind: "done", text: "Passkey adicionada." });
     } catch (e) {
-      setNote(errorText(e));
+      setStatus({ kind: "error", text: errorText(e) });
     }
   }
 
@@ -111,8 +111,12 @@ export function AdminActions() {
 
   return (
     <div className="flex items-center gap-2">
-      {note ? <span className="text-[12.5px] text-muted">{note}</span> : null}
-      <button type="button" onClick={addPasskey} className="btn btn-ghost h-9 px-3 text-[13px]">
+      {status.kind === "done" || status.kind === "error" ? (
+        <span role="status" className={`text-[12.5px] ${status.kind === "error" ? "text-warn" : "text-ok"}`}>
+          {status.text}
+        </span>
+      ) : null}
+      <button type="button" onClick={addPasskey} disabled={status.kind === "busy"} className="btn btn-ghost h-9 px-3 text-[13px] disabled:cursor-not-allowed disabled:opacity-50">
         Adicionar passkey
       </button>
       <button type="button" onClick={logout} className="btn btn-ghost h-9 px-3 text-[13px]">

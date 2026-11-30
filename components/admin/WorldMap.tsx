@@ -88,14 +88,14 @@ export function WorldMap({ places }: { places: Place[] }) {
   return (
     <div>
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-        <div className="flex flex-wrap gap-1.5" role="group" aria-label="Região do mapa">
+        <div className="inline-flex flex-wrap rounded-full border border-line-strong p-0.5" role="group" aria-label="Região do mapa">
           {VIEWS.map((v) => (
             <button
               key={v.key}
               type="button"
               onClick={() => setView(v.key)}
               aria-pressed={v.key === view}
-              className={`rounded-full border px-2.5 py-0.5 text-[12.5px] ${v.key === view ? "border-accent text-accent" : "border-line-strong text-muted hover:text-fg"}`}
+              className={`rounded-full px-3 py-1 text-[12.5px] transition-colors ${v.key === view ? "bg-white/[0.09] text-fg" : "text-muted hover:text-fg"}`}
             >
               {v.label}
             </button>
@@ -107,7 +107,7 @@ export function WorldMap({ places }: { places: Place[] }) {
               <circle cx="7" cy="7" r="6" className="fill-accent/25 stroke-accent" strokeWidth="1" />
               <circle cx="7" cy="7" r="3" className="fill-accent" />
             </svg>
-            tamanho = visitantes, miolo = quem baixou
+            visitantes · miolo: baixaram
           </span>
           <span className="flex items-center gap-1.5">
             <span className="relative flex size-2">

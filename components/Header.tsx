@@ -1,32 +1,13 @@
 import Image from "next/image";
-import { COFFEE_URL, REPO_URL } from "@/lib/site";
-import { BmcIcon, GitHubIcon, StarIcon } from "./icons";
+import { COFFEE_URL } from "@/lib/site";
+import { BmcIcon } from "./icons";
 import { localePath } from "@/lib/i18n";
 import { getLang, t } from "@/lib/i18n-server";
-import { fmt } from "@/lib/text";
+import { GitHubButton } from "./GitHubButton";
 import { LangMenu } from "./lang";
 
 /** The home page's sections, in order; their names are in messages common.nav. */
 export const NAV = ["check", "features", "performance", "controllers", "platforms", "faq", "contact"] as const;
-
-export function GitHubButton({ stars }: { stars: number | null }) {
-  return (
-    <a
-      href={REPO_URL} target="_blank" rel="noopener noreferrer"
-      className="btn btn-ghost h-9 gap-2 rounded-[10px] px-3 text-[13px]"
-      aria-label={stars ? fmt(t().common.stars, { n: stars }) : "GitHub"}
-    >
-      <GitHubIcon />
-      <span className="hidden sm:max-[1099px]:inline">GitHub</span>
-      {stars ? (
-        <span className="flex items-center gap-1 border-l border-line-strong pl-2 font-mono text-[12px] text-muted">
-          <StarIcon width={12} height={12} />
-          {stars.toLocaleString("en-US")}
-        </span>
-      ) : null}
-    </a>
-  );
-}
 
 function CoffeeButton() {
   return (

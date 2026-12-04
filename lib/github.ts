@@ -45,7 +45,7 @@ export type ReleaseNotes = {
 const REVALIDATE = false;
 export const RELEASE_TAG = "release";
 
-function headers(): HeadersInit {
+export function githubHeaders(): HeadersInit {
   const h: Record<string, string> = {
     Accept: "application/vnd.github+json",
     "User-Agent": "open-controller-site",
@@ -95,7 +95,7 @@ export function platformsFor(os: Os, release: Release | null): Platform[] {
 export async function getLatestRelease(): Promise<Release | null> {
   try {
     const res = await fetch(`https://api.github.com/repos/${REPO}/releases/latest`, {
-      headers: headers(),
+      headers: githubHeaders(),
       next: { revalidate: REVALIDATE, tags: [RELEASE_TAG] },
     });
     if (!res.ok) return null;
@@ -111,7 +111,7 @@ export async function getReleases(): Promise<ReleaseNotes[] | null> {
   try {
     for (let page = 1; page <= 5; page++) {
       const res = await fetch(`https://api.github.com/repos/${REPO}/releases?per_page=100&page=${page}`, {
-        headers: headers(),
+        headers: githubHeaders(),
         next: { revalidate: REVALIDATE, tags: [RELEASE_TAG] },
       });
       if (!res.ok) return out.length ? out : null;
@@ -131,7 +131,7 @@ export async function getReleases(): Promise<ReleaseNotes[] | null> {
 export async function getStars(): Promise<number | null> {
   try {
     const res = await fetch(`https://api.github.com/repos/${REPO}`, {
-      headers: headers(),
+      headers: githubHeaders(),
       next: { revalidate: REVALIDATE, tags: [RELEASE_TAG] },
     });
     if (!res.ok) return null;

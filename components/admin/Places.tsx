@@ -59,7 +59,7 @@ export function Places({ countries, cities, visitors }: { countries: CountryRow[
 
   return (
     <div>
-      <WorldMap places={places} toolbar={toggle} />
+      <WorldMap places={places} toolbar={toggle} size={mode === "country" ? 20 : 7} />
       <div className="mt-6">
         {mode === "country" ? (
           <Table

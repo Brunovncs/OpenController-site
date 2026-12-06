@@ -64,7 +64,8 @@ function Tip({ left, top, children }: { left: number; top: number; children: Rea
   );
 }
 
-export function WorldMap({ places, toolbar }: { places: Place[]; toolbar?: React.ReactNode }) {
+/** `size` is the biggest dot's growth over the smallest: lower where dots are many and close together. */
+export function WorldMap({ places, toolbar, size = 20 }: { places: Place[]; toolbar?: React.ReactNode; size?: number }) {
   const [view, setView] = useState<(typeof VIEWS)[number]["key"]>("world");
   const [hover, setHover] = useState<Place | null>(null);
 
@@ -77,9 +78,9 @@ export function WorldMap({ places, toolbar }: { places: Place[]; toolbar?: React
   const dots = useMemo(() => {
     const top = Math.max(...places.map((p) => p.visitors), 1);
     return places
-      .map((p) => ({ ...p, r: 3 + 20 * Math.sqrt(p.visitors / top) }))
+      .map((p) => ({ ...p, r: 2.5 + size * Math.sqrt(p.visitors / top) }))
       .sort((a, b) => b.r - a.r);
-  }, [places]);
+  }, [places, size]);
 
   const recent = places.filter((p) => p.mins !== null && p.mins < 60).length;
 

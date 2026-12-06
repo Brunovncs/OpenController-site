@@ -1,8 +1,8 @@
 import { Info } from "lucide-react";
 import { AutoRefresh } from "@/components/admin/AutoRefresh";
 import { AdminActions } from "@/components/admin/Passkey";
-import { type Place, WorldMap } from "@/components/admin/WorldMap";
-import centroids from "@/data/country-centroids.json";
+import { type CityRow, type CountryRow, Places } from "@/components/admin/Places";
+import { BAR, fmt, pct, Table } from "@/components/admin/Table";
 import { requireAdmin } from "@/lib/admin";
 import { AI_SOURCES } from "@/lib/analytics";
 import { dbReady, rpc } from "@/lib/db";
@@ -16,8 +16,7 @@ type Stats = {
   timeline: Bucket[];
   hours: { h: number; visitors: number; views: number }[];
   recent: { at: string; path: string; source: string; ref_host: string | null; campaign: string | null; country: string | null; city?: string | null; device: string | null }[];
-  /** Missing until the schema.sql with cities is run; the map then falls back to countries. */
-  places?: { country: string; city: string | null; lat: number | null; lon: number | null; visitors: number; downloaders: number; mins: number | null }[];
+  places?: CityRow[];
   live?: { now5: number; now30: number; hour: number; today: number; yesterday: number; downloadsToday: number; lastView: number | null; lastDownload: number | null };
   sources: { source: string; visitors: number; downloaders: number; testers: number }[];
   referrers: Row[];
@@ -29,7 +28,7 @@ type Stats = {
   tests: { name: string; label: string | null; visitors: number }[];
   funnels: { name: string; label: string | null; n: number; visitors: number }[];
   appReports: Row[];
-  countries: { key: string; visitors: number }[];
+  countries: CountryRow[];
   systems: { key: string; visitors: number }[];
   devices: { key: string; visitors: number }[];
   browsers: { key: string; visitors: number }[];
@@ -46,11 +45,8 @@ const RANGES = [
   { days: 365, label: "1 ano" },
 ];
 
-const BAR = "rgb(96 205 255 / 0.7)";
 const SEGMENTED = "inline-flex flex-wrap rounded-full border border-line-strong p-0.5";
 const segment = (on: boolean) => `rounded-full px-3 py-1 text-[13px] transition-colors ${on ? "bg-white/[0.09] text-fg" : "text-muted hover:text-fg"}`;
-const fmt = new Intl.NumberFormat("pt-BR");
-const pct = (part: number, whole: number) => (whole ? `${Math.round((part / whole) * 100)}%` : "–");
 const regions = new Intl.DisplayNames(["pt-BR"], { type: "region" });
 const country = (code: string) => {
   try {
@@ -92,57 +88,6 @@ function Section({ id, title, hint, children, className = "" }: { id?: string; t
       </h2>
       <div className="mt-4">{children}</div>
     </section>
-  );
-}
-
-type Col<T> = { label: string; value: (r: T) => React.ReactNode; num?: boolean };
-
-/**
- * A table whose first column also gets a thin bar, so the long ones read at a glance. Past `max`
- * rows the rest stays in the page, shown by a checkbox styled as a link (no client code).
- */
-function Table<T>({ rows, cols, bar, empty = "Nada no período.", max = 10 }: { rows: T[]; cols: Col<T>[]; bar?: (r: T) => number; empty?: string; max?: number }) {
-  if (!rows.length) return <p className="text-[13px] text-faint">{empty}</p>;
-  const top = bar ? Math.max(...rows.map(bar), 1) : 1;
-  return (
-    <div className="group/table overflow-x-auto">
-      <table className="w-full text-[13px]">
-        <thead>
-          <tr className="text-left text-[12px] text-faint">
-            {cols.map((c) => (
-              <th key={c.label} className={`border-b border-line pb-2 pr-4 font-normal last:pr-0 ${c.num ? "text-right" : ""}`}>
-                {c.label}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((r, i) => (
-            <tr key={i} className={`border-b border-line/50 hover:bg-white/[0.025] ${i >= max ? "hidden group-has-[input:checked]/table:table-row" : ""}`}>
-              {cols.map((c, j) => (
-                <td key={c.label} className={`py-1.5 pr-4 align-top last:pr-0 ${c.num ? "whitespace-nowrap text-right font-mono tabular-nums" : "text-fg/90"}`}>
-                  {j === 0 && bar ? (
-                    <div className="relative">
-                      <span className="relative z-10 break-words">{c.value(r)}</span>
-                      <span className="absolute inset-y-[-3px] left-0 rounded-r-[3px] opacity-25" style={{ width: `${(bar(r) / top) * 100}%`, background: BAR }} aria-hidden />
-                    </div>
-                  ) : (
-                    c.value(r)
-                  )}
-                </td>
-              ))}
-            </tr>
-          ))}
-        </tbody>
-      </table>
-      {rows.length > max ? (
-        <label className="mt-2 inline-flex cursor-pointer items-center rounded text-[12px] text-faint hover:text-fg has-[:focus-visible]:outline has-[:focus-visible]:outline-1 has-[:focus-visible]:outline-accent">
-          <input type="checkbox" className="sr-only" />
-          <span className="group-has-[input:checked]/table:hidden">Ver todas ({fmt.format(rows.length)})</span>
-          <span className="hidden group-has-[input:checked]/table:inline">Ver menos</span>
-        </label>
-      ) : null}
-    </div>
   );
 }
 
@@ -364,17 +309,6 @@ function Funnel({ title, steps, errors }: { title: string; steps: [string, numbe
 
 const sourceLabel = (s: string) => (AI_SOURCES.has(s) ? `${s} · IA` : s);
 
-/** The map's dots: a city where one was recorded, the country's center otherwise. */
-function places(stats: Stats): Place[] {
-  const rows = stats.places ?? stats.countries.map((c) => ({ country: c.key, city: null, lat: null, lon: null, visitors: c.visitors, downloaders: 0, mins: null }));
-  const centers: Record<string, number[]> = centroids;
-  return rows.flatMap((r) => {
-    const at = r.city && r.lat !== null && r.lon !== null ? [r.lat, r.lon] : centers[r.country];
-    if (!at) return [];
-    return [{ key: `${r.country}|${r.city ?? ""}`, name: where(r.country, r.city), lat: at[0], lon: at[1], visitors: r.visitors, downloaders: r.downloaders, mins: r.mins, approx: !r.city }];
-  });
-}
-
 /**
  * What changed or needs a look, worded so it can be acted on: comparisons with the period just
  * before (only when that one had enough visits to compare), and the open loose ends.
@@ -451,8 +385,6 @@ export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
   const t = stats.totals;
   const pt = prev.totals;
   const trend = pt.visitors >= 30;
-  const map = places(stats);
-  const cities = map.filter((p) => !p.approx);
 
   const funnelCount = (name: string, field: "n" | "visitors" = "visitors") => stats.funnels.filter((f) => f.name === name).reduce((s, f) => s + f[field], 0);
   const funnelErrors = (prefix: string) =>
@@ -498,30 +430,8 @@ export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
         <Signals items={signals(stats, prev, release?.version ?? null)} />
       </Section>
 
-      <Section id="mapa" title="De onde acessam" hint="Cidade estimada pelo IP, que não é guardado.">
-        <WorldMap places={map} />
-        <div className="mt-6 grid gap-8 lg:grid-cols-2">
-          <Table
-            rows={cities}
-            bar={(r) => r.visitors}
-            empty="Nenhuma cidade no período."
-            cols={[
-              { label: "Cidade", value: (r) => r.name },
-              { label: "Visitantes", value: (r) => fmt.format(r.visitors), num: true },
-              { label: "Baixaram", value: (r) => pct(r.downloaders, r.visitors), num: true },
-              { label: "Última", value: (r) => ago(r.mins), num: true },
-            ]}
-          />
-          <Table
-            rows={stats.countries}
-            bar={(r) => r.visitors}
-            cols={[
-              { label: "País", value: (r) => country(r.key) },
-              { label: "Visitantes", value: (r) => fmt.format(r.visitors), num: true },
-              { label: "Do total", value: (r) => pct(r.visitors, t.visitors), num: true },
-            ]}
-          />
-        </div>
+      <Section id="mapa" title="De onde acessam" hint="Lugar estimado pelo IP, que não é guardado. Downloads: pessoas que clicaram em baixar, uma vez por dia.">
+        <Places countries={stats.countries} cities={stats.places ?? []} visitors={t.visitors} />
       </Section>
 
       <div className="grid border-t border-line *:border-t-0 lg:grid-cols-[2fr_1fr] lg:gap-10">

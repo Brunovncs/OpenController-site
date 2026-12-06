@@ -232,7 +232,11 @@ select jsonb_build_object(
       select coalesce(label, '?') as version, name as system, count(*) as n
       from e where type = 'app_report' group by 1, 2 order by 3 desc) s),
   'countries', (select coalesce(jsonb_agg(s), '[]'::jsonb) from (
-      select coalesce(country, '?') as key, count(*) as visitors from entries group by 1 order by 2 desc limit 40) s),
+      select coalesce(en.country, '?') as key, count(*) as visitors, count(dl.visitor) as downloaders,
+        floor(extract(epoch from now() - max(lv.last)) / 60)::int as mins
+      from entries en left join dl using (visitor)
+        left join (select visitor, max(at) as last from v group by 1) lv using (visitor)
+      group by 1 order by 3 desc, 2 desc limit 250) s),
   'systems', (select coalesce(jsonb_agg(s), '[]'::jsonb) from (
       select coalesce(os, '?') as key, count(*) as visitors from entries group by 1 order by 2 desc) s),
   'devices', (select coalesce(jsonb_agg(s), '[]'::jsonb) from (

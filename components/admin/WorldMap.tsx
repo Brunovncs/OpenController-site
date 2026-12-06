@@ -18,8 +18,6 @@ export type Place = {
   downloaders: number;
   /** Minutes since the last view from there, when known. */
   mins: number | null;
-  /** Placed at the country's center: no city was recorded. */
-  approx: boolean;
 };
 
 const W = 1000;
@@ -66,7 +64,7 @@ function Tip({ left, top, children }: { left: number; top: number; children: Rea
   );
 }
 
-export function WorldMap({ places }: { places: Place[] }) {
+export function WorldMap({ places, toolbar }: { places: Place[]; toolbar?: React.ReactNode }) {
   const [view, setView] = useState<(typeof VIEWS)[number]["key"]>("world");
   const [hover, setHover] = useState<Place | null>(null);
 
@@ -88,18 +86,21 @@ export function WorldMap({ places }: { places: Place[] }) {
   return (
     <div>
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-        <div className="inline-flex flex-wrap rounded-full border border-line-strong p-0.5" role="group" aria-label="Região do mapa">
-          {VIEWS.map((v) => (
-            <button
-              key={v.key}
-              type="button"
-              onClick={() => setView(v.key)}
-              aria-pressed={v.key === view}
-              className={`rounded-full px-3 py-1 text-[12.5px] transition-colors ${v.key === view ? "bg-white/[0.09] text-fg" : "text-muted hover:text-fg"}`}
-            >
-              {v.label}
-            </button>
-          ))}
+        <div className="flex flex-wrap items-center gap-2">
+          {toolbar}
+          <div className="inline-flex flex-wrap rounded-full border border-line-strong p-0.5" role="group" aria-label="Região do mapa">
+            {VIEWS.map((v) => (
+              <button
+                key={v.key}
+                type="button"
+                onClick={() => setView(v.key)}
+                aria-pressed={v.key === view}
+                className={`rounded-full px-3 py-1 text-[12.5px] transition-colors ${v.key === view ? "bg-white/[0.09] text-fg" : "text-muted hover:text-fg"}`}
+              >
+                {v.label}
+              </button>
+            ))}
+          </div>
         </div>
         <p className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[12px] text-faint">
           <span className="flex items-center gap-1.5">
@@ -115,12 +116,6 @@ export function WorldMap({ places }: { places: Place[] }) {
               <span className="relative inline-flex size-2 rounded-full bg-accent" />
             </span>
             última hora{recent ? ` (${recent})` : ""}
-          </span>
-          <span className="flex items-center gap-1.5">
-            <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden>
-              <circle cx="6" cy="6" r="5" fill="none" className="stroke-accent" strokeWidth="1" strokeDasharray="2 2" />
-            </svg>
-            só o país
           </span>
         </p>
       </div>
@@ -159,7 +154,6 @@ export function WorldMap({ places }: { places: Place[] }) {
                   className={`stroke-accent ${hover?.key === p.key ? "fill-accent/45" : live ? "fill-accent/40" : "fill-accent/25"}`}
                   strokeWidth={1}
                   strokeOpacity={live ? 1 : 0.8}
-                  strokeDasharray={p.approx ? "2.5 2" : undefined}
                   vectorEffect="non-scaling-stroke"
                 />
                 {core > 0 ? <circle cx={cx} cy={cy} r={core} className="fill-accent" fillOpacity={0.85} pointerEvents="none" /> : null}
@@ -174,9 +168,7 @@ export function WorldMap({ places }: { places: Place[] }) {
             <p className="text-muted">
               {fmt.format(hover.visitors)} visitantes · {fmt.format(hover.downloaders)} baixaram
             </p>
-            {hover.mins !== null ? <p className="text-faint">última visita {ago(hover.mins)}</p> : null}
-            {hover.approx ? <p className="text-faint">sem cidade: no centro do país</p> : null}
-          </Tip>
+            {hover.mins !== null ? <p className="text-faint">última visita {ago(hover.mins)}</p> : null}          </Tip>
         ) : null}
 
         {!places.length ? <p className="absolute inset-0 grid place-items-center text-[13px] text-faint">Sem visitas no período.</p> : null}

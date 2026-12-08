@@ -140,7 +140,7 @@ export const MODELS: IndexedModel[] = (raw as Model[])
       group: family.group,
       order: 0,
       haystack: fold(
-        [m.name, brand ?? "", text.label, text.short, family.id, id, `${m.vendor} ${m.product}`, `${m.vendor}${m.product}`].join(
+        [m.name, m.name.replace(/\s+/g, ""), brand ?? "", text.label, text.short, family.id, id, `${m.vendor} ${m.product}`, `${m.vendor}${m.product}`].join(
           " | ",
         ),
       ),

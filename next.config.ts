@@ -1,14 +1,14 @@
 import type { NextConfig } from "next";
+import { LANG_COOKIE, OTHER_LANGS, PAGES as ROUTES } from "./lib/routes";
 
 /**
  * English lives at "/" and every other language under its code ("/pt", "/es", "/fr", "/ja", "/zh"):
  * app/[lang] serves them all, so "/" and the other English pages are rewritten to /en/..., and
  * /en/... redirects back so each page has one URL. A visitor landing on an English page is sent to
  * their language by the language menu's cookie, or without it by Accept-Language. Crawlers send
- * neither and get English, with hreflang to the others. Keep in step with LANGS in lib/i18n.ts.
+ * neither and get English, with hreflang to the others. The lists are in lib/routes.ts.
  */
-const PAGES = ["/", "/controllers", "/controllers/:slug", "/changelog", "/help", "/help/:slug"];
-const OTHER_LANGS = ["pt", "es", "fr", "ja", "zh"];
+const PAGES = ROUTES.map((p) => p.path);
 
 const under = (lang: string, p: string) => (p === "/" ? `/${lang}` : `/${lang}${p}`);
 
@@ -31,7 +31,7 @@ const nextConfig: NextConfig = {
           source,
           destination: under(lang, source),
           permanent: false,
-          has: [{ type: "cookie" as const, key: "oc-lang", value: lang }],
+          has: [{ type: "cookie" as const, key: LANG_COOKIE, value: lang }],
         })),
       ),
       ...OTHER_LANGS.flatMap((lang) =>
@@ -39,7 +39,7 @@ const nextConfig: NextConfig = {
           source,
           destination: under(lang, source),
           permanent: false,
-          missing: [{ type: "cookie" as const, key: "oc-lang" }],
+          missing: [{ type: "cookie" as const, key: LANG_COOKIE }],
           has: [{ type: "header" as const, key: "accept-language", value: `${lang}.*` }],
         })),
       ),

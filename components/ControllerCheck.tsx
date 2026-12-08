@@ -12,6 +12,7 @@ import type { CheckMessages } from "@/messages/en/check";
 import { PadDrawing } from "./PadDrawing";
 import { openRequest } from "./RequestDialog";
 import { useHtmlData, useLang, useT } from "./lang";
+import { TEXT_LINK } from "./TextLink";
 
 type Snap = { index: number; id: string; mapping: string; buttons: number[]; axes: number[] };
 
@@ -253,7 +254,6 @@ export function ControllerCheck() {
     document.getElementById("controllers")?.scrollIntoView({ block: "start" });
   };
 
-  const link = "text-fg underline decoration-line-strong underline-offset-4 hover:decoration-fg";
   const askForIt = () =>
     openRequest({
       model: pad ? gamepadName(pad.id) : "",
@@ -386,7 +386,7 @@ export function ControllerCheck() {
                     {state === "unknown"
                       ? rich(t.unknown, {
                           a: (c) => (
-                            <button type="button" onClick={askForIt} className={link}>
+                            <button type="button" onClick={askForIt} className={TEXT_LINK}>
                               {c}
                             </button>
                           ),

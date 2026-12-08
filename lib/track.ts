@@ -7,9 +7,9 @@
  */
 
 import { useEffect, useRef } from "react";
+import type { PageEvent } from "./events";
 
-export type EventType = "view" | "leave" | "click" | "search" | "test" | "funnel";
-type Ev = { t: EventType; n?: string; l?: string; v?: number; s?: number };
+type Ev = { t: PageEvent; n?: string; l?: string; v?: number; s?: number };
 
 const queue: Ev[] = [];
 let timer: ReturnType<typeof setTimeout> | null = null;
@@ -41,7 +41,7 @@ export function flush() {
   fetch("/api/e", { method: "POST", body, keepalive: true }).catch(() => {});
 }
 
-export function track(t: EventType, n?: string, l?: string, v?: number, s?: number) {
+export function track(t: PageEvent, n?: string, l?: string, v?: number, s?: number) {
   if (typeof window === "undefined") return;
   queue.push({ t, ...(n ? { n } : {}), ...(l ? { l } : {}), ...(v !== undefined ? { v } : {}), ...(s !== undefined ? { s } : {}) });
   if (t === "view" || t === "leave") return flush();

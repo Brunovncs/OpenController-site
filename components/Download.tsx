@@ -5,6 +5,7 @@ import { ArrowIcon, DownloadIcon } from "./icons";
 import { t } from "@/lib/i18n-server";
 import { fmt } from "@/lib/text";
 import { LocalLink } from "./LocalLink";
+import { TextLink } from "./TextLink";
 
 /**
  * Each build's button label in the downloads list. Its name and the question that offers it next
@@ -104,9 +105,7 @@ function OtherArch({ platform, release }: { platform: Platform; release: Release
     <p className="mt-2 text-[13px] text-muted">
       {m.platforms[platform].ask}{" "}
       {asset ? (
-        <a href={asset.url} className="text-fg underline decoration-line-strong underline-offset-4 hover:decoration-fg">
-          {fmt(m.for, { os: m.platforms[platform].name })}
-        </a>
+        <TextLink href={asset.url}>{fmt(m.for, { os: m.platforms[platform].name })}</TextLink>
       ) : release ? (
         <MissingBuild platform={platform} release={release} />
       ) : (

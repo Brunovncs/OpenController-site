@@ -1,16 +1,12 @@
+import { LANGS, type Lang } from "./routes";
 import { SITE_URL } from "./site";
 
-/** English first: it has no prefix and is the fallback for crawlers and unknown languages. */
-export const LANGS = ["en", "pt", "es", "fr", "ja", "zh"] as const;
-export type Lang = (typeof LANGS)[number];
+export { LANG_COOKIE, LANGS, type Lang } from "./routes";
 
 export const HTML_LANG: Record<Lang, string> = { en: "en", pt: "pt-BR", es: "es", fr: "fr", ja: "ja", zh: "zh-CN" };
 export const OG_LOCALE: Record<Lang, string> = { en: "en_US", pt: "pt_BR", es: "es_ES", fr: "fr_FR", ja: "ja_JP", zh: "zh_CN" };
 /** Each language in its own words, for the language menu. */
 export const LANG_NAMES: Record<Lang, string> = { en: "English", pt: "Português", es: "Español", fr: "Français", ja: "日本語", zh: "简体中文" };
-
-/** Cookie the language menu writes; next.config.ts redirects by it, then by Accept-Language. */
-export const LANG_COOKIE = "oc-lang";
 
 export function isLang(v: string): v is Lang {
   return (LANGS as readonly string[]).includes(v);

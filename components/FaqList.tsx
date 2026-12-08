@@ -7,14 +7,9 @@ import { fmt, plural, rich, strip } from "@/lib/text";
 import { useTrackSearch } from "@/lib/track";
 import { PlusIcon } from "./icons";
 import { useT } from "./lang";
+import { TextLink } from "./TextLink";
 
-export const A = ({ href, children }: { href: string; children: ReactNode }) => (
-  <a href={href} className="text-fg underline decoration-line-strong underline-offset-4 hover:decoration-fg">
-    {children}
-  </a>
-);
-
-const contact = (c: ReactNode) => <A href="#contact">{c}</A>;
+const contact = (c: ReactNode) => <TextLink href="#contact">{c}</TextLink>;
 
 const normalize = (text: string) => text.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
 

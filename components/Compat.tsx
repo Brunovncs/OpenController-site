@@ -5,34 +5,17 @@ import { SearchField } from "@/components/arc/search-field/search-field";
 import SegmentedControl from "@/components/arc/segmented-control/segmented-control";
 import { SortableDataTable, type DataColumn, type SortDirection } from "@/components/arc/sortable-data-table/sortable-data-table";
 import { glyphsFor, shapeFor } from "@/lib/drawings";
-import { FAMILIES, FAMILY_ORDER, GROUPS, familyText, hintText, type Family, type GroupId } from "@/lib/families";
+import { FAMILIES, FAMILY_ORDER, GROUPS, familyText, type GroupId } from "@/lib/families";
 import { MODELS, search, type Rating } from "@/lib/models";
 import { fmt, plural, rich } from "@/lib/text";
 import { useTrackSearch } from "@/lib/track";
+import { FamilyDetail, RatingBadge } from "./FamilyFacts";
 import { CheckIcon, DashIcon } from "./icons";
 import { useHtmlData, useT } from "./lang";
 import { PadDrawing } from "./PadDrawing";
 import { openRequest } from "./RequestDialog";
 
-/** The grades, as the app shows them next to a controller (`rating.rs`). Their text is in compat.ratings. */
-const RATINGS: Record<Rating, { tone: string; mark: string }> = {
-  Verified: { tone: "border-ok/40 bg-ok/10 text-ok", mark: "✓✓" },
-  Compatible: { tone: "border-accent/40 bg-accent/10 text-accent", mark: "✓" },
-  Caveats: { tone: "border-warn/40 bg-warn/10 text-warn", mark: "!" },
-  Unsupported: { tone: "border-line-strong bg-white/[0.03] text-faint", mark: "✕" },
-};
 const RATING_ORDER: Rating[] = ["Verified", "Compatible", "Caveats", "Unsupported"];
-
-export function RatingBadge({ rating }: { rating: Rating }) {
-  const m = useT();
-  const r = RATINGS[rating];
-  return (
-    <span className={`inline-flex h-5 shrink-0 items-center gap-1 rounded border px-1.5 font-mono text-[10.5px] ${r.tone}`}>
-      <span aria-hidden>{r.mark}</span>
-      {m.compat.ratings[rating].label}
-    </span>
-  );
-}
 
 const PAGE = 40;
 
@@ -69,30 +52,6 @@ function Miniature({ model }: { model: (typeof MODELS)[number] }) {
   return (
     <div aria-hidden className="w-[160px] max-w-full rounded-xl border border-line bg-white/[0.015] px-2 py-1.5 sm:mt-1">
       <PadDrawing shape={shape} glyphs={glyphsFor(model, model.vendor, shape)} buttons={[]} axes={[0, 0, 0, 0]} />
-    </div>
-  );
-}
-
-const faint = { k: (c: React.ReactNode) => <span className="text-faint">{c}</span> };
-
-export function FamilyDetail({ family, hint }: { family: Family; hint: string | null }) {
-  const m = useT();
-  const d = m.compat.detail;
-  const text = familyText(m.compat.families, family.id);
-  const hintLine = hintText(m.compat.hints, hint);
-  const yesNo = (on: boolean) => (on ? d.yes : d.no);
-  return (
-    <div className="grid gap-x-8 gap-y-2 text-[13.5px] sm:grid-cols-2">
-      <p>{rich(d.extras, faint, { v: family.extras ? text.extras : family.passthrough ? d.passthrough : d.none })}</p>
-      <p>{rich(d.motion, faint, { v: family.gyro === "yes" ? d.yes : family.gyro === "dinput" ? d.dinput : d.no })}</p>
-      <p>
-        {rich(d.light, faint, { v: yesNo(family.lightBar) })}
-        <span className="text-faint">{" · "}</span>
-        {rich(d.touchpad, faint, { v: yesNo(family.touchpad) })}
-      </p>
-      {family.unsupported ? <p className="text-warn">{d.unsupported}</p> : null}
-      {hintLine ? <p className="border-l-2 border-warn/70 pl-3 text-muted sm:col-span-2">{hintLine}</p> : null}
-      {text.note ? <p className="text-muted sm:col-span-2">{text.note}</p> : null}
     </div>
   );
 }
@@ -349,7 +308,7 @@ export function Compat() {
                 className="btn flex flex-col items-start gap-1.5 rounded-xl border border-line px-3 py-2.5 text-left transition-colors hover:bg-white/[0.03] aria-pressed:border-accent/60 aria-pressed:bg-accent/[0.06]"
               >
                 <span className="flex w-full items-center justify-between gap-2">
-                  <RatingBadge rating={r} />
+                  <RatingBadge rating={r} label={c.ratings[r].label} />
                   <span className="font-mono text-[11.5px] text-faint">{ratingCounts[r]}</span>
                 </span>
                 <span className="text-[12.5px] leading-snug text-muted">{c.ratings[r].hint}</span>
@@ -380,7 +339,7 @@ export function Compat() {
                         <span className="flex min-w-0 items-center gap-2">
                           <span className="truncate text-[14.5px] text-fg">{m.name}</span>
                           <span className="md:hidden">
-                            <RatingBadge rating={m.rating} />
+                            <RatingBadge rating={m.rating} label={c.ratings[m.rating].label} />
                           </span>
                         </span>
                         <span className="block truncate text-[12.5px] text-faint md:hidden">
@@ -393,7 +352,7 @@ export function Compat() {
                         {short}
                       </span>
                       <span className="hidden items-center md:flex">
-                        <RatingBadge rating={m.rating} />
+                        <RatingBadge rating={m.rating} label={c.ratings[m.rating].label} />
                       </span>
                       <span className="hidden gap-1 lg:flex">
                         {f.passthrough ? (
@@ -419,7 +378,7 @@ export function Compat() {
                         <Miniature model={m} />
                         <div className="min-w-0">
                         <p className="mb-3 flex flex-wrap items-center gap-2 text-[13px] text-muted">
-                          <RatingBadge rating={m.rating} />
+                          <RatingBadge rating={m.rating} label={c.ratings[m.rating].label} />
                           {c.ratings[m.rating].hint}
                         </p>
                         {m.alias_of ? (
@@ -427,7 +386,7 @@ export function Compat() {
                             {fmt(c.alias, { alias: m.alias_of, name: m.name })}
                           </p>
                         ) : null}
-                        <FamilyDetail family={f} hint={m.hint} />
+                        <FamilyDetail family={f} hint={m.hint} c={c} />
                         </div>
                       </div>
                     ) : null}

@@ -7,6 +7,7 @@
 
 import { createHash } from "node:crypto";
 import { dbReady, insert, rpc } from "./db";
+import type { ServerEvent } from "./events";
 import { clientIp } from "./mail";
 
 /** Set at /admin login so the maintainer's own visits are not counted. */
@@ -146,7 +147,7 @@ export function context(request: Request) {
  * An event that happens on the server: a form sent, an app report. It goes under the same visitor
  * as the page events of the person who sent it. Never throws: a stat lost is better than a report lost.
  */
-export async function recordServer(request: Request, type: string, name: string, label?: string | null) {
+export async function recordServer(request: Request, type: ServerEvent, name: string, label?: string | null) {
   if (!dbReady() || skipped(request)) return;
   try {
     const ua = request.headers.get("user-agent") ?? "";

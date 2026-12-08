@@ -1,5 +1,3 @@
-"use client";
-
 import { useId } from "react";
 import type { Glyphs, Shape } from "@/lib/drawings";
 import PADS from "@/data/pads.json";

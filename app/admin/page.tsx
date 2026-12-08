@@ -1,41 +1,13 @@
 import { Info } from "lucide-react";
-import { AutoRefresh } from "@/components/admin/AutoRefresh";
+import { Live } from "@/components/admin/Live";
 import { AdminActions } from "@/components/admin/Passkey";
-import { type CityRow, type CountryRow, Places } from "@/components/admin/Places";
+import { Places } from "@/components/admin/Places";
 import { BAR, fmt, pct, Table } from "@/components/admin/Table";
 import { requireAdmin } from "@/lib/admin";
+import type { Bucket, Compare, Live as LiveStats, Stats } from "@/lib/admin-stats";
 import { AI_SOURCES } from "@/lib/analytics";
 import { dbReady, rpc } from "@/lib/db";
 import { getLatestRelease, getStars } from "@/lib/github";
-
-type Row = Record<string, string | number | null>;
-type Bucket = { t: string; visitors: number; views: number; downloads: number };
-type Stats = {
-  totals: { visitors: number; views: number; downloads: number; downloaders: number; testers: number; searches: number; appReports: number };
-  unit: "hour" | "day";
-  timeline: Bucket[];
-  hours: { h: number; visitors: number; views: number }[];
-  recent: { at: string; path: string; source: string; ref_host: string | null; campaign: string | null; country: string | null; city?: string | null; device: string | null }[];
-  places?: CityRow[];
-  live?: { now5: number; now30: number; hour: number; today: number; yesterday: number; downloadsToday: number; lastView: number | null; lastDownload: number | null };
-  sources: { source: string; visitors: number; downloaders: number; testers: number }[];
-  referrers: Row[];
-  campaigns: Row[];
-  landing: Row[];
-  pages: Row[];
-  clicks: { name: string; label: string | null; n: number; visitors: number }[];
-  searches: { name: string; query: string; n: number; empty: number }[];
-  tests: { name: string; label: string | null; visitors: number }[];
-  funnels: { name: string; label: string | null; n: number; visitors: number }[];
-  appReports: Row[];
-  countries: CountryRow[];
-  systems: { key: string; visitors: number }[];
-  devices: { key: string; visitors: number }[];
-  browsers: { key: string; visitors: number }[];
-  langs: { key: string; visitors: number }[];
-  bots: Row[];
-  botPages: Row[];
-};
 
 const RANGES = [
   { days: 1, label: "24 h" },
@@ -57,7 +29,6 @@ const country = (code: string) => {
 };
 
 const where = (code: string | null, city?: string | null) => [city, code ? country(code) : null].filter(Boolean).join(", ") || "–";
-const ago = (m: number | null) => (m === null ? "–" : m < 1 ? "agora" : m < 60 ? `há ${m} min` : m < 1440 ? `há ${Math.floor(m / 60)} h` : `há ${Math.floor(m / 1440)} d`);
 const change = (now: number, before: number) => (before ? Math.round(((now - before) / before) * 100) : null);
 
 /** What a number or a chart doesn't say by itself, on hover or keyboard focus instead of under the title. */
@@ -107,40 +78,6 @@ function Tile({ label, value, sub, trend, good = "up" }: { label: string; value:
         ) : null}
       </p>
       {sub ? <p className="mt-auto pt-2 text-[12px] text-muted">{sub}</p> : null}
-    </div>
-  );
-}
-
-/** The few numbers worth a glance right now, whatever the period picked. */
-function Live({ live }: { live: NonNullable<Stats["live"]> }) {
-  const n = (v: number) => <span className="font-mono tabular-nums text-fg">{fmt.format(v)}</span>;
-  const items: [string, React.ReactNode][] = [
-    ["hour", <>{n(live.hour)} na última hora</>],
-    [
-      "today",
-      <span key="today" className="cursor-help" title={`${fmt.format(live.yesterday)} ontem até esta hora`}>
-        {n(live.today)} hoje <span className="text-faint">/ {fmt.format(live.yesterday)} ontem</span>
-      </span>,
-    ],
-    ["downloads", <>{n(live.downloadsToday)} downloads hoje</>],
-    ["last", <>último acesso <span className="text-fg">{ago(live.lastView)}</span></>],
-    ["lastDl", <>último download <span className="text-fg">{ago(live.lastDownload)}</span></>],
-  ];
-  return (
-    <div className="card flex flex-wrap items-center gap-x-5 gap-y-2 px-4 py-3 text-[13px] text-muted">
-      <span className="flex items-center gap-2" title="Atualiza a cada minuto">
-        <span className="relative flex size-2.5">
-          {live.now5 ? <span className="absolute inline-flex size-full rounded-full bg-ok opacity-75 motion-safe:animate-ping" /> : null}
-          <span className={`relative inline-flex size-2.5 rounded-full ${live.now5 ? "bg-ok" : "bg-faint"}`} />
-        </span>
-        <span className="font-medium text-fg">{n(live.now5)} agora</span>
-        <span className="text-faint">/ {fmt.format(live.now30)} em 30 min</span>
-      </span>
-      {items.map(([key, value]) => (
-        <span key={key} className="flex items-center gap-5 before:hidden before:h-3 before:w-px before:bg-line-strong sm:before:block">
-          <span>{value}</span>
-        </span>
-      ))}
     </div>
   );
 }
@@ -313,7 +250,7 @@ const sourceLabel = (s: string) => (AI_SOURCES.has(s) ? `${s} · IA` : s);
  * What changed or needs a look, worded so it can be acted on: comparisons with the period just
  * before (only when that one had enough visits to compare), and the open loose ends.
  */
-function signals(stats: Stats, prev: Stats, release: string | null): Signal[] {
+function signals(stats: Stats, prev: Compare, release: string | null): Signal[] {
   const out: Signal[] = [];
   const t = stats.totals;
   const p = prev.totals;
@@ -336,7 +273,7 @@ function signals(stats: Stats, prev: Stats, release: string | null): Signal[] {
         out.push({ tone: "good", text: b ? `${sourceLabel(s.source)} trouxe ${fmt.format(s.visitors)} visitantes, contra ${fmt.format(b)} antes.` : `${sourceLabel(s.source)} começou a mandar gente: ${fmt.format(s.visitors)} visitantes.`, href: "#origens" });
       });
 
-    const seen = new Set(prev.countries.map((c) => c.key));
+    const seen = new Set(prev.countries);
     const fresh = stats.countries.filter((c) => c.key !== "?" && !seen.has(c.key)).slice(0, 4);
     if (fresh.length) out.push({ tone: "info", text: `Primeiras visitas de ${fresh.map((c) => country(c.key)).join(", ")}.`, href: "#mapa" });
   }
@@ -350,7 +287,7 @@ function signals(stats: Stats, prev: Stats, release: string | null): Signal[] {
     out.push({ tone: "info", text: `${fmt.format(unknown.length)} ${unknown.length === 1 ? "controle desconhecido testado" : "controles desconhecidos testados"} no site.`, href: "#controles" });
 
   if (t.appReports) {
-    const latest = release ? stats.appReports.filter((r) => r.version === release).reduce((n, r) => n + Number(r.n), 0) : 0;
+    const latest = release ? stats.appReports.filter((r) => r.version === release).reduce((n, r) => n + r.n, 0) : 0;
     out.push({
       tone: "warn",
       text: `${fmt.format(t.appReports)} ${t.appReports === 1 ? "report do app" : "reports do app"}${release ? `, ${fmt.format(latest)} da ${release}` : ""}.`,
@@ -361,7 +298,7 @@ function signals(stats: Stats, prev: Stats, release: string | null): Signal[] {
   const failed = stats.funnels.filter((f) => /:(error|failed)$/.test(f.name)).reduce((n, f) => n + f.n, 0);
   if (failed) out.push({ tone: "warn", text: `${fmt.format(failed)} ${failed === 1 ? "envio de formulário falhou" : "envios de formulário falharam"}.`, href: "#formularios" });
 
-  const asked = stats.bots.filter((b) => /-User$/.test(String(b.bot))).reduce((n, b) => n + Number(b.hits), 0);
+  const asked = stats.bots.filter((b) => /-User$/.test(b.bot)).reduce((n, b) => n + b.hits, 0);
   if (asked) out.push({ tone: "info", text: `Assistentes de IA abriram o site ${fmt.format(asked)} vezes para responder a alguém.`, href: "#robos" });
 
   const order = { warn: 0, good: 1, info: 2 };
@@ -376,9 +313,10 @@ export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
   const to = new Date();
   const from = new Date(to.getTime() - days * 86_400_000);
   const before = new Date(from.getTime() - days * 86_400_000);
-  const [stats, prev, release, stars] = await Promise.all([
+  const [stats, prev, live, release, stars] = await Promise.all([
     rpc<Stats>("admin_stats", { p_from: from.toISOString(), p_to: to.toISOString() }),
-    rpc<Stats>("admin_stats", { p_from: before.toISOString(), p_to: from.toISOString() }),
+    rpc<Compare>("admin_compare", { p_from: before.toISOString(), p_to: from.toISOString() }),
+    rpc<LiveStats>("admin_live"),
     getLatestRelease(),
     getStars(),
   ]);
@@ -390,7 +328,7 @@ export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
   const funnelErrors = (prefix: string) =>
     stats.funnels.filter((f) => f.name === `${prefix}:error` || f.name === `${prefix}:failed`).map((f) => [`${f.name.split(":")[1]} ${f.label ?? ""}`.trim(), f.n] as [string, number]);
   const clicksOf = (name: string) => stats.clicks.filter((c) => c.name === name);
-  const aiOf = (s: Stats) => s.sources.filter((x) => AI_SOURCES.has(x.source)).reduce((n, x) => n + x.visitors, 0);
+  const aiOf = (s: Stats | Compare) => s.sources.filter((x) => AI_SOURCES.has(x.source)).reduce((n, x) => n + x.visitors, 0);
   const aiVisitors = aiOf(stats);
   const unknownTests = stats.tests.filter((x) => x.name === "unknown");
 
@@ -398,7 +336,6 @@ export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
 
   return (
     <main className="mx-auto max-w-6xl px-4 pb-20 sm:px-6">
-      <AutoRefresh />
       <header className="flex flex-wrap items-center justify-between gap-3 pb-5 pt-6">
         <div className="flex items-baseline gap-3">
           <h1 className="text-[20px] font-semibold tracking-tight">OpenController admin</h1>
@@ -407,7 +344,7 @@ export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
         <AdminActions />
       </header>
 
-      {stats.live ? <Live live={stats.live} /> : null}
+      <Live initial={live} />
 
       <nav className={`mt-8 ${SEGMENTED}`} aria-label="Período">
         {RANGES.map((r) => (
@@ -470,11 +407,11 @@ export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
           />
           <Table
             rows={stats.referrers}
-            bar={(r) => Number(r.visitors)}
+            bar={(r) => r.visitors}
             cols={[
               { label: "Site de onde veio", value: (r) => r.host },
-              { label: "Visitantes", value: (r) => fmt.format(Number(r.visitors)), num: true },
-              { label: "Baixaram", value: (r) => pct(Number(r.downloaders), Number(r.visitors)), num: true },
+              { label: "Visitantes", value: (r) => fmt.format(r.visitors), num: true },
+              { label: "Baixaram", value: (r) => pct(r.downloaders, r.visitors), num: true },
             ]}
           />
         </div>
@@ -486,8 +423,8 @@ export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
               { label: "utm_source", value: (r) => r.source },
               { label: "utm_medium", value: (r) => r.medium ?? "–" },
               { label: "utm_campaign", value: (r) => r.campaign ?? "–" },
-              { label: "Visitantes", value: (r) => fmt.format(Number(r.visitors)), num: true },
-              { label: "Baixaram", value: (r) => pct(Number(r.downloaders), Number(r.visitors)), num: true },
+              { label: "Visitantes", value: (r) => fmt.format(r.visitors), num: true },
+              { label: "Baixaram", value: (r) => pct(r.downloaders, r.visitors), num: true },
             ]}
           />
         </div>
@@ -497,19 +434,19 @@ export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
         <div className="grid gap-8 lg:grid-cols-2">
           <Table
             rows={stats.landing}
-            bar={(r) => Number(r.visitors)}
+            bar={(r) => r.visitors}
             cols={[
               { label: "Página de entrada", value: (r) => r.path },
-              { label: "Visitantes", value: (r) => fmt.format(Number(r.visitors)), num: true },
-              { label: "Baixaram", value: (r) => pct(Number(r.downloaders), Number(r.visitors)), num: true },
+              { label: "Visitantes", value: (r) => fmt.format(r.visitors), num: true },
+              { label: "Baixaram", value: (r) => pct(r.downloaders, r.visitors), num: true },
             ]}
           />
           <Table
             rows={stats.pages}
-            bar={(r) => Number(r.views)}
+            bar={(r) => r.views}
             cols={[
               { label: "Página", value: (r) => r.path },
-              { label: "Vistas", value: (r) => fmt.format(Number(r.views)), num: true },
+              { label: "Vistas", value: (r) => fmt.format(r.views), num: true },
               { label: "Tempo", value: (r) => (r.secs === null ? "–" : `${r.secs}s`), num: true },
               { label: "Rolagem", value: (r) => (r.scroll === null ? "–" : `${r.scroll}%`), num: true },
             ]}
@@ -629,11 +566,11 @@ export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
       <Section id="reports" title="Reports do app" hint="O conteúdo de cada report vai só para o email.">
         <Table
           rows={stats.appReports}
-          bar={(r) => Number(r.n)}
+          bar={(r) => r.n}
           cols={[
             { label: "Versão", value: (r) => r.version },
             { label: "Sistema", value: (r) => r.system },
-            { label: "Reports", value: (r) => fmt.format(Number(r.n)), num: true },
+            { label: "Reports", value: (r) => fmt.format(r.n), num: true },
           ]}
         />
       </Section>
@@ -651,20 +588,20 @@ export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
         <div className="grid gap-8 lg:grid-cols-2">
           <Table
             rows={stats.bots}
-            bar={(r) => Number(r.hits)}
+            bar={(r) => r.hits}
             cols={[
               { label: "Robô", value: (r) => r.bot },
-              { label: "Acessos", value: (r) => fmt.format(Number(r.hits)), num: true },
-              { label: "Páginas", value: (r) => fmt.format(Number(r.pages)), num: true },
-              { label: "Último", value: (r) => when(String(r.last)), num: true },
+              { label: "Acessos", value: (r) => fmt.format(r.hits), num: true },
+              { label: "Páginas", value: (r) => fmt.format(r.pages), num: true },
+              { label: "Último", value: (r) => when(r.last), num: true },
             ]}
           />
           <Table
             rows={stats.botPages}
-            bar={(r) => Number(r.hits)}
+            bar={(r) => r.hits}
             cols={[
               { label: "Página lida", value: (r) => `${r.path} · ${r.bot}` },
-              { label: "Acessos", value: (r) => fmt.format(Number(r.hits)), num: true },
+              { label: "Acessos", value: (r) => fmt.format(r.hits), num: true },
             ]}
           />
         </div>

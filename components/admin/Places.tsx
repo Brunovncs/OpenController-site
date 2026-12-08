@@ -4,9 +4,7 @@ import { useState } from "react";
 import { type Place, WorldMap } from "@/components/admin/WorldMap";
 import { fmt, pct, Table } from "@/components/admin/Table";
 import centroids from "@/data/country-centroids.json";
-
-export type CountryRow = { key: string; visitors: number; downloaders?: number; mins?: number | null };
-export type CityRow = { country: string; city: string | null; lat: number | null; lon: number | null; visitors: number; downloaders: number; mins: number | null };
+import type { CityRow, CountryRow } from "@/lib/admin-stats";
 
 const regions = new Intl.DisplayNames(["pt-BR"], { type: "region" });
 const countryName = (code: string) => {

@@ -115,7 +115,8 @@ begin
 end $$;
 
 -- Everything the dashboard shows for a period, in one call. `visitor` changes every day, so
--- visitors over several days are the sum of each day's.
+-- visitors over several days are the sum of each day's. The period before is admin_compare, the
+-- "now" strip admin_live.
 create or replace function public.admin_stats(p_from timestamptz, p_to timestamptz, p_tz text default 'America/Sao_Paulo')
 returns jsonb language sql stable security invoker set search_path = public as $$
 with e as (select * from events where at >= p_from and at < p_to),
@@ -132,8 +133,6 @@ places as (
     count(distinct dl.visitor) as downloaders, max(v.at) as last
   from v left join dl using (visitor) where v.country is not null group by 1, 2
 ),
--- The last day whatever the period, for the "now" strip.
-day as (select * from events where type in ('view', 'click') and at >= now() - interval '2 days'),
 leaving as (
   select path, avg(value) as secs, avg((props->>'scroll')::numeric) as scroll
   from e where type = 'leave' group by path
@@ -160,12 +159,6 @@ select jsonb_build_object(
       'searches', count(*) filter (where type = 'search'),
       'appReports', count(*) filter (where type = 'app_report')
     ) from e),
-  'daily', (select coalesce(jsonb_agg(d order by d.day), '[]'::jsonb) from (
-      select (at at time zone p_tz)::date as day,
-        count(distinct visitor) filter (where type = 'view') as visitors,
-        count(*) filter (where type = 'view') as views,
-        count(*) filter (where type = 'click' and name = 'download') as downloads
-      from e group by 1) d),
   'unit', (select u from unit),
   'timeline', (select coalesce(jsonb_agg(jsonb_build_object(
         't', to_char(bk.b, 'YYYY-MM-DD"T"HH24:MI'),
@@ -184,17 +177,6 @@ select jsonb_build_object(
       select country, city, round(lat::numeric, 1) as lat, round(lon::numeric, 1) as lon, visitors, downloaders,
         floor(extract(epoch from now() - last) / 60)::int as mins
       from places order by visitors desc limit 600) s),
-  'live', (select jsonb_build_object(
-      'now5', count(distinct visitor) filter (where type = 'view' and at >= now() - interval '5 minutes'),
-      'now30', count(distinct visitor) filter (where type = 'view' and at >= now() - interval '30 minutes'),
-      'hour', count(distinct visitor) filter (where type = 'view' and at >= now() - interval '1 hour'),
-      'today', count(distinct visitor) filter (where type = 'view' and at >= (date_trunc('day', now() at time zone p_tz) at time zone p_tz)),
-      'yesterday', count(distinct visitor) filter (where type = 'view' and at >= (date_trunc('day', now() at time zone p_tz) at time zone p_tz) - interval '1 day'
-        and at < now() - interval '1 day'),
-      'downloadsToday', count(*) filter (where type = 'click' and name = 'download' and at >= (date_trunc('day', now() at time zone p_tz) at time zone p_tz)),
-      'lastView', floor(extract(epoch from now() - max(at) filter (where type = 'view')) / 60)::int,
-      'lastDownload', floor(extract(epoch from now() - max(at) filter (where type = 'click' and name = 'download')) / 60)::int
-    ) from day),
   'sources', (select coalesce(jsonb_agg(s), '[]'::jsonb) from (
       select coalesce(en.source, 'direct') as source, count(*) as visitors,
         count(dl.visitor) as downloaders, count(tst.visitor) as testers
@@ -254,7 +236,50 @@ select jsonb_build_object(
 );
 $$;
 
+-- The period before the one picked, for the trends and signals: only what the dashboard compares.
+create or replace function public.admin_compare(p_from timestamptz, p_to timestamptz)
+returns jsonb language sql stable security invoker set search_path = public as $$
+with e as (select * from events where at >= p_from and at < p_to),
+entries as (
+  select distinct on (visitor) visitor, source, country
+  from e where type = 'view' order by visitor, at
+)
+select jsonb_build_object(
+  'totals', (select jsonb_build_object(
+      'visitors', count(distinct visitor) filter (where type = 'view'),
+      'downloaders', count(distinct visitor) filter (where type = 'click' and name = 'download'),
+      'testers', count(distinct visitor) filter (where type = 'test'),
+      'searches', count(*) filter (where type = 'search'),
+      'appReports', count(*) filter (where type = 'app_report')
+    ) from e),
+  'sources', (select coalesce(jsonb_agg(s), '[]'::jsonb) from (
+      select coalesce(source, 'direct') as source, count(*) as visitors
+      from entries group by 1 order by 2 desc limit 40) s),
+  'countries', (select coalesce(jsonb_agg(distinct country), '[]'::jsonb) from entries where country is not null)
+);
+$$;
+
+-- The "now" strip: the last two days whatever the period, fetched again every minute.
+create or replace function public.admin_live(p_tz text default 'America/Sao_Paulo')
+returns jsonb language sql stable security invoker set search_path = public as $$
+select jsonb_build_object(
+  'now5', count(distinct visitor) filter (where type = 'view' and at >= now() - interval '5 minutes'),
+  'now30', count(distinct visitor) filter (where type = 'view' and at >= now() - interval '30 minutes'),
+  'hour', count(distinct visitor) filter (where type = 'view' and at >= now() - interval '1 hour'),
+  'today', count(distinct visitor) filter (where type = 'view' and at >= (date_trunc('day', now() at time zone p_tz) at time zone p_tz)),
+  'yesterday', count(distinct visitor) filter (where type = 'view' and at >= (date_trunc('day', now() at time zone p_tz) at time zone p_tz) - interval '1 day'
+    and at < now() - interval '1 day'),
+  'downloadsToday', count(*) filter (where type = 'click' and name = 'download' and at >= (date_trunc('day', now() at time zone p_tz) at time zone p_tz)),
+  'lastView', floor(extract(epoch from now() - max(at) filter (where type = 'view')) / 60)::int,
+  'lastDownload', floor(extract(epoch from now() - max(at) filter (where type = 'click' and name = 'download')) / 60)::int
+) from events where type in ('view', 'click') and at >= now() - interval '2 days';
+$$;
+
 revoke execute on function public.day_salt() from public, anon, authenticated;
 revoke execute on function public.admin_stats(timestamptz, timestamptz, text) from public, anon, authenticated;
+revoke execute on function public.admin_compare(timestamptz, timestamptz) from public, anon, authenticated;
+revoke execute on function public.admin_live(text) from public, anon, authenticated;
 grant execute on function public.day_salt() to service_role;
 grant execute on function public.admin_stats(timestamptz, timestamptz, text) to service_role;
+grant execute on function public.admin_compare(timestamptz, timestamptz) to service_role;
+grant execute on function public.admin_live(text) to service_role;

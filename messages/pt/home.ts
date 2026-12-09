@@ -46,7 +46,7 @@ const home: HomeMessages = {
     },
     custom: {
       title: "Do seu jeito",
-      body: "Mude o que qualquer botão faz, faça ele repetir enquanto segura ou não fazer nada, mire com o giroscópio, corrija um analógico que anda sozinho e salve uma configuração para cada jogo, que entra sozinha quando ele abre e pode ir para um amigo num arquivo. O Laboratório traz efeitos nos gatilhos do DualSense e, no Windows, o Flick Stick e o touchpad como mouse.",
+      body: "Mude o que qualquer botão faz, faça ele repetir enquanto segura ou não fazer nada, mire com o giroscópio, corrija um analógico que anda sozinho e salve uma configuração para cada jogo, que entra sozinha quando ele abre e pode ir para um amigo num arquivo. Ferramentas experimentais trazem efeitos nos gatilhos do DualSense e, no Windows, o Flick Stick e o touchpad como mouse.",
       setups: { default: "Padrão", racing: "Jogo de corrida", shooter: "Jogo de tiro" },
       inUse: "em uso",
     },
@@ -109,6 +109,7 @@ const home: HomeMessages = {
       title: "Linux",
       body: [
         "No Ubuntu 22.04, Debian 12, Fedora 36 ou mais novos, ou qualquer distribuição com glibc 2.35 ou mais recente. Funciona com jogos nativos e com Proton ou Wine.",
+        "Também há pacotes .deb e .rpm, em Todas as versões.",
       ],
       firstRun: "O instalador pede sua senha uma vez, para o app poder usar seus controles. No Steam Deck, crie uma senha antes rodando passwd no Konsole.",
     },
@@ -218,12 +219,12 @@ const home: HomeMessages = {
       {
         id: "gyro",
         q: "Os jogos podem usar o giroscópio do meu controle?",
-        a: "Jogos que só conhecem controle de Xbox não, mas o OpenController pode mirar com ele, em Movimento. No Windows ele também pode mostrar o controle aos jogos como um DualShock 4, em Informações, e aí os jogos e o Steam Input que leem movimento recebem o giroscópio. Isso é experimental e vem desligado, porque os jogos que só conhecem controle de Xbox deixam de vê-lo. Emuladores como o Cemu podem lê-lo pelo Laboratório.",
+        a: "Jogos que só conhecem controle de Xbox não, mas o OpenController pode mirar com ele, em Movimento. No Windows e no Linux ele também pode mostrar o controle aos jogos como um DualShock 4, em Informações, e aí os jogos e o Steam Input que leem movimento recebem o giroscópio. Isso é experimental e vem desligado, porque os jogos que só conhecem controle de Xbox deixam de vê-lo. Emuladores como o Cemu podem lê-lo, em Movimento.",
       },
       {
         id: "sticks",
         q: "Funciona com manche e volante?",
-        a: "Sim. Ele não mexe neles, então os jogos de voo e de corrida leem esses aparelhos direto, com torção, acelerador e force feedback. Para usar um Logitech Extreme 3D Pro, ou um Logitech G29 no Linux ou no Mac, num jogo de controle, abra-o no app e desligue o Modo nativo. Para outros, envie os dados deles pelo app.",
+        a: "Sim. Ele não mexe neles, então os jogos de voo e de corrida leem esses aparelhos direto, com torção, acelerador e force feedback. Para usar um Logitech Extreme 3D Pro, ou um Logitech G29 ou Driving Force GT no Linux ou no Mac, num jogo de controle, abra-o no app e desligue o Modo nativo. Para outros, envie os dados deles pelo app.",
       },
       {
         id: "players",
@@ -263,7 +264,7 @@ const home: HomeMessages = {
       {
         id: "finished",
         q: "Já está pronto?",
-        a: "Ainda não, está em beta. Alguns controles podem ainda não funcionar direito e alguns recursos faltam. Se algo der errado, <a>avise a gente</a>.",
+        a: "Sim, a versão 1.0 está pronta para usar. Controles continuam sendo adicionados e corrigidos, então se o seu não funcionar direito, <a>avise a gente</a>.",
       },
     ],
   },

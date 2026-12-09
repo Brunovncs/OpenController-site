@@ -33,7 +33,7 @@ const help: HelpMessages = {
         {
           h: "Gatillos adaptativos y vibración háptica",
           p: [
-            "Los juegos ven un mando de Xbox, así que no pueden usar los gatillos adaptativos. \"Native mode\", en la página del mando, devuelve el DualSense real a los juegos que lo admiten, con sus gatillos y, por cable, la vibración háptica. O bien \"Controller Lab\" da a los gatillos efectos propios en cualquier juego: resistencia, vibración o un clic. Hace lo mismo con los Flydigi Apex 3, 4 y 5, cuyos gatillos también ofrecen resistencia.",
+            "Los juegos ven un mando de Xbox, así que no pueden usar los gatillos adaptativos. \"Native mode\", en la página del mando, devuelve el DualSense real a los juegos que lo admiten, con sus gatillos y, por cable, la vibración háptica. O bien la sección \"Triggers\" les da efectos propios en cualquier juego: resistencia, vibración o un clic. Hace lo mismo con los Flydigi Apex 3, 4 y 5, cuyos gatillos también ofrecen resistencia.",
           ],
         },
         {
@@ -222,7 +222,7 @@ const help: HelpMessages = {
         {
           h: "Flick Stick",
           p: [
-            "En Windows, el Flick Stick de \"Controller Lab\" gira la cámara con el stick derecho como lo haría un mouse, con el giroscopio para la puntería fina. Configúralo por juego, con la aceleración del mouse del juego desactivada.",
+            "En Windows, el Flick Stick, en \"Sticks\", gira la cámara con el stick derecho como lo haría un mouse, con el giroscopio para la puntería fina. Configúralo por juego, con la aceleración del mouse del juego desactivada.",
           ],
         },
       ],
@@ -249,7 +249,7 @@ const help: HelpMessages = {
         {
           h: "Cuando es el hardware",
           p: [
-            "Si el drift es grande, una zona muerta que lo oculte también se traga movimientos pequeños reales, y el stick necesita limpieza o cambio. Para un botón gastado que pulsa dos veces, el filtro de botones de \"Controller Lab\" ignora la doble pulsación.",
+            "Si el drift es grande, una zona muerta que lo oculte también se traga movimientos pequeños reales, y el stick necesita limpieza o cambio. Para un botón gastado que pulsa dos veces, el filtro de botones, en \"Buttons\", ignora la doble pulsación.",
           ],
         },
       ],

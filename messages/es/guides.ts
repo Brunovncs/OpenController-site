@@ -106,7 +106,7 @@ const guides: GuidesMessages = {
         native: {
           title: "Xbox o nativo",
           body: [
-            "Por defecto los juegos reciben un mando de Xbox 360, con iconos de Xbox y vibración. No pueden usar la respuesta háptica ni los gatillos adaptativos, aunque la página \"Controller Lab\" de la app puede dar a los gatillos resistencia o vibración por su cuenta. En los juegos compatibles con el DualSense, activa \"Native mode\" en la página del mando: reciben iconos de PlayStation, gatillos adaptativos y, por cable, respuesta háptica. Los perfiles, el giroscopio y la reasignación se desactivan en \"Native mode\".",
+            "Por defecto los juegos reciben un mando de Xbox 360, con iconos de Xbox y vibración. No pueden usar la respuesta háptica ni los gatillos adaptativos, aunque la sección \"Triggers\" de la app puede darles resistencia o vibración por su cuenta. En los juegos compatibles con el DualSense, activa \"Native mode\" en la página del mando: reciben iconos de PlayStation, gatillos adaptativos y, por cable, respuesta háptica. Los perfiles, el giroscopio y la reasignación se desactivan en \"Native mode\".",
           ],
         },
         "gyro-touchpad": {
@@ -245,7 +245,7 @@ const guides: GuidesMessages = {
         triggers: {
           title: "Gatillos que hacen fuerza",
           body: [
-            "En el Apex 3, 4 y 5 los efectos de gatillo del Lab funcionan como en un DualSense: resistencia, vibración o un clic, en cualquier juego. Los mods hechos para los gatillos adaptativos de Flydigi envían sus efectos a OpenController mientras la app de Flydigi está cerrada.",
+            "En el Apex 3, 4 y 5 los efectos de gatillo, en \"Triggers\", funcionan como en un DualSense: resistencia, vibración o un clic, en cualquier juego. Los mods hechos para los gatillos adaptativos de Flydigi envían sus efectos a OpenController mientras la app de Flydigi está cerrada.",
           ],
         },
         "apex-2": {

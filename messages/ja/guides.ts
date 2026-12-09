@@ -102,7 +102,7 @@ const guides: GuidesMessages = {
         native: {
           title: "Xboxかネイティブか",
           body: [
-            "初期状態では、ゲームにはXbox 360コントローラーとして見え、Xboxのボタン表示と振動になります。ハプティックやアダプティブトリガーはゲームから使えませんが、アプリの「Controller Lab」ページでトリガーに独自の抵抗や振動をつけられます。DualSenseに対応したゲームでは、コントローラーのページで「Native mode」をオンにしてください。PlayStationのボタン表示、アダプティブトリガー、有線ならハプティックも使えます。「Native mode」の間は、プロファイル、ジャイロ、ボタンの割り当て変更はオフになります。",
+            "初期状態では、ゲームにはXbox 360コントローラーとして見え、Xboxのボタン表示と振動になります。ハプティックやアダプティブトリガーはゲームから使えませんが、アプリの「Triggers」セクションでトリガーに独自の抵抗や振動をつけられます。DualSenseに対応したゲームでは、コントローラーのページで「Native mode」をオンにしてください。PlayStationのボタン表示、アダプティブトリガー、有線ならハプティックも使えます。「Native mode」の間は、プロファイル、ジャイロ、ボタンの割り当て変更はオフになります。",
           ],
         },
         "gyro-touchpad": {
@@ -241,7 +241,7 @@ const guides: GuidesMessages = {
         triggers: {
           title: "押し返すトリガー",
           body: [
-            "Apex 3、4、5では、LabのトリガーエフェクトがDualSenseと同じように使えます。抵抗、振動、クリック感を、どのゲームでも。Flydigiのアダプティブトリガー向けに作られたゲームのModは、Flydigiのアプリを閉じている間、OpenControllerにエフェクトを送ります。",
+            "Apex 3、4、5では、「Triggers」のトリガーエフェクトがDualSenseと同じように使えます。抵抗、振動、クリック感を、どのゲームでも。Flydigiのアダプティブトリガー向けに作られたゲームのModは、Flydigiのアプリを閉じている間、OpenControllerにエフェクトを送ります。",
           ],
         },
         "apex-2": {

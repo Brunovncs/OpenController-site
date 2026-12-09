@@ -33,7 +33,7 @@ const help: HelpMessages = {
         {
           h: "Gatilhos adaptáveis e vibração háptica",
           p: [
-            "Os jogos veem um controle de Xbox, então não usam os gatilhos adaptáveis. O modo nativo, na página do controle, devolve o DualSense de verdade aos jogos que têm suporte, com os gatilhos deles e, pelo cabo, a vibração háptica. Ou o Laboratório dá aos gatilhos efeitos próprios em qualquer jogo: resistência, vibração ou um clique. Ele faz o mesmo nos Flydigi Apex 3, 4 e 5, cujos gatilhos também fazem força contra o dedo.",
+            "Os jogos veem um controle de Xbox, então não usam os gatilhos adaptáveis. O modo nativo, na página do controle, devolve o DualSense de verdade aos jogos que têm suporte, com os gatilhos deles e, pelo cabo, a vibração háptica. Ou a seção Gatilhos dá a eles efeitos próprios em qualquer jogo: resistência, vibração ou um clique. Ela faz o mesmo nos Flydigi Apex 3, 4 e 5, cujos gatilhos também fazem força contra o dedo.",
           ],
         },
         {
@@ -218,7 +218,7 @@ const help: HelpMessages = {
         {
           h: "Flick Stick",
           p: [
-            "No Windows, o Flick Stick do Laboratório vira a câmera com o analógico direito como um mouse faria, com o giroscópio para o ajuste fino. Configure por jogo, com a aceleração do mouse do jogo desligada.",
+            "No Windows, o Flick Stick, em Analógicos, vira a câmera com o analógico direito como um mouse faria, com o giroscópio para o ajuste fino. Configure por jogo, com a aceleração do mouse do jogo desligada.",
           ],
         },
       ],
@@ -245,7 +245,7 @@ const help: HelpMessages = {
         {
           h: "Quando é defeito físico",
           p: [
-            "Se o drift for grande, a zona morta que o esconde também engole movimentos pequenos de verdade, e aí o analógico precisa de limpeza ou troca. Para um botão gasto que aperta duas vezes, o filtro de botões do Laboratório ignora o toque duplo.",
+            "Se o drift for grande, a zona morta que o esconde também engole movimentos pequenos de verdade, e aí o analógico precisa de limpeza ou troca. Para um botão gasto que aperta duas vezes, o filtro de botões, em Botões, ignora o toque duplo.",
           ],
         },
       ],

@@ -35,6 +35,15 @@ describe("parseRelease on v0.9.13", () => {
     expect(old.assets["linux-x64"]?.sha256).toBeNull();
   });
 
+  it("offers the Linux tarball, not the .deb or .rpm listed before it", () => {
+    const packages = v0913.assets
+      .filter((a) => a.name.endsWith(".tar.gz"))
+      .flatMap((a) => [".deb", ".rpm"].map((ext) => ({ ...a, name: a.name.replace(".tar.gz", ext) })));
+    const withPackages = parseRelease({ ...v0913, assets: [...packages, ...v0913.assets] } as ApiRelease);
+    expect(withPackages.assets["linux-x64"]?.name).toBe("open-controller-0.9.13-linux-x64.tar.gz");
+    expect(withPackages.assets["linux-arm64"]?.name).toBe("open-controller-0.9.13-linux-arm64.tar.gz");
+  });
+
   it("picks the builds per system", () => {
     expect(platformsFor("windows", release)).toEqual(["windows-x64", "windows-arm64"]);
     expect(platformsFor("linux", release)).toEqual(["linux-x64", "linux-arm64"]);

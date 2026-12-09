@@ -113,7 +113,7 @@ const guides: GuidesMessages = {
         native: {
           title: "Xbox ou natif",
           body: [
-            "Par défaut, les jeux reçoivent une manette Xbox 360, avec les icônes Xbox et la vibration. Ils ne peuvent pas utiliser le retour haptique ni les gâchettes adaptatives, mais la page « Controller Lab » de l'app peut donner aux gâchettes sa propre résistance ou vibration. Pour les jeux qui prennent en charge la DualSense, active « Native mode » sur la page de la manette : ils reçoivent les icônes PlayStation, les gâchettes adaptatives et, en filaire, le retour haptique. Les profils, le gyroscope et la réassignation sont désactivés en « Native mode ».",
+            "Par défaut, les jeux reçoivent une manette Xbox 360, avec les icônes Xbox et la vibration. Ils ne peuvent pas utiliser le retour haptique ni les gâchettes adaptatives, mais la section « Triggers » de l'app peut leur donner sa propre résistance ou vibration. Pour les jeux qui prennent en charge la DualSense, active « Native mode » sur la page de la manette : ils reçoivent les icônes PlayStation, les gâchettes adaptatives et, en filaire, le retour haptique. Les profils, le gyroscope et la réassignation sont désactivés en « Native mode ».",
           ],
         },
         "gyro-touchpad": {
@@ -252,7 +252,7 @@ const guides: GuidesMessages = {
         triggers: {
           title: "Des gâchettes qui résistent",
           body: [
-            "Sur les Apex 3, 4 et 5, les effets de gâchette du Lab marchent comme sur une DualSense : résistance, vibration ou un clic, dans n'importe quel jeu. Les mods faits pour les gâchettes adaptatives de Flydigi envoient leurs effets à OpenController tant que l'appli de Flydigi est fermée.",
+            "Sur les Apex 3, 4 et 5, les effets de gâchette, dans « Triggers », marchent comme sur une DualSense : résistance, vibration ou un clic, dans n'importe quel jeu. Les mods faits pour les gâchettes adaptatives de Flydigi envoient leurs effets à OpenController tant que l'appli de Flydigi est fermée.",
           ],
         },
         "apex-2": {

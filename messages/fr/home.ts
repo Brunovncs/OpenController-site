@@ -46,7 +46,7 @@ const home: HomeMessages = {
     },
     custom: {
       title: "À ta façon",
-      body: "Change ce que fait n'importe quel bouton, fais-le se répéter tant que tu le tiens ou ne rien faire, vise avec le gyroscope, corrige un stick qui dérive, et enregistre une config pour chaque jeu, qui s'active quand le jeu s'ouvre et peut passer à un ami dans un fichier. Le « Controller Lab » ajoute des effets de gâchette sur une DualSense, plus le Flick Stick et le pavé tactile comme souris sous Windows.",
+      body: "Change ce que fait n'importe quel bouton, fais-le se répéter tant que tu le tiens ou ne rien faire, vise avec le gyroscope, corrige un stick qui dérive, et enregistre une config pour chaque jeu, qui s'active quand le jeu s'ouvre et peut passer à un ami dans un fichier. Des outils expérimentaux ajoutent des effets de gâchette sur une DualSense, plus le Flick Stick et le pavé tactile comme souris sous Windows.",
       setups: { default: "Par défaut", racing: "Jeu de course", shooter: "Jeu de tir" },
       inUse: "actif",
     },
@@ -109,6 +109,7 @@ const home: HomeMessages = {
       title: "Linux",
       body: [
         "Sur Ubuntu 22.04, Debian 12, Fedora 36 ou plus récent, ou toute distribution avec glibc 2.35 ou plus. Marche avec les jeux natifs et avec Proton ou Wine.",
+        "Il y a aussi des paquets .deb et .rpm, dans Toutes les versions.",
       ],
       firstRun: "L'installateur demande ton mot de passe une fois pour donner à l'app l'accès à tes manettes. Sur un Steam Deck, définis d'abord un mot de passe en lançant passwd dans Konsole.",
     },
@@ -218,12 +219,12 @@ const home: HomeMessages = {
       {
         id: "gyro",
         q: "Les jeux peuvent-ils utiliser le gyroscope de ma manette ?",
-        a: "Les jeux qui ne connaissent que les manettes Xbox, non, mais OpenController peut viser avec, dans « Motion ». Sous Windows, il peut aussi présenter ta manette aux jeux comme une DualShock 4, dans « Information », pour que les jeux et Steam Input qui lisent le mouvement reçoivent le gyroscope. C'est expérimental et désactivé par défaut, car les jeux qui ne connaissent que les manettes Xbox ne la voient alors plus. Les émulateurs comme Cemu peuvent le lire depuis le « Controller Lab ».",
+        a: "Les jeux qui ne connaissent que les manettes Xbox, non, mais OpenController peut viser avec, dans « Motion ». Sous Windows et Linux, il peut aussi présenter ta manette aux jeux comme une DualShock 4, dans « Information », pour que les jeux et Steam Input qui lisent le mouvement reçoivent le gyroscope. C'est expérimental et désactivé par défaut, car les jeux qui ne connaissent que les manettes Xbox ne la voient alors plus. Les émulateurs comme Cemu peuvent le lire, dans « Motion ».",
       },
       {
         id: "sticks",
         q: "Ça marche avec les joysticks de vol et les volants ?",
-        a: "Oui. Il les laisse tels quels, donc les jeux de vol et de course les lisent directement, avec la rotation, la manette des gaz et le retour de force. Pour utiliser un Logitech Extreme 3D Pro, ou un Logitech G29 sous Linux ou Mac, dans un jeu à la manette, ouvre-le dans l'app et désactive « Native mode ». Pour les autres, envoie leurs détails depuis l'app.",
+        a: "Oui. Il les laisse tels quels, donc les jeux de vol et de course les lisent directement, avec la rotation, la manette des gaz et le retour de force. Pour utiliser un Logitech Extreme 3D Pro, ou un Logitech G29 ou Driving Force GT sous Linux ou Mac, dans un jeu à la manette, ouvre-le dans l'app et désactive « Native mode ». Pour les autres, envoie leurs détails depuis l'app.",
       },
       {
         id: "players",
@@ -263,7 +264,7 @@ const home: HomeMessages = {
       {
         id: "finished",
         q: "C'est terminé ?",
-        a: "Pas encore, c'est en bêta. Certaines manettes peuvent ne pas encore bien marcher et il manque des fonctions. Si quelque chose ne va pas, <a>préviens-nous</a>.",
+        a: "Oui, la version 1.0 est prête à l'emploi. Des manettes continuent d'être ajoutées et corrigées, donc si la tienne ne marche pas bien, <a>préviens-nous</a>.",
       },
     ],
   },

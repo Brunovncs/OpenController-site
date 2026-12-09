@@ -67,7 +67,8 @@ export function parseRelease(r: ApiRelease): Release {
   const assets: Partial<Record<Platform, Asset>> = {};
   const byName = new Map(r.assets.map((a) => [a.name, a]));
   for (const a of r.assets) {
-    if (a.name.endsWith(".sha256")) continue;
+    // Linux also has .deb and .rpm packages next to the tarball, which is the one offered.
+    if (a.name.endsWith(".sha256") || a.name.endsWith(".deb") || a.name.endsWith(".rpm")) continue;
     // Windows has an installer and a zip to run without installing; the installer comes first.
     const setup = PLATFORMS.find((p) => a.name.includes(`-${p}-setup.`));
     const platform = setup ?? PLATFORMS.find((p) => a.name.includes(`-${p}.`));

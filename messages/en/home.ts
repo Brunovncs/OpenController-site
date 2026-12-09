@@ -46,7 +46,7 @@ const home = {
     },
     custom: {
       title: "Your way",
-      body: "Change what any button does, make it repeat while held or do nothing, aim with the gyro, fix a stick that drifts, and save a setup for each game that switches on when the game opens and can go to a friend as a file. The Controller Lab adds trigger effects on a DualSense, plus Flick Stick and the touchpad as a mouse on Windows.",
+      body: "Change what any button does, make it repeat while held or do nothing, aim with the gyro, fix a stick that drifts, and save a setup for each game that switches on when the game opens and can go to a friend as a file. Experimental tools add trigger effects on a DualSense, plus Flick Stick and the touchpad as a mouse on Windows.",
       setups: { default: "Default", racing: "Racing game", shooter: "Shooter" },
       inUse: "in use",
     },
@@ -109,6 +109,7 @@ const home = {
       title: "Linux",
       body: [
         "On Ubuntu 22.04, Debian 12, Fedora 36 or newer, or any distribution with glibc 2.35 or later. Works with native games and with Proton or Wine.",
+        "There are also .deb and .rpm packages, under All releases.",
       ],
       firstRun: "The installer asks for your password once to give the app access to your controllers. On a Steam Deck, set a password first by running passwd in Konsole.",
     },
@@ -220,12 +221,12 @@ const home = {
       {
         id: "gyro",
         q: "Can games use my controller's gyro?",
-        a: "Games that only know Xbox controllers can't, but OpenController can aim with it, under Motion. On Windows it can also show your controller to games as a DualShock 4, under Information, so games and Steam Input that read motion get the gyro. That is experimental and off by default, because games that only know Xbox controllers then don't see it. Emulators like Cemu can read it from the Controller Lab.",
+        a: "Games that only know Xbox controllers can't, but OpenController can aim with it, under Motion. On Windows and Linux it can also show your controller to games as a DualShock 4, under Information, so games and Steam Input that read motion get the gyro. That is experimental and off by default, because games that only know Xbox controllers then don't see it. Emulators like Cemu can read it, under Motion.",
       },
       {
         id: "sticks",
         q: "Does it work with flight sticks and wheels?",
-        a: "Yes. It leaves them as they are, so flight and racing games read them directly, with twist, throttle and force feedback. To use a Logitech Extreme 3D Pro, or a Logitech G29 on Linux or Mac, in a gamepad game, open it in the app and turn off Native mode. For others, send their details from the app.",
+        a: "Yes. It leaves them as they are, so flight and racing games read them directly, with twist, throttle and force feedback. To use a Logitech Extreme 3D Pro, or a Logitech G29 or Driving Force GT on Linux or Mac, in a gamepad game, open it in the app and turn off Native mode. For others, send their details from the app.",
       },
       {
         id: "players",
@@ -265,7 +266,7 @@ const home = {
       {
         id: "finished",
         q: "Is it finished?",
-        a: "Not yet, it's in beta. Some controllers may not work right yet and some features are missing. If something goes wrong, <a>let us know</a>.",
+        a: "Yes, version 1.0 is ready to use. Controllers keep being added and fixed, so if yours doesn't work right, <a>let us know</a>.",
       },
     ],
   },

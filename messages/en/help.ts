@@ -28,7 +28,7 @@ const help = {
   },
   articles: {
     "ps5-controller-on-pc": {
-      updated: "2026-11-22",
+      updated: "2026-12-09",
       title: "Use a PS5 controller on PC",
       metaTitle: "How to use a PS5 controller (DualSense) on PC",
       description: "Connect a DualSense by cable or Bluetooth and play any PC game with it, even games that only know the Xbox controller.",
@@ -43,7 +43,7 @@ const help = {
         {
           h: "Adaptive triggers and haptics",
           p: [
-            "Games see an Xbox controller, so they can't use the adaptive triggers. Native mode, on the controller's page, gives the real DualSense back to the games that support it, with their triggers and, over the cable, haptic feedback. Or the Controller Lab gives the triggers effects of its own, in any game: resistance, vibration or a click. It does the same on the Flydigi Apex 3, 4 and 5, whose triggers push back too.",
+            "Games see an Xbox controller, so they can't use the adaptive triggers. Native mode, on the controller's page, gives the real DualSense back to the games that support it, with their triggers and, over the cable, haptic feedback. Or the Triggers section gives them effects of its own, in any game: resistance, vibration or a click. It does the same on the Flydigi Apex 3, 4 and 5, whose triggers push back too.",
           ],
         },
         {
@@ -217,7 +217,7 @@ const help = {
       related: ["ps4-controller-on-pc", "ps5-controller-on-pc", "gyro-aiming-on-pc"],
     },
     "gyro-aiming-on-pc": {
-      updated: "2026-11-18",
+      updated: "2026-12-09",
       title: "Gyro aiming on PC",
       metaTitle: "Gyro aiming on PC with a PlayStation or Switch controller",
       description: "Aim by turning your controller in any PC game, with a DualSense, DualShock 4, Switch Pro, Joy-Con or Steam Deck.",
@@ -238,14 +238,14 @@ const help = {
         {
           h: "Flick Stick",
           p: [
-            "On Windows, the Controller Lab's Flick Stick turns the camera with the right stick as a mouse would, with the gyro for fine aim. Set it up per game, with the game's mouse acceleration off.",
+            "On Windows, Flick Stick, under Sticks, turns the camera with the right stick as a mouse would, with the gyro for fine aim. Set it up per game, with the game's mouse acceleration off.",
           ],
         },
       ],
       related: ["ps5-controller-on-pc", "switch-controller-on-pc", "stick-drift-fix"],
     },
     "stick-drift-fix": {
-      updated: "2026-11-18",
+      updated: "2026-12-09",
       title: "Fix stick drift on PC",
       metaTitle: "Fix controller stick drift on PC, for every game",
       description: "Measure a drifting stick, re-centre it and set a deadzone just big enough, once, for every PC game.",
@@ -266,7 +266,7 @@ const help = {
         {
           h: "When it's the hardware",
           p: [
-            "If the drift is large, a deadzone that hides it also swallows small real movements, and the stick needs cleaning or replacing. For a worn button that presses twice, the Controller Lab's button filter ignores the double press.",
+            "If the drift is large, a deadzone that hides it also swallows small real movements, and the stick needs cleaning or replacing. For a worn button that presses twice, the button filter, under Buttons, ignores the double press.",
           ],
         },
       ],

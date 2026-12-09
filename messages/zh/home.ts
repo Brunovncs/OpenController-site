@@ -46,7 +46,7 @@ const home: HomeMessages = {
     },
     custom: {
       title: "随你设置",
-      body: "修改任意按键的功能，设置按住时连发或让按键不起作用，用陀螺仪瞄准，修正漂移的摇杆，还能为每个游戏保存一套设置，游戏打开时自动启用，也能导出成文件分享给朋友。“手柄实验室”为 DualSense 提供扳机效果，在 Windows 上还有 Flick Stick 和触摸板鼠标。",
+      body: "修改任意按键的功能，设置按住时连发或让按键不起作用，用陀螺仪瞄准，修正漂移的摇杆，还能为每个游戏保存一套设置，游戏打开时自动启用，也能导出成文件分享给朋友。实验性功能为 DualSense 提供扳机效果，在 Windows 上还有 Flick Stick 和触摸板鼠标。",
       setups: { default: "默认", racing: "赛车游戏", shooter: "射击游戏" },
       inUse: "使用中",
     },
@@ -109,6 +109,7 @@ const home: HomeMessages = {
       title: "Linux",
       body: [
         "需要 Ubuntu 22.04、Debian 12、Fedora 36 或更新版本，或任何 glibc 2.35 及以上的发行版。原生游戏和 Proton、Wine 都能用。",
+        "在“所有版本”中还有 .deb 和 .rpm 安装包。",
       ],
       firstRun: "安装程序会请求输入一次密码，让应用能访问手柄。在 Steam Deck 上，请先在 Konsole 中运行 passwd 设置密码。",
     },
@@ -218,12 +219,12 @@ const home: HomeMessages = {
       {
         id: "gyro",
         q: "游戏能用我手柄的陀螺仪吗？",
-        a: "只认 Xbox 手柄的游戏不能，但 OpenController 可以用它瞄准，在“体感”中设置。在 Windows 上，它还能在“信息”页把手柄以 DualShock 4 的身份提供给游戏，这样读取体感的游戏和 Steam Input 就能拿到陀螺仪数据。这是实验性功能，默认关闭，因为只认 Xbox 手柄的游戏到时会识别不到它。Cemu 等模拟器可以通过“手柄实验室”读取陀螺仪。",
+        a: "只认 Xbox 手柄的游戏不能，但 OpenController 可以用它瞄准，在“体感”中设置。在 Windows 和 Linux 上，它还能在“信息”页把手柄以 DualShock 4 的身份提供给游戏，这样读取体感的游戏和 Steam Input 就能拿到陀螺仪数据。这是实验性功能，默认关闭，因为只认 Xbox 手柄的游戏到时会识别不到它。Cemu 等模拟器可以读取陀螺仪，在“体感”中设置。",
       },
       {
         id: "sticks",
         q: "支持飞行摇杆和方向盘吗？",
-        a: "支持。它会保持这些设备原样，飞行和赛车游戏直接读取，扭转、油门和力反馈都能用。要在手柄游戏中使用 Logitech Extreme 3D Pro，或在 Linux、Mac 上使用 Logitech G29，请在应用中打开它并关闭“原生模式”。其他设备可以从应用中发送设备信息。",
+        a: "支持。它会保持这些设备原样，飞行和赛车游戏直接读取，扭转、油门和力反馈都能用。要在手柄游戏中使用 Logitech Extreme 3D Pro，或在 Linux、Mac 上使用 Logitech G29 或 Driving Force GT，请在应用中打开它并关闭“原生模式”。其他设备可以从应用中发送设备信息。",
       },
       {
         id: "players",
@@ -263,7 +264,7 @@ const home: HomeMessages = {
       {
         id: "finished",
         q: "已经是正式版了吗？",
-        a: "还没有，目前是测试版。有些手柄可能还不能正常使用，有些功能也还没有。遇到问题请<a>告诉我们</a>。",
+        a: "是的，1.0 是第一个正式版。我们还在继续添加和修正手柄支持，如果你的手柄不能正常使用，请<a>告诉我们</a>。",
       },
     ],
   },

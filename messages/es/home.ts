@@ -46,7 +46,7 @@ const home: HomeMessages = {
     },
     custom: {
       title: "A tu manera",
-      body: "Cambia lo que hace cualquier botón, haz que se repita mientras lo mantienes o que no haga nada, apunta con el giroscopio, corrige un stick con drift y guarda una configuración para cada juego que se activa sola al abrirlo y que puedes pasar a un amigo en un archivo. \"Controller Lab\" añade efectos en los gatillos del DualSense y, en Windows, Flick Stick y el touchpad como mouse.",
+      body: "Cambia lo que hace cualquier botón, haz que se repita mientras lo mantienes o que no haga nada, apunta con el giroscopio, corrige un stick con drift y guarda una configuración para cada juego que se activa sola al abrirlo y que puedes pasar a un amigo en un archivo. Herramientas experimentales añaden efectos en los gatillos del DualSense y, en Windows, Flick Stick y el touchpad como mouse.",
       setups: { default: "Predeterminado", racing: "Juego de carreras", shooter: "Shooter" },
       inUse: "en uso",
     },
@@ -109,6 +109,7 @@ const home: HomeMessages = {
       title: "Linux",
       body: [
         "En Ubuntu 22.04, Debian 12, Fedora 36 o más nuevos, o cualquier distribución con glibc 2.35 o posterior. Funciona con juegos nativos y con Proton o Wine.",
+        "También hay paquetes .deb y .rpm, en Todas las versiones.",
       ],
       firstRun: "El instalador pide tu contraseña una vez para dar a la app acceso a tus mandos. En una Steam Deck, primero crea una contraseña ejecutando passwd en Konsole.",
     },
@@ -218,12 +219,12 @@ const home: HomeMessages = {
       {
         id: "gyro",
         q: "¿Pueden los juegos usar el giroscopio de mi mando?",
-        a: "Los juegos que solo conocen mandos de Xbox no pueden, pero OpenController puede apuntar con él, en \"Motion\". En Windows también puede mostrar tu mando a los juegos como un DualShock 4, en \"Information\", para que los juegos y Steam Input que leen movimiento reciban el giroscopio. Es experimental y está desactivado por defecto, porque entonces los juegos que solo conocen mandos de Xbox no lo ven. Emuladores como Cemu pueden leerlo desde \"Controller Lab\".",
+        a: "Los juegos que solo conocen mandos de Xbox no pueden, pero OpenController puede apuntar con él, en \"Motion\". En Windows y Linux también puede mostrar tu mando a los juegos como un DualShock 4, en \"Information\", para que los juegos y Steam Input que leen movimiento reciban el giroscopio. Es experimental y está desactivado por defecto, porque entonces los juegos que solo conocen mandos de Xbox no lo ven. Emuladores como Cemu pueden leerlo, en \"Motion\".",
       },
       {
         id: "sticks",
         q: "¿Funciona con joysticks de vuelo y volantes?",
-        a: "Sí. Los deja como están, así que los juegos de vuelo y de carreras los leen directamente, con giro, acelerador y force feedback. Para usar un Logitech Extreme 3D Pro, o un Logitech G29 en Linux o Mac, en un juego de mando, ábrelo en la app y desactiva \"Native mode\". Para otros, envía sus datos desde la app.",
+        a: "Sí. Los deja como están, así que los juegos de vuelo y de carreras los leen directamente, con giro, acelerador y force feedback. Para usar un Logitech Extreme 3D Pro, o un Logitech G29 o Driving Force GT en Linux o Mac, en un juego de mando, ábrelo en la app y desactiva \"Native mode\". Para otros, envía sus datos desde la app.",
       },
       {
         id: "players",
@@ -263,7 +264,7 @@ const home: HomeMessages = {
       {
         id: "finished",
         q: "¿Está terminado?",
-        a: "Todavía no, está en beta. Puede que algunos mandos aún no funcionen bien y faltan algunas funciones. Si algo sale mal, <a>avísanos</a>.",
+        a: "Sí, la versión 1.0 está lista para usar. Se siguen añadiendo y arreglando mandos, así que si el tuyo no funciona bien, <a>avísanos</a>.",
       },
     ],
   },

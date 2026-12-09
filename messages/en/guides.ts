@@ -72,7 +72,7 @@ const pick = (n: GuideNoun, one: string, many: string) => (n.plural ? many : one
 
 const copy = {
   dualsense: {
-    updated: "2026-11-18",
+    updated: "2026-12-09",
     title: "PS5 DualSense on PC: works in any game, with gyro | OpenController",
     description:
       "Use the PS5 DualSense in any PC game as an Xbox controller, over USB or Bluetooth. Gyro aiming, touchpad as buttons, light bar. Free for Windows and Linux.",
@@ -80,7 +80,7 @@ const copy = {
       native: {
         title: "Xbox or native",
         body: [
-          "By default games get an Xbox 360 controller, with Xbox prompts and rumble. They can't use the haptics or the adaptive triggers, though the app's Lab page can give the triggers resistance or vibration of its own. For games that support the DualSense, turn on Native mode on the controller's page: they get PlayStation prompts, adaptive triggers and, by cable, haptics. Profiles, gyro and remapping are off in Native mode.",
+          "By default games get an Xbox 360 controller, with Xbox prompts and rumble. They can't use the haptics or the adaptive triggers, though the app's Triggers section can give them resistance or vibration of its own. For games that support the DualSense, turn on Native mode on the controller's page: they get PlayStation prompts, adaptive triggers and, by cable, haptics. Profiles, gyro and remapping are off in Native mode.",
         ],
       },
       "gyro-touchpad": {
@@ -209,7 +209,7 @@ const copy = {
   },
 
   "flydigi-apex": {
-    updated: "2026-11-23",
+    updated: "2026-12-09",
     title: "Flydigi Apex 2, 3, 4 and 5 on PC | OpenController",
     description:
       "Use the Flydigi Apex 2 to 6 in any PC game as an Xbox controller, with the extra buttons mapped and trigger effects on the Apex 3, 4 and 5. Free.",
@@ -224,7 +224,7 @@ const copy = {
       triggers: {
         title: "Triggers that push back",
         body: [
-          "On the Apex 3, 4 and 5 the Lab's trigger effects work as on a DualSense: resistance, vibration or a click, in any game. Game mods made for Flydigi's adaptive triggers send their effects to OpenController while Flydigi's app is closed.",
+          "On the Apex 3, 4 and 5 the trigger effects, under Triggers, work as on a DualSense: resistance, vibration or a click, in any game. Game mods made for Flydigi's adaptive triggers send their effects to OpenController while Flydigi's app is closed.",
         ],
       },
       "apex-2": {
@@ -246,7 +246,7 @@ const guides = {
    * changes, in English and the translations alike; a translation sets its own only when it changed
    * alone, later (lib/guides.ts takes the newer).
    */
-  updated: "2026-11-23",
+  updated: "2026-12-09",
   names: names as Record<GuideSlug, GuideName>,
 
   /** The page's h1 and link text: "DualSense on PC". */

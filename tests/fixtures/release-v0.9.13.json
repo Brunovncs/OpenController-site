@@ -1,0 +1,91 @@
+{
+  "assets": [
+    {
+      "browser_download_url": "https://github.com/Brunovncs/OpenController/releases/download/v0.9.13/open-controller-0.9.13-linux-arm64.tar.gz",
+      "digest": "sha256:46a943b038d5e2a2fede5f08b4f1ed496ac7db577c59fd3c04ec2d9bc5e9e56e",
+      "name": "open-controller-0.9.13-linux-arm64.tar.gz",
+      "size": 11409766
+    },
+    {
+      "browser_download_url": "https://github.com/Brunovncs/OpenController/releases/download/v0.9.13/open-controller-0.9.13-linux-arm64.tar.gz.sha256",
+      "digest": "sha256:bc9e90d57de477d1cce21b7aac12f3ba04a20e7c549e1dacf9ade3e1cd9a9986",
+      "name": "open-controller-0.9.13-linux-arm64.tar.gz.sha256",
+      "size": 108
+    },
+    {
+      "browser_download_url": "https://github.com/Brunovncs/OpenController/releases/download/v0.9.13/open-controller-0.9.13-linux-x64.tar.gz",
+      "digest": "sha256:3c056ee064cd7a622c2d3a7d0ede4d376d5474756a3d980ca590d236f04bae44",
+      "name": "open-controller-0.9.13-linux-x64.tar.gz",
+      "size": 12546215
+    },
+    {
+      "browser_download_url": "https://github.com/Brunovncs/OpenController/releases/download/v0.9.13/open-controller-0.9.13-linux-x64.tar.gz.sha256",
+      "digest": "sha256:a4987480b56600f45d8e84e32e7de2a564c4c3c333fed0f180a66585bdc18755",
+      "name": "open-controller-0.9.13-linux-x64.tar.gz.sha256",
+      "size": 106
+    },
+    {
+      "browser_download_url": "https://github.com/Brunovncs/OpenController/releases/download/v0.9.13/open-controller-0.9.13-macos-universal.zip",
+      "digest": "sha256:d14f49a8d7391401bc4a433a2e8eb09922ecb0adad5c94011adcb1b3cc16ad9f",
+      "name": "open-controller-0.9.13-macos-universal.zip",
+      "size": 12287605
+    },
+    {
+      "browser_download_url": "https://github.com/Brunovncs/OpenController/releases/download/v0.9.13/open-controller-0.9.13-macos-universal.zip.sha256",
+      "digest": "sha256:18c004fe2f90d3738fe7ae71369e92ffa702d754574234a70931a02cb4c0ca4a",
+      "name": "open-controller-0.9.13-macos-universal.zip.sha256",
+      "size": 109
+    },
+    {
+      "browser_download_url": "https://github.com/Brunovncs/OpenController/releases/download/v0.9.13/open-controller-0.9.13-windows-arm64-setup.exe",
+      "digest": "sha256:a221fd5a21a2eb33fb2155d2b92360d7c734fdd945b3d06a9da0b50e2938704c",
+      "name": "open-controller-0.9.13-windows-arm64-setup.exe",
+      "size": 6265771
+    },
+    {
+      "browser_download_url": "https://github.com/Brunovncs/OpenController/releases/download/v0.9.13/open-controller-0.9.13-windows-arm64-setup.exe.sha256",
+      "digest": "sha256:98d560042f2e73b038b19c737a447b34b7d60ee75f4cad674a80f2f248f75410",
+      "name": "open-controller-0.9.13-windows-arm64-setup.exe.sha256",
+      "size": 114
+    },
+    {
+      "browser_download_url": "https://github.com/Brunovncs/OpenController/releases/download/v0.9.13/open-controller-0.9.13-windows-arm64.zip",
+      "digest": "sha256:6ecc49af142c2d3c1bf717979330bc3a4dcf73b5d25d5046bc6dbc84acbaf4ea",
+      "name": "open-controller-0.9.13-windows-arm64.zip",
+      "size": 6543511
+    },
+    {
+      "browser_download_url": "https://github.com/Brunovncs/OpenController/releases/download/v0.9.13/open-controller-0.9.13-windows-arm64.zip.sha256",
+      "digest": "sha256:cb737fc86e864ef6b7ee10763f8ffb4e6272ed58b89512ce09c4849832d105dd",
+      "name": "open-controller-0.9.13-windows-arm64.zip.sha256",
+      "size": 108
+    },
+    {
+      "browser_download_url": "https://github.com/Brunovncs/OpenController/releases/download/v0.9.13/open-controller-0.9.13-windows-x64-setup.exe",
+      "digest": "sha256:3d40d8f09b777c9836e4d4c182d3d54a54c1ce739e0731a6c8be8b32276f8f45",
+      "name": "open-controller-0.9.13-windows-x64-setup.exe",
+      "size": 6734178
+    },
+    {
+      "browser_download_url": "https://github.com/Brunovncs/OpenController/releases/download/v0.9.13/open-controller-0.9.13-windows-x64-setup.exe.sha256",
+      "digest": "sha256:eb208b93bd73eff9d5ea10463bd5dcb98f72f751b49b383ff1028cd203ee1dfa",
+      "name": "open-controller-0.9.13-windows-x64-setup.exe.sha256",
+      "size": 112
+    },
+    {
+      "browser_download_url": "https://github.com/Brunovncs/OpenController/releases/download/v0.9.13/open-controller-0.9.13-windows-x64.zip",
+      "digest": "sha256:7ec14a53b917181f4b97bbd63f721325e9e905cf70dcf8aaf4e6d50b10507afd",
+      "name": "open-controller-0.9.13-windows-x64.zip",
+      "size": 6961003
+    },
+    {
+      "browser_download_url": "https://github.com/Brunovncs/OpenController/releases/download/v0.9.13/open-controller-0.9.13-windows-x64.zip.sha256",
+      "digest": "sha256:86b799118b770eada33bfdb29cab2c22e82133a26e8e3993ce3afaf4f9afba76",
+      "name": "open-controller-0.9.13-windows-x64.zip.sha256",
+      "size": 106
+    }
+  ],
+  "html_url": "https://github.com/Brunovncs/OpenController/releases/tag/v0.9.13",
+  "published_at": "2026-12-06T03:19:56Z",
+  "tag_name": "v0.9.13"
+}

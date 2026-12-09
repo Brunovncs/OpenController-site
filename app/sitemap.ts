@@ -1,26 +1,40 @@
 import type { MetadataRoute } from "next";
 import { getLatestRelease } from "@/lib/github";
-import { GUIDES, guidePath } from "@/lib/guides";
-import { HELP_SLUGS, helpPath } from "@/lib/help";
-import { absUrl, languages, LANGS } from "@/lib/i18n";
+import { GUIDES, guidePath, guideUpdated } from "@/lib/guides";
+import { HELP_SLUGS, helpPath, helpUpdated, newest } from "@/lib/help";
+import { absUrl, languages, LANGS, type Lang } from "@/lib/i18n";
 import { PAGES } from "@/lib/routes";
 
 export const revalidate = false;
 
-/** Every page in every language, each listing the others through hreflang alternates. */
+/** A page, and when it last changed in a language: "YYYY-MM-DD", or the release's time. */
+type Entry = { path: string; updated: (lang: Lang) => string | undefined };
+
+/**
+ * Every page in every language, each listing the others through hreflang alternates. The date is
+ * when the page's text last changed (`updated` in messages/en/help.ts and guides.ts); only the home
+ * page and the changelog, which show the latest version, change with each release.
+ */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const release = await getLatestRelease();
-  // The pages follow the app: they change when a version comes out.
-  const lastModified = release?.publishedAt ? new Date(release.publishedAt) : undefined;
-  const slugs: Record<string, string[]> = { "/controllers/:slug": GUIDES.map(guidePath), "/help/:slug": HELP_SLUGS.map(helpPath) };
-  const paths = PAGES.flatMap(({ path, priority }) => (slugs[path] ?? [path]).map((p) => ({ path: p, priority })));
-  return paths.flatMap(({ path, priority }) =>
-    LANGS.map((lang) => ({
-      url: absUrl(lang, path),
-      lastModified,
-      changeFrequency: "weekly" as const,
-      priority,
-      alternates: { languages: languages(path, true) },
-    })),
+  const released = () => release?.publishedAt ?? undefined;
+  const dated: Record<string, Entry[]> = {
+    "/": [{ path: "/", updated: released }],
+    "/changelog": [{ path: "/changelog", updated: released }],
+    "/controllers": [{ path: "/controllers", updated: (l) => newest(...GUIDES.map((g) => guideUpdated(g, l))) }],
+    "/controllers/:slug": GUIDES.map((g) => ({ path: guidePath(g), updated: (l: Lang) => guideUpdated(g, l) })),
+    "/help": [{ path: "/help", updated: (l) => newest(...HELP_SLUGS.map((s) => helpUpdated(s, l))) }],
+    "/help/:slug": HELP_SLUGS.map((s) => ({ path: helpPath(s), updated: (l: Lang) => helpUpdated(s, l) })),
+  };
+  return PAGES.flatMap(({ path, priority }) =>
+    dated[path].flatMap((e) =>
+      LANGS.map((lang) => ({
+        url: absUrl(lang, e.path),
+        lastModified: e.updated(lang),
+        changeFrequency: "weekly" as const,
+        priority,
+        alternates: { languages: languages(e.path, true) },
+      })),
+    ),
   );
 }

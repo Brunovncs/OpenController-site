@@ -1,7 +1,13 @@
+import type { Dated } from "./guides";
+
 /**
  * Help pages, one per problem people search for, at /help/<slug>. Server only. Facts must match the
  * app's README and CHANGELOG. In bodies, <test>, <download>, <list> and <contact> link to the home
  * page, and the other tags to a guide or help page (see app/[lang]/help/[slug]/page.tsx).
+ *
+ * `updated` is the day an article's text last changed, for the sitemap and the page's dateModified:
+ * set it here whenever the text changes, in English and the translations alike. A translation sets
+ * its own only when it changed alone, later (lib/help.ts takes the newer).
  */
 const help = {
   index: {
@@ -22,6 +28,7 @@ const help = {
   },
   articles: {
     "ps5-controller-on-pc": {
+      updated: "2026-11-22",
       title: "Use a PS5 controller on PC",
       metaTitle: "How to use a PS5 controller (DualSense) on PC",
       description: "Connect a DualSense by cable or Bluetooth and play any PC game with it, even games that only know the Xbox controller.",
@@ -55,6 +62,7 @@ const help = {
       related: ["ps4-controller-on-pc", "controller-works-in-menu-not-in-game", "gyro-aiming-on-pc"],
     },
     "ps4-controller-on-pc": {
+      updated: "2026-11-18",
       title: "Use a PS4 controller on PC",
       metaTitle: "How to use a PS4 controller (DualShock 4) on PC",
       description: "Play PC games with a DualShock 4 by cable, Bluetooth or Sony's wireless adaptor, with the light bar showing your player.",
@@ -86,6 +94,7 @@ const help = {
       related: ["ds4windows-alternative", "ps5-controller-on-pc", "controller-works-in-menu-not-in-game"],
     },
     "switch-controller-on-pc": {
+      updated: "2026-11-18",
       title: "Use a Switch Pro Controller or Joy-Con on PC",
       metaTitle: "How to use a Switch Pro Controller or Joy-Con on PC",
       description: "Play PC games with a Switch Pro Controller or Joy-Cons, as a pair or held sideways, with the buttons where you expect them.",
@@ -117,6 +126,7 @@ const help = {
       related: ["gyro-aiming-on-pc", "controller-works-in-menu-not-in-game", "controller-not-detected"],
     },
     "controller-works-in-menu-not-in-game": {
+      updated: "2026-11-18",
       title: "Controller works in menus but not in the game",
       metaTitle: "Controller works in menus but not in game on PC: the fix",
       description: "Your controller moves Steam or Windows menus but does nothing in the game. Why it happens and how to fix it.",
@@ -151,6 +161,7 @@ const help = {
       related: ["controller-not-detected", "ps5-controller-on-pc", "ps4-controller-on-pc"],
     },
     "controller-not-detected": {
+      updated: "2026-11-18",
       title: "PC does not recognize the controller",
       metaTitle: "PC not recognizing your controller? Check this first",
       description: "What to check when the PC doesn't see your controller, and how to get a generic or unknown controller working in games.",
@@ -177,6 +188,7 @@ const help = {
       related: ["controller-works-in-menu-not-in-game", "switch-controller-on-pc"],
     },
     "ds4windows-alternative": {
+      updated: "2026-11-18",
       title: "A DS4Windows alternative",
       metaTitle: "DS4Windows alternative: free, open source and maintained",
       description: "DS4Windows is no longer maintained. OpenController does the same job for PlayStation controllers and covers Switch, 8BitDo and hundreds more.",
@@ -205,6 +217,7 @@ const help = {
       related: ["ps4-controller-on-pc", "ps5-controller-on-pc", "gyro-aiming-on-pc"],
     },
     "gyro-aiming-on-pc": {
+      updated: "2026-11-18",
       title: "Gyro aiming on PC",
       metaTitle: "Gyro aiming on PC with a PlayStation or Switch controller",
       description: "Aim by turning your controller in any PC game, with a DualSense, DualShock 4, Switch Pro, Joy-Con or Steam Deck.",
@@ -232,6 +245,7 @@ const help = {
       related: ["ps5-controller-on-pc", "switch-controller-on-pc", "stick-drift-fix"],
     },
     "stick-drift-fix": {
+      updated: "2026-11-18",
       title: "Fix stick drift on PC",
       metaTitle: "Fix controller stick drift on PC, for every game",
       description: "Measure a drifting stick, re-centre it and set a deadzone just big enough, once, for every PC game.",
@@ -261,6 +275,9 @@ const help = {
   },
 };
 
-export default help;
-export type HelpMessages = typeof help;
-export type HelpSlug = keyof HelpMessages["articles"];
+type Articles = typeof help.articles;
+export type HelpSlug = keyof Articles;
+export type HelpMessages = Omit<typeof help, "articles"> & { articles: { [K in HelpSlug]: Dated<Articles[K]> } };
+
+const typed: HelpMessages = help;
+export default typed;

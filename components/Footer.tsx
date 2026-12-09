@@ -1,7 +1,7 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
 import { COFFEE_URL, LICENSE_URL, OFFICIAL_DOMAIN, REPO, REPO_URL, TWITTER_URL } from "@/lib/site";
-import { ContactButton } from "./ContactDialog";
+import { ContactButton } from "./ContactButton";
 import { t } from "@/lib/i18n-server";
 import { LangMenu } from "./lang";
 import { LocalLink } from "./LocalLink";

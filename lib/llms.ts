@@ -4,6 +4,7 @@ import { MESSAGES } from "@/messages";
 import { familyText } from "./families";
 import { guideCopy } from "./guide-copy";
 import { GUIDES, guideDescription, guideModels, guidePath, guideTitle } from "./guides";
+import { HELP_SLUGS, helpPath } from "./help";
 import { absUrl, LANG_NAMES, LANGS } from "./i18n";
 import { AUTHOR } from "./seo";
 import { ISSUES_URL, LICENSE_URL, OFFICIAL_DOMAIN, RELEASES_URL, REPO_URL } from "./site";
@@ -66,6 +67,19 @@ export function llmsTxt(release: Release | null, full: boolean): string {
       line(`  - ${facts.join("; ")}.${text.note ? ` ${text.note}` : ""}`);
       line(`  - Models: ${guideModels(g).map((m) => m.name).join(", ")}.`);
       for (const s of guideCopy(g.slug, "en")?.sections ?? []) line(`  - ${s.title}: ${plain(s.body.join(" "))}`);
+    }
+  }
+  line();
+
+  line("## Help");
+  line();
+  for (const slug of HELP_SLUGS) {
+    const a = MESSAGES.en.help.articles[slug];
+    line(`- [${a.title}](${absUrl("en", helpPath(slug))}): ${a.description}`);
+    if (full) {
+      line(`  - In short: ${plain(a.answer)}`);
+      if ("steps" in a) line(`  - Steps: ${a.steps.map((s, i) => `${i + 1}. ${plain(s)}`).join(" ")}`);
+      for (const s of a.sections) line(`  - ${s.h}: ${plain(s.p.join(" "))}`);
     }
   }
   line();

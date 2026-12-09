@@ -3,7 +3,7 @@ import type { Release } from "./github";
 import { MESSAGES } from "@/messages";
 import { absUrl, alternates, HTML_LANG, LANGS, OG_LOCALE, type Lang } from "./i18n";
 import { faqItems, plain } from "./faq";
-import { guidePath, guideTitle, type Guide } from "./guides";
+import { guidePath, guideTitle, guideUpdated, type Guide } from "./guides";
 import { LICENSE_URL, OFFICIAL_DOMAIN, RELEASES_URL, REPO_URL, SITE_URL, TWITTER_URL } from "./site";
 
 /** Who makes it, linked both ways with his own site so search engines tie the two together. */
@@ -132,6 +132,7 @@ export function guideJsonLd(lang: Lang, g: Guide, description: string, models: s
         name: guideTitle(g, lang),
         description,
         inLanguage: HTML_LANG[lang],
+        dateModified: guideUpdated(g, lang),
         isPartOf: { "@id": ID.site },
         about: { "@id": ID.app },
         mentions: models.slice(0, 60).map((name) => ({ "@type": "Thing", name })),

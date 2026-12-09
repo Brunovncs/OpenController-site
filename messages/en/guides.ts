@@ -27,6 +27,8 @@ export type GuideFacts = {
 
 /** Hand-written text for a guide page, on top of the generated one. Section keys are anchor ids: keep them. */
 export type GuideCopy = {
+  /** The day this text last changed (see `updated` in guides below). */
+  updated?: string;
   /** The whole <title>, written for what people type in the search box. */
   title: string;
   description: string;
@@ -70,6 +72,7 @@ const pick = (n: GuideNoun, one: string, many: string) => (n.plural ? many : one
 
 const copy = {
   dualsense: {
+    updated: "2026-11-18",
     title: "PS5 DualSense on PC: works in any game, with gyro | OpenController",
     description:
       "Use the PS5 DualSense in any PC game as an Xbox controller, over USB or Bluetooth. Gyro aiming, touchpad as buttons, light bar. Free for Windows and Linux.",
@@ -96,6 +99,7 @@ const copy = {
   },
 
   "dualshock-4": {
+    updated: "2026-11-18",
     title: "PS4 DualShock 4 on PC: works in any game | OpenController",
     description:
       "Use the PS4 DualShock 4 in any PC game as an Xbox controller, by cable, Bluetooth or Sony's adaptor. Gyro aiming. Free for Windows and Linux.",
@@ -122,6 +126,7 @@ const copy = {
   },
 
   "switch-pro-controller": {
+    updated: "2026-11-18",
     title: "Switch Pro Controller on PC: works in any game | OpenController",
     description:
       "Use the Switch Pro Controller in any PC game as an Xbox controller, over USB or Bluetooth. Gyro aiming, Capture as a key or macro. Free for Windows and Linux.",
@@ -142,6 +147,7 @@ const copy = {
   },
 
   "stadia-controller": {
+    updated: "2026-11-18",
     title: "Stadia controller on PC: use it in any game | OpenController",
     description:
       "Stadia is gone, but its controller still works. Use it in any PC game as an Xbox controller, over USB or Bluetooth, on Windows and Linux. Free.",
@@ -174,6 +180,7 @@ const copy = {
   },
 
   "flydigi-vader": {
+    updated: "2026-11-19",
     title: "Flydigi Vader 5 Pro and 4 Pro on PC and Linux | OpenController",
     description:
       "Use the Flydigi Vader 5 Pro, 4 Pro or an older Vader in any PC game as an Xbox controller, with M1 to M4, C and Z mapped. Windows and Linux, free.",
@@ -202,6 +209,7 @@ const copy = {
   },
 
   "flydigi-apex": {
+    updated: "2026-11-23",
     title: "Flydigi Apex 2, 3, 4 and 5 on PC | OpenController",
     description:
       "Use the Flydigi Apex 2 to 6 in any PC game as an Xbox controller, with the extra buttons mapped and trigger effects on the Apex 3, 4 and 5. Free.",
@@ -231,6 +239,14 @@ const copy = {
 } satisfies Partial<Record<GuideSlug, GuideCopy>>;
 
 const guides = {
+  /**
+   * The day the generated part of the controller pages last changed: the sentences below, or what
+   * they are made from (data/models.json, messages/en/compat.ts). A page's date in the sitemap and
+   * its dateModified is the newer of this and its copy's `updated`. Set both whenever that text
+   * changes, in English and the translations alike; a translation sets its own only when it changed
+   * alone, later (lib/guides.ts takes the newer).
+   */
+  updated: "2026-11-23",
   names: names as Record<GuideSlug, GuideName>,
 
   /** The page's h1 and link text: "DualSense on PC". */
@@ -331,5 +347,11 @@ const guides = {
   },
 };
 
-export default guides;
-export type GuidesMessages = typeof guides;
+/** A text whose `updated` only English has to set. */
+export type Dated<T> = Omit<T, "updated"> & { updated?: string };
+
+type Copies = typeof copy;
+export type GuidesMessages = Dated<Omit<typeof guides, "copy">> & { copy: { [K in keyof Copies]: Dated<Copies[K]> } };
+
+const typed: GuidesMessages = guides;
+export default typed;

@@ -10,6 +10,8 @@ export type Asset = {
   url: string;
   size: number;
   shaUrl: string | null;
+  /** The file's SHA-256 in hex, from the digest GitHub keeps for each asset. */
+  sha256: string | null;
 };
 
 export type Release = {
@@ -19,8 +21,8 @@ export type Release = {
   assets: Partial<Record<Platform, Asset>>;
 };
 
-type ApiAsset = { name: string; size: number; browser_download_url: string };
-type ApiRelease = {
+type ApiAsset = { name: string; size: number; browser_download_url: string; digest?: string | null };
+export type ApiRelease = {
   tag_name: string;
   html_url: string;
   published_at: string | null;
@@ -55,6 +57,12 @@ export function githubHeaders(): HeadersInit {
   return h;
 }
 
+/** "sha256:<hex>" as GitHub writes it, or null for an asset uploaded before it kept digests. */
+function sha256Of(digest: string | null | undefined): string | null {
+  const m = digest?.match(/^sha256:([0-9a-f]{64})$/i);
+  return m ? m[1].toLowerCase() : null;
+}
+
 export function parseRelease(r: ApiRelease): Release {
   const assets: Partial<Record<Platform, Asset>> = {};
   const byName = new Map(r.assets.map((a) => [a.name, a]));
@@ -70,6 +78,7 @@ export function parseRelease(r: ApiRelease): Release {
       url: a.browser_download_url,
       size: a.size,
       shaUrl: sha ? sha.browser_download_url : null,
+      sha256: sha256Of(a.digest),
     };
   }
   return {

@@ -5,35 +5,33 @@ import { Button } from "@/components/arc/button/button";
 import { Dialog, DialogClose, DialogContent } from "@/components/arc/dialog/dialog";
 import { Input } from "@/components/arc/input/input";
 import { Textarea } from "@/components/arc/textarea/textarea";
+import { REQUEST_EVENT, type RequestDetail } from "@/lib/dialogs";
+import type { Lang } from "@/lib/i18n";
 import { track } from "@/lib/track";
-import { useLang, useT } from "./lang";
+import type { HomeMessages } from "@/messages/en/home";
 
 type Status = "idle" | "sending" | "sent" | "error";
 type Errors = { model?: string; email?: string; form?: string };
 
-/** What is known when the dialog opens: what was searched, or what the controller test read. */
-export type RequestDetail = { model?: string; ids?: string; browserId?: string; query?: string };
+const source = (d: RequestDetail) => (d.ids ? "test" : d.query ? "search" : "other");
 
-const OPEN = "oc-request";
-
-/** Opens "Ask for this controller" from anywhere on the page. */
-export function openRequest(detail: RequestDetail = {}) {
-  window.dispatchEvent(new CustomEvent<RequestDetail>(OPEN, { detail }));
-}
-
-export function RequestDialog({ appReports }: { appReports: boolean }) {
-  const lang = useLang();
-  const c = useT().home.request;
+/**
+ * "Ask for this controller". Loaded and mounted by components/Dialogs.tsx on the first
+ * openRequest(), open with `first`; later opens come by the event, as the dialog stays mounted.
+ */
+export default function RequestDialog({ appReports, lang, c, first }: { appReports: boolean; lang: Lang; c: HomeMessages["request"]; first: RequestDetail }) {
   const opened = useRef(0);
-  const [open, setOpen] = useState(false);
-  const [detail, setDetail] = useState<RequestDetail>({});
-  const [model, setModel] = useState("");
+  const [open, setOpen] = useState(true);
+  const [detail, setDetail] = useState<RequestDetail>(first);
+  const [model, setModel] = useState(first.model ?? "");
   // Notes and email survive closing the dialog by a stray click, as it is mounted again on open.
   const [draft, setDraft] = useState<Record<string, string>>({});
   const [status, setStatus] = useState<Status>("idle");
   const [errors, setErrors] = useState<Errors>({});
 
   useEffect(() => {
+    track("funnel", "request:open", source(first));
+    opened.current = Date.now();
     const onOpen = (e: Event) => {
       const d = (e as CustomEvent<RequestDetail>).detail ?? {};
       setDetail(d);
@@ -42,10 +40,12 @@ export function RequestDialog({ appReports }: { appReports: boolean }) {
       setErrors({});
       if (!opened.current) opened.current = Date.now();
       setOpen(true);
-      track("funnel", "request:open", d.ids ? "test" : d.query ? "search" : "other");
+      track("funnel", "request:open", source(d));
     };
-    window.addEventListener(OPEN, onOpen);
-    return () => window.removeEventListener(OPEN, onOpen);
+    window.addEventListener(REQUEST_EVENT, onOpen);
+    return () => window.removeEventListener(REQUEST_EVENT, onOpen);
+    // Only the first open comes by `first`; the dialog then listens itself.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {

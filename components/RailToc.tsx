@@ -2,13 +2,13 @@
 
 import { useEffect, useState } from "react";
 import type { NAV } from "./Header";
-import { useT } from "./lang";
+import { useCommon } from "./lang";
 
 type Section = (typeof NAV)[number];
 
 /** A rail of section marks on wide screens (after rareui's Rail TOC), the current one lit. */
 export function RailToc({ items }: { items: readonly Section[] }) {
-  const nav = useT().common.nav;
+  const nav = useCommon().nav;
   const [active, setActive] = useState<string | null>(null);
 
   useEffect(() => {

@@ -1,6 +1,5 @@
 import { useId } from "react";
 import type { Glyphs, Shape } from "@/lib/drawings";
-import PADS from "@/data/pads.json";
 
 export type { Glyphs, Shape };
 
@@ -9,6 +8,10 @@ export type { Glyphs, Shape };
  * figure in its manual, or a straight product shot). The shapes come from the app's
  * assets/pads.json, so the site and the app draw every controller the same. Buttons use the
  * standard mapping's indices, so the same props light any drawing.
+ *
+ * The drawing comes in `pad`: a server page reads it with getPad() from lib/pads.ts, and a client
+ * component fetches only the one it shows with usePad() from lib/pad-client.ts, so the page's
+ * JavaScript doesn't carry every controller's drawing.
  */
 
 /** `grip`: carried by a flight stick's grip, so it leans and turns with it. */
@@ -22,7 +25,9 @@ type Stick = { circle: [number, number, number]; well?: number; ring?: [number, 
 type Lever = { input: string; d: string; handle?: boolean };
 /** `grip`: carried by the grip, as a wheel's plate and hub are. */
 type Panel = { style: string; d: string; grip?: boolean };
-type Pad = {
+export type Pad = {
+  /** How the face buttons are printed, when the model's own drawing says. */
+  glyphs?: string;
   body: string;
   bumpers?: [string, string];
   triggers?: [string, string];
@@ -34,8 +39,6 @@ type Pad = {
   buttons: Btn[];
   tint?: boolean;
 };
-
-const ALL = PADS as unknown as Record<string, Pad>;
 
 /** The standard mapping's index for each input the geometry names. */
 const INDEX: Record<string, number> = {
@@ -171,6 +174,8 @@ function Icon({ name, x, y, r, color }: { name: string; x: number; y: number; r:
 
 type Props = {
   shape: Shape;
+  /** The drawing of `shape`; null draws an empty frame of the same size while it loads. */
+  pad: Pad | null;
   glyphs: Glyphs;
   /** Button values, standard mapping order, 0 to 1. */
   buttons: number[];
@@ -182,11 +187,15 @@ type Props = {
   onPress?: (index: number, down: boolean) => void;
 };
 
-export function PadDrawing({ shape, glyphs, buttons, axes, dim, className = "", onPress }: Props) {
+export function PadDrawing({ pad, ...rest }: Props) {
+  if (!pad) return <svg viewBox="0 0 400 280" className={`h-auto w-full ${rest.className ?? ""}`} aria-hidden />;
+  return <Drawing P={pad} {...rest} />;
+}
+
+function Drawing({ P, shape, glyphs, buttons, axes, dim, className = "", onPress }: Omit<Props, "pad"> & { P: Pad }) {
   const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
   const id = (s: string) => `oc-${s}-${uid}`;
   const url = (s: string) => `url(#${id(s)})`;
-  const P = ALL[shape] ?? ALL.generic;
 
   const v = (i: number) => (i >= 0 ? (buttons[i] ?? 0) : 0);
   const on = (i: number) => v(i) > 0.08;

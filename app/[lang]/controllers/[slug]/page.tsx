@@ -14,6 +14,7 @@ import { guideCopy } from "@/lib/guide-copy";
 import { GUIDES, guideBySlug, guideDescription, guideMetaTitle, guideModels, guideName, guidePath, guideTitle, type Guide } from "@/lib/guides";
 import { LANGS, localePath, type Lang } from "@/lib/i18n";
 import { MODELS } from "@/lib/models";
+import { getPad } from "@/lib/pads";
 import { guideJsonLd, jsonLdScript, pageMeta } from "@/lib/seo";
 import { fmt, rich } from "@/lib/text";
 
@@ -63,9 +64,10 @@ function Drawing({ name, vendor }: { name: string; vendor: string }) {
   const model = MODELS.find((x) => x.name === name && x.vendor === vendor);
   if (!model?.drawing) return null;
   const shape = shapeFor(model, vendor);
+  const pad = getPad(shape);
   return (
     <figure className="mt-8 w-full max-w-[420px] rounded-xl border border-line bg-white/[0.015] px-4 py-3">
-      <PadDrawing shape={shape} glyphs={glyphsFor(model, vendor, shape)} buttons={[]} axes={[0, 0, 0, 0]} />
+      <PadDrawing shape={shape} pad={pad} glyphs={glyphsFor(model, vendor, shape, pad.glyphs)} buttons={[]} axes={[0, 0, 0, 0]} />
       <figcaption className="sr-only">{model.name}</figcaption>
     </figure>
   );
@@ -116,7 +118,7 @@ export default async function GuidePage({ params }: PageProps<"/[lang]/controlle
             <p className="mt-5 max-w-[44rem] text-pretty text-[17px] leading-relaxed text-muted">{intro(g, lang)}</p>
             {!g.family.unsupported ? (
               <div className="mt-8 flex flex-col items-start gap-3 sm:flex-row">
-                <Download release={release} quiet platformsHref={`${home}#platforms`} />
+                <Download release={release} platformsHref={`${home}#platforms`} />
                 <a href={`${home}#check`} className="btn btn-ghost h-12 justify-center px-5 text-[15px]">
                   {p.test}
                   <ArrowIcon />

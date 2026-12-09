@@ -7,7 +7,7 @@ import { PlatformRefine } from "@/components/PlatformRefine";
 import { BOOT_SCRIPT } from "@/lib/boot";
 import { HTML_LANG, LANGS, isLang } from "@/lib/i18n";
 import { setLang } from "@/lib/i18n-server";
-import { clientMessages } from "@/messages";
+import { MESSAGES } from "@/messages";
 import { AUTHOR } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site";
 import "../globals.css";
@@ -56,7 +56,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
       <body className="min-h-dvh bg-bg text-fg antialiased">
         <PlatformRefine />
         <Analytics />
-        <LangProvider lang={lang} messages={clientMessages(lang)}>
+        <LangProvider lang={lang} messages={{ common: MESSAGES[lang].common }}>
           {children}
         </LangProvider>
       </body>

@@ -102,23 +102,23 @@ const home: HomeMessages = {
       body: [
         "Se instala sin permisos de administrador y se actualiza sin reinstalar. Un clic instala los dos drivers gratuitos que necesita.",
         "HidHide, el driver que oculta el mando original, aún no tiene versión para ARM. En un PC ARM, un juego que también lea el original puede verlo dos veces.",
-        "El instalador aún no está firmado, así que la primera vez Windows puede mostrar “Windows protegió su PC”. Haz clic en Más información y luego en Ejecutar de todas formas.",
       ],
+      firstRun: "El instalador aún no está firmado, así que la primera vez Windows puede mostrar “Windows protegió su PC”. Haz clic en Más información y luego en Ejecutar de todas formas.",
     },
     linux: {
       title: "Linux",
       body: [
         "En Ubuntu 22.04, Debian 12, Fedora 36 o más nuevos, o cualquier distribución con glibc 2.35 o posterior. Funciona con juegos nativos y con Proton o Wine.",
-        "El instalador pide tu contraseña una vez para dar a la app acceso a tus mandos. En una Steam Deck, primero crea una contraseña ejecutando passwd en Konsole.",
       ],
+      firstRun: "El instalador pide tu contraseña una vez para dar a la app acceso a tus mandos. En una Steam Deck, primero crea una contraseña ejecutando passwd en Konsole.",
     },
     mac: {
       title: "macOS 13+",
       body: [
         "Una sola app para Mac con Apple silicon o Intel. En Mac, los juegos ya funcionan con mandos de PlayStation, Xbox y Switch Pro, y macOS no deja que las apps añadan mandos.",
         "Los botones extra como teclas necesitan el permiso de Accesibilidad, que la ventana te pide.",
-        "macOS la bloquea la primera vez. Ábrela una vez, luego ve a Ajustes del Sistema, Privacidad y seguridad, y haz clic en Abrir igualmente.",
       ],
+      firstRun: "macOS la bloquea la primera vez. Ábrela una vez, luego ve a Ajustes del Sistema, Privacidad y seguridad, y haz clic en Abrir igualmente.",
     },
   },
 
@@ -131,6 +131,9 @@ const home: HomeMessages = {
     build: "Compílalo tú mismo",
     releases: "Todas las versiones",
     whatsNew: "Novedades",
+    copy: "Copiar SHA-256",
+    copied: "Copiado",
+    verify: "Comprueba el archivo con <c>{cmd}</c>",
     phone: "OpenController funciona en una computadora. Abre esta página ahí para obtener la descarga correcta.",
     platforms: {
       "windows-x64": { name: "Windows", ask: "¿PC con Intel o AMD?" },

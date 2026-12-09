@@ -4,20 +4,20 @@ import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import { SearchField } from "@/components/arc/search-field/search-field";
 import SegmentedControl from "@/components/arc/segmented-control/segmented-control";
 import { SortableDataTable, type DataColumn, type SortDirection } from "@/components/arc/sortable-data-table/sortable-data-table";
+import { openRequest } from "@/lib/dialogs";
 import { glyphsFor, shapeFor } from "@/lib/drawings";
 import { FAMILIES, FAMILY_ORDER, GROUPS, familyText, type GroupId } from "@/lib/families";
-import { MODELS, search, type Rating } from "@/lib/models";
+import { LIST_PAGE as PAGE, search, type IndexedModel, type Rating } from "@/lib/model-index";
+import { loadModels, prefetchModelsWhenIdle, useModels } from "@/lib/models-client";
+import { usePad } from "@/lib/pad-client";
 import { fmt, plural, rich } from "@/lib/text";
 import { useTrackSearch } from "@/lib/track";
 import { FamilyDetail, RatingBadge } from "./FamilyFacts";
 import { CheckIcon, DashIcon } from "./icons";
 import { useHtmlData, useT } from "./lang";
 import { PadDrawing } from "./PadDrawing";
-import { openRequest } from "./RequestDialog";
 
 const RATING_ORDER: Rating[] = ["Verified", "Compatible", "Caveats", "Unsupported"];
-
-const PAGE = 40;
 
 /** What a controller off the list most often reports itself as, by copying its chip and ids. */
 const LOOKALIKES = ["Xbox 360 Controller", "DualShock 4", "Switch Pro Controller"];
@@ -47,11 +47,12 @@ function Mark({ on, children }: { on: boolean; children?: React.ReactNode }) {
 }
 
 /** The model's drawing, small, at rest: the same one the app and the test show. */
-function Miniature({ model }: { model: (typeof MODELS)[number] }) {
+function Miniature({ model }: { model: IndexedModel }) {
   const shape = shapeFor(model, model.vendor);
+  const pad = usePad(shape);
   return (
     <div aria-hidden className="w-[160px] max-w-full rounded-xl border border-line bg-white/[0.015] px-2 py-1.5 sm:mt-1">
-      <PadDrawing shape={shape} glyphs={glyphsFor(model, model.vendor, shape)} buttons={[]} axes={[0, 0, 0, 0]} />
+      <PadDrawing shape={shape} pad={pad} glyphs={glyphsFor(model, model.vendor, shape, pad?.glyphs)} buttons={[]} axes={[0, 0, 0, 0]} />
     </div>
   );
 }
@@ -169,8 +170,22 @@ type Scope = { group: GroupId | "all" } | { family: string };
 type Filter = { query: string; scope: Scope; rating: Rating | null };
 const UNFILTERED: Filter = { query: "", scope: { group: "all" }, rating: null };
 
-export function Compat() {
+/**
+ * What the server sends: the list's first page, which is what a crawler and the first paint see,
+ * and the counts. The whole list loads from /models.json on the first search or filter, or once
+ * the browser is idle.
+ */
+export type CompatProps = {
+  first: IndexedModel[];
+  total: number;
+  ratingCounts: Partial<Record<Rating, number>>;
+  familyCounts: Record<string, number>;
+};
+
+export function Compat({ first, total, ratingCounts, familyCounts: counts }: CompatProps) {
   const c = useT().compat;
+  const all = useModels();
+  const models = all ?? first;
   const os = useHtmlData("os", "other");
   const [tab, setTab] = useState<"models" | "families">("models");
   const [filter, setFilter] = useState<Filter>(UNFILTERED);
@@ -185,27 +200,21 @@ export function Compat() {
 
   /** A new filter starts the list over: first page, nothing unfolded. */
   const refine = (patch: Partial<Filter>) => {
+    void loadModels();
     setFilter((f) => ({ ...f, ...patch }));
     setLimit(PAGE);
     setOpen(null);
   };
 
   const results = useMemo(() => {
-    const r = search(MODELS, deferred, group).filter((m) => !rating || m.rating === rating);
+    const r = search(models, deferred, group).filter((m) => !rating || m.rating === rating);
     return family ? r.filter((m) => m.family === family) : r;
-  }, [deferred, group, family, rating]);
+  }, [models, deferred, group, family, rating]);
+  // A filter before the whole list is here: nothing true to show yet.
+  const loading = !all && filtered;
+  const found = all ? results.length : total;
 
-  const ratingCounts = useMemo(() => {
-    const c: Partial<Record<Rating, number>> = {};
-    for (const m of MODELS) c[m.rating] = (c[m.rating] ?? 0) + 1;
-    return c;
-  }, []);
-
-  const counts = useMemo(() => {
-    const c: Record<string, number> = {};
-    for (const m of MODELS) c[m.family] = (c[m.family] ?? 0) + 1;
-    return c;
-  }, []);
+  useEffect(() => prefetchModelsWhenIdle(), []);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -221,6 +230,7 @@ export function Compat() {
     };
     const onFamily = (e: Event) => {
       const id = (e as CustomEvent<string>).detail;
+      void loadModels();
       setTab("models");
       setFilter((f) => ({ ...f, query: "", scope: { family: id } }));
       setLimit(PAGE);
@@ -247,7 +257,7 @@ export function Compat() {
           value={tab}
           onValueChange={(v) => setTab(v as "models" | "families")}
           options={[
-            { value: "models", label: c.models, accessory: <span className="ml-1.5 text-faint">{MODELS.length}</span> },
+            { value: "models", label: c.models, accessory: <span className="ml-1.5 text-faint">{total}</span> },
             { value: "families", label: c.familiesTab, accessory: <span className="ml-1.5 text-faint">{FAMILY_ORDER.length}</span> },
           ]}
         />
@@ -262,6 +272,7 @@ export function Compat() {
               clearLabel={c.clearSearch}
               value={query}
               onValueChange={(v) => refine({ query: v })}
+              onFocus={() => void loadModels()}
               onKeyDown={(e) => {
                 if (e.key === "Escape") refine({ query: "", scope: family ? { group: "all" } : scope });
               }}
@@ -317,11 +328,11 @@ export function Compat() {
           </div>
 
           <p className="mt-4 mb-2 min-h-[18px] font-mono text-[12px] text-faint" aria-live="polite">
-            {filtered ? plural(results.length, c.count.one, c.count.other) : null}
+            {filtered && !loading ? plural(results.length, c.count.one, c.count.other) : null}
           </p>
 
-          <div className="min-h-[min(70vh,640px)]">
-          {results.length ? (
+          <div className="min-h-[min(70vh,640px)]" aria-busy={loading || undefined}>
+          {loading ? null : results.length ? (
             <ul className="divide-y divide-line border-y border-line">
               {shown.map((m) => {
                 const f = FAMILIES[m.family] ?? FAMILIES.Other;
@@ -413,6 +424,7 @@ export function Compat() {
                   </a>
                   <button
                     type="button"
+                    data-dialog="request"
                     onClick={() => openRequest({ model: query.trim(), query: query.trim() })}
                     className="btn btn-ghost h-10 px-5 text-[13.5px]"
                   >
@@ -426,12 +438,13 @@ export function Compat() {
 
           </div>
 
-          {results.length ? (
+          {!loading && results.length ? (
             <p className="mt-4 text-center text-[13px] text-faint">
               {rich(c.missing, {
                 a: (chunk) => (
                   <button
                     type="button"
+                    data-dialog="request"
                     onClick={() => openRequest({ model: query.trim(), query: query.trim() })}
                     className="text-muted underline decoration-line-strong underline-offset-4 hover:text-fg"
                   >
@@ -442,10 +455,17 @@ export function Compat() {
             </p>
           ) : null}
 
-          {results.length > limit ? (
+          {!loading && found > limit ? (
             <div className="mt-4 flex justify-center">
-              <button type="button" onClick={() => setLimit((l) => l + PAGE * 2)} className="btn btn-ghost h-10 px-4 text-[13px]">
-                {fmt(c.showMore, { n: results.length - limit })}
+              <button
+                type="button"
+                onClick={() => {
+                  void loadModels();
+                  setLimit((l) => l + PAGE * 2);
+                }}
+                className="btn btn-ghost h-10 px-4 text-[13px]"
+              >
+                {fmt(c.showMore, { n: found - limit })}
               </button>
             </div>
           ) : null}

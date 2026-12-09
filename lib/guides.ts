@@ -2,6 +2,7 @@ import type { GuideNoun, GuideSlug } from "@/messages/en/guides";
 import { MESSAGES } from "@/messages";
 import { FAMILIES, type Family } from "./families";
 import { guideCopy } from "./guide-copy";
+import { newest } from "./help";
 import { HTML_LANG, type Lang } from "./i18n";
 import { MODELS, type IndexedModel } from "./models";
 import { fmt } from "./text";
@@ -85,4 +86,10 @@ export function guideDescription(g: Guide, lang: Lang): string {
   if (f.unsupported) return d.unsupported(n);
   if (f.passthrough) return d.passthrough(n, facts);
   return d.xbox(n, facts);
+}
+
+/** The day a controller page last changed in a language: its generated text or its copy, whichever is newer. */
+export function guideUpdated(g: Guide, lang: Lang): string {
+  const copy = (m: (typeof MESSAGES)[Lang]) => (m.guides.copy as Partial<Record<GuideSlug, { updated?: string }>>)[g.slug]?.updated;
+  return newest(MESSAGES.en.guides.updated, MESSAGES[lang].guides.updated, copy(MESSAGES.en), copy(MESSAGES[lang]));
 }

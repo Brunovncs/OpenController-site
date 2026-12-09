@@ -3,7 +3,7 @@ import { formatSize, platformsFor, type Os, type Platform, type Release } from "
 import { LATEST_URL } from "@/lib/site";
 import { t } from "@/lib/i18n-server";
 import type { HomeMessages } from "@/messages/en/home";
-import { MissingBuild, PLATFORM_SHORT } from "./Download";
+import { Checksum, MissingBuild, PLATFORM_SHORT } from "./Download";
 import { CheckIcon, DashIcon, DownloadIcon } from "./icons";
 import { SectionHead } from "./SectionHead";
 
@@ -53,29 +53,22 @@ function PlatformDownload({ platform, release }: { platform: Platform; release: 
       </p>
     );
   return (
-    <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-      <a href={asset.url} className="btn btn-ghost h-10 px-4 text-[13.5px]">
-        <DownloadIcon />
-        {PLATFORM_SHORT[platform]}
-      </a>
-      <span className="font-mono text-[11.5px] text-faint">
-        {formatSize(asset.size)}
-        {asset.shaUrl ? (
-          <>
-            {" · "}
-            <a href={asset.shaUrl} className="underline decoration-line-strong underline-offset-4 hover:text-fg">
-              SHA-256
-            </a>
-          </>
-        ) : null}
-      </span>
+    <div>
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+        <a href={asset.url} className="btn btn-ghost h-10 px-4 text-[13.5px]">
+          <DownloadIcon />
+          {PLATFORM_SHORT[platform]}
+        </a>
+        <span className="font-mono text-[11.5px] text-faint">{formatSize(asset.size)}</span>
+      </div>
+      <Checksum platform={platform} asset={asset} className="mt-2" />
     </div>
   );
 }
 
 function OsDownloads({ os, release }: { os: Os; release: Release | null }) {
   return (
-    <div className="space-y-2">
+    <div className="space-y-4">
       {platformsFor(os, release).map((p) => (
         <PlatformDownload key={p} platform={p} release={release} />
       ))}
@@ -145,17 +138,17 @@ export function Platforms({ release }: { release: Release | null }) {
 
       <div className="mt-10 grid gap-3 lg:grid-cols-3">
         <Req title={m.windows.title} foot={<OsDownloads os="windows" release={release} />}>
-          {m.windows.body.map((p, i) => (
+          {[...m.windows.body, m.windows.firstRun].map((p, i) => (
             <p key={i}>{p}</p>
           ))}
         </Req>
         <Req title={m.linux.title} foot={<OsDownloads os="linux" release={release} />}>
-          {m.linux.body.map((p, i) => (
+          {[...m.linux.body, m.linux.firstRun].map((p, i) => (
             <p key={i}>{p}</p>
           ))}
         </Req>
         <Req title={m.mac.title} foot={<OsDownloads os="mac" release={release} />}>
-          {m.mac.body.map((p, i) => (
+          {[...m.mac.body, m.mac.firstRun].map((p, i) => (
             <p key={i}>{p}</p>
           ))}
         </Req>

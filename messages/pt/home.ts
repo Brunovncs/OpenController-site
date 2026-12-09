@@ -102,23 +102,23 @@ const home: HomeMessages = {
       body: [
         "Instala sem administrador e se atualiza sem reinstalar. Um clique instala os dois drivers gratuitos de que ele precisa.",
         "O HidHide, driver que esconde o controle original, ainda não tem versão para ARM. Num PC com ARM, um jogo que também lê o original pode ver o controle duas vezes.",
-        "O instalador ainda não é assinado, então na primeira vez o Windows pode mostrar “O Windows protegeu o computador”. Clique em Mais informações e depois em Executar assim mesmo.",
       ],
+      firstRun: "O instalador ainda não é assinado, então na primeira vez o Windows pode mostrar “O Windows protegeu o computador”. Clique em Mais informações e depois em Executar assim mesmo.",
     },
     linux: {
       title: "Linux",
       body: [
         "No Ubuntu 22.04, Debian 12, Fedora 36 ou mais novos, ou qualquer distribuição com glibc 2.35 ou mais recente. Funciona com jogos nativos e com Proton ou Wine.",
-        "O instalador pede sua senha uma vez, para o app poder usar seus controles. No Steam Deck, crie uma senha antes rodando passwd no Konsole.",
       ],
+      firstRun: "O instalador pede sua senha uma vez, para o app poder usar seus controles. No Steam Deck, crie uma senha antes rodando passwd no Konsole.",
     },
     mac: {
       title: "macOS 13+",
       body: [
         "Um app só para Mac com chip da Apple ou Intel. No Mac, os jogos já aceitam controles de PlayStation, Xbox e Switch Pro, e o sistema não deixa apps criarem controles.",
         "Os botões extras como teclas precisam da permissão de Acessibilidade, que a janela pede.",
-        "Na primeira vez o macOS bloqueia o app. Abra uma vez, depois vá em Ajustes do Sistema, Privacidade e Segurança, e clique em Abrir Mesmo Assim.",
       ],
+      firstRun: "Na primeira vez o macOS bloqueia o app. Abra uma vez, depois vá em Ajustes do Sistema, Privacidade e Segurança, e clique em Abrir Mesmo Assim.",
     },
   },
 
@@ -131,6 +131,9 @@ const home: HomeMessages = {
     build: "Compile você mesmo",
     releases: "Todas as versões",
     whatsNew: "Novidades",
+    copy: "Copiar SHA-256",
+    copied: "Copiado",
+    verify: "Confira o arquivo com <c>{cmd}</c>",
     phone: "O OpenController roda no computador. Abra esta página nele para baixar a versão certa.",
     platforms: {
       "windows-x64": { name: "Windows", ask: "PC com Intel ou AMD?" },

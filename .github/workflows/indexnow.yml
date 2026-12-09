@@ -1,29 +1,65 @@
 name: IndexNow
 
-# Tells Bing, Yandex, Seznam, Naver and the other IndexNow engines that the pages changed, once
+# Tells Bing, Yandex, Seznam, Naver and the other IndexNow engines which pages changed, once
 # Vercel has deployed the push. Google does not take part: it reads the sitemap on its own.
+#
+# Only the URLs whose <lastmod> moved since the last run are sent. The last run's URLs and dates
+# are kept in the Actions cache; when there is none (the first run, or after 7 days without a run,
+# when GitHub drops it), every URL is sent.
 on:
   push:
     branches: [main]
   workflow_dispatch:
 
+permissions:
+  contents: read
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+
 jobs:
   ping:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: scripts
+      - name: Last run's sitemap
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .indexnow/sent.tsv
+          key: indexnow-sitemap-${{ github.run_id }}
+          restore-keys: indexnow-sitemap-
       - name: Wait for the deploy
         run: sleep 120
-      - name: Send every URL in the sitemap
+      - name: Send the URLs that changed
         env:
           HOST: opencontroller.com.br
           KEY: b5346050efa18a85b3678fa429c71fe4
         run: |
-          urls=$(curl -fsSL "https://$HOST/sitemap.xml" | grep -oE '<loc>[^<]+</loc>' | sed -E 's#</?loc>##g')
+          mkdir -p .indexnow
+          curl -fsSL "https://$HOST/sitemap.xml" -o sitemap.xml
+          urls=$(node scripts/indexnow-changed.mjs sitemap.xml .indexnow/sent.tsv next.tsv)
+          if [ -z "$urls" ]; then
+            echo "Nothing changed since the last run"
+            mv next.tsv .indexnow/sent.tsv
+            exit 0
+          fi
+          # llms.txt summarises the pages, so it goes along whenever one of them changed.
           urls="$urls
           https://$HOST/llms.txt
           https://$HOST/llms-full.txt"
           body=$(printf '%s\n' $urls | jq -R . | jq -s --arg host "$HOST" --arg key "$KEY" '{host: $host, key: $key, keyLocation: "https://\($host)/\($key).txt", urlList: .}')
-          echo "$body" | jq '.urlList | length'
+          echo "$body" | jq -r '.urlList[]'
           code=$(curl -sS -o /dev/null -w '%{http_code}' -X POST https://api.indexnow.org/indexnow -H 'Content-Type: application/json; charset=utf-8' -d "$body")
           echo "IndexNow answered $code"
           [ "$code" = 200 ] || [ "$code" = 202 ]
+          # Only once IndexNow took them: a failed run sends the same URLs again next time.
+          mv next.tsv .indexnow/sent.tsv
+      - name: Keep this run's sitemap
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .indexnow/sent.tsv
+          key: indexnow-sitemap-${{ github.run_id }}

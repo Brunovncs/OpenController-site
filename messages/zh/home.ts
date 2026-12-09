@@ -102,23 +102,23 @@ const home: HomeMessages = {
       body: [
         "无需管理员权限即可安装，更新无需重装。一键安装所需的两个免费驱动。",
         "用于隐藏原始手柄的驱动 HidHide 还没有 ARM 版本。在 ARM 电脑上，同时读取原始手柄的游戏可能会识别到两次。",
-        "安装程序还没有签名，第一次运行时 Windows 可能显示“Windows 已保护你的电脑”。点击“更多信息”，再点击“仍要运行”。",
       ],
+      firstRun: "安装程序还没有签名，第一次运行时 Windows 可能显示“Windows 已保护你的电脑”。点击“更多信息”，再点击“仍要运行”。",
     },
     linux: {
       title: "Linux",
       body: [
         "需要 Ubuntu 22.04、Debian 12、Fedora 36 或更新版本，或任何 glibc 2.35 及以上的发行版。原生游戏和 Proton、Wine 都能用。",
-        "安装程序会请求输入一次密码，让应用能访问手柄。在 Steam Deck 上，请先在 Konsole 中运行 passwd 设置密码。",
       ],
+      firstRun: "安装程序会请求输入一次密码，让应用能访问手柄。在 Steam Deck 上，请先在 Konsole 中运行 passwd 设置密码。",
     },
     mac: {
       title: "macOS 13+",
       body: [
         "一个应用同时支持 Apple 芯片和 Intel 的 Mac。在 Mac 上，游戏本身就支持 PlayStation、Xbox 和 Switch Pro 手柄，而且 macOS 不允许应用添加手柄。",
         "额外按键映射为键盘按键需要“辅助功能”权限，窗口会提示你授权。",
-        "第一次打开时 macOS 会阻止它。先打开一次，然后前往“系统设置”中的“隐私与安全性”，点击“仍要打开”。",
       ],
+      firstRun: "第一次打开时 macOS 会阻止它。先打开一次，然后前往“系统设置”中的“隐私与安全性”，点击“仍要打开”。",
     },
   },
 
@@ -131,6 +131,9 @@ const home: HomeMessages = {
     build: "自行编译",
     releases: "所有版本",
     whatsNew: "更新内容",
+    copy: "复制 SHA-256",
+    copied: "已复制",
+    verify: "可用 <c>{cmd}</c> 校验文件",
     phone: "OpenController 在电脑上运行。请在电脑上打开本页，下载对应的版本。",
     platforms: {
       "windows-x64": { name: "Windows", ask: "Intel 或 AMD 电脑？" },

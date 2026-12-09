@@ -1,33 +1,19 @@
 "use client";
 
-import { type ReactNode, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/arc/button/button";
 import { Dialog, DialogClose, DialogContent } from "@/components/arc/dialog/dialog";
 import { Input } from "@/components/arc/input/input";
 import SegmentedControl from "@/components/arc/segmented-control/segmented-control";
 import { Select } from "@/components/arc/select/select";
 import { Textarea } from "@/components/arc/textarea/textarea";
+import { CONTACT_EVENT, type ContactKind as Kind } from "@/lib/dialogs";
+import type { Lang } from "@/lib/i18n";
 import { track } from "@/lib/track";
-import { useLang, useT } from "./lang";
+import type { HomeMessages } from "@/messages/en/home";
 
-type Kind = "problem" | "idea" | "other";
 type Status = "idle" | "sending" | "sent" | "error";
 type Errors = { message?: string; email?: string; form?: string };
-
-const OPEN = "oc-contact";
-
-/** Opens the contact form from anywhere on the page. */
-export function openContact(kind: Kind = "problem") {
-  window.dispatchEvent(new CustomEvent<Kind>(OPEN, { detail: kind }));
-}
-
-export function ContactButton({ kind = "problem", className, children }: { kind?: Kind; className?: string; children: ReactNode }) {
-  return (
-    <button type="button" className={className} onClick={() => openContact(kind)}>
-      {children}
-    </button>
-  );
-}
 
 const SYSTEMS = ["Windows 11", "Windows 10", "Linux", "macOS"];
 const DEFAULT_SYSTEM: Record<string, string> = { windows: "Windows 11", linux: "Linux", mac: "macOS" };
@@ -35,13 +21,17 @@ const DEFAULT_SYSTEM: Record<string, string> = { windows: "Windows 11", linux: "
 /** What the e-mail says for each connection, in the order of contactForm.connections, whatever the page's language. */
 const CONNECTIONS = ["Cable", "Bluetooth", "Its receiver", "Not sure"];
 
-export function ContactDialog({ version }: { version: string | null }) {
-  const lang = useLang();
-  const c = useT().home.contactForm;
+const osSystem = () => DEFAULT_SYSTEM[document.documentElement.getAttribute("data-os") ?? ""] ?? "";
+
+/**
+ * The contact form. Loaded and mounted by components/Dialogs.tsx on the first openContact(), open
+ * with `first`; later opens come by the event, as the dialog stays mounted.
+ */
+export default function ContactDialog({ version, lang, c, first }: { version: string | null; lang: Lang; c: HomeMessages["contactForm"]; first: Kind }) {
   const opened = useRef(0);
-  const [open, setOpen] = useState(false);
-  const [kind, setKind] = useState<Kind>("problem");
-  const [system, setSystem] = useState("");
+  const [open, setOpen] = useState(true);
+  const [kind, setKind] = useState<Kind>(first);
+  const [system, setSystem] = useState(osSystem);
   const [connection, setConnection] = useState("");
   // What was typed survives closing the dialog by a stray click, as it is mounted again on open.
   const [draft, setDraft] = useState<Record<string, string>>({});
@@ -49,10 +39,12 @@ export function ContactDialog({ version }: { version: string | null }) {
   const [errors, setErrors] = useState<Errors>({});
 
   useEffect(() => {
+    track("funnel", "contact:open", first);
+    opened.current = Date.now();
     const onOpen = (e: Event) => {
       track("funnel", "contact:open", (e as CustomEvent<Kind>).detail ?? "problem");
       setKind((e as CustomEvent<Kind>).detail ?? "problem");
-      setSystem((s) => s || (DEFAULT_SYSTEM[document.documentElement.getAttribute("data-os") ?? ""] ?? ""));
+      setSystem((s) => s || osSystem());
       setStatus("idle");
       setErrors({});
       // From the first time it opened: a message typed, closed by a stray click and sent right
@@ -60,8 +52,10 @@ export function ContactDialog({ version }: { version: string | null }) {
       if (!opened.current) opened.current = Date.now();
       setOpen(true);
     };
-    window.addEventListener(OPEN, onOpen);
-    return () => window.removeEventListener(OPEN, onOpen);
+    window.addEventListener(CONTACT_EVENT, onOpen);
+    return () => window.removeEventListener(CONTACT_EVENT, onOpen);
+    // Only the first open comes by `first`; the dialog then listens itself.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {

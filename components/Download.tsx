@@ -1,9 +1,11 @@
 import type { ReactNode } from "react";
-import { formatSize, platformsFor, type Os, type Platform, type Release } from "@/lib/github";
+import { formatSize, platformsFor, type Asset, type Os, type Platform, type Release } from "@/lib/github";
 import { BUILD_URL, LATEST_URL, RELEASES_URL } from "@/lib/site";
 import { ArrowIcon, DownloadIcon } from "./icons";
 import { t } from "@/lib/i18n-server";
-import { fmt } from "@/lib/text";
+import { fmt, rich } from "@/lib/text";
+import { CopyButton } from "./CopyButton";
+import { FirstRun } from "./FirstRun";
 import { LocalLink } from "./LocalLink";
 import { TextLink } from "./TextLink";
 
@@ -26,13 +28,46 @@ function fileKind(name: string) {
   return name.endsWith(".tar.gz") ? "tar.gz" : name.split(".").pop() ?? "";
 }
 
+const osOf = (p: Platform): Os => (p.startsWith("windows") ? "windows" : p.startsWith("linux") ? "linux" : "mac");
+
+/**
+ * A build's SHA-256, shortened, with a button that copies all of it and the command that checks the
+ * downloaded file. Without a digest from GitHub, a link to the release's .sha256 file.
+ */
+export function Checksum({ platform, asset, className = "" }: { platform: Platform; asset: Asset; className?: string }) {
+  const m = t().home.download;
+  const hash = asset.sha256;
+  if (!hash) {
+    return asset.shaUrl ? (
+      <p className={className}>
+        <a href={asset.shaUrl} className="underline decoration-line-strong underline-offset-4 hover:text-fg">
+          SHA-256
+        </a>
+      </p>
+    ) : null;
+  }
+  const cmd = osOf(platform) === "windows" ? `Get-FileHash ${asset.name}` : `shasum -a 256 ${asset.name}`;
+  return (
+    <div className={`font-mono text-[11.5px] leading-relaxed text-faint ${className}`}>
+      <p className="inline-flex items-center gap-1.5">
+        <span>SHA-256</span>
+        <span title={hash} className="text-muted">
+          {hash.slice(0, 8)}…{hash.slice(-8)}
+        </span>
+        <CopyButton text={hash} label={m.copy} done={m.copied} ev="checksum" evLabel={asset.name} />
+      </p>
+      <p className="break-all">{rich(m.verify, { c: (c) => <code className="text-muted">{c}</code> }, { cmd })}</p>
+    </div>
+  );
+}
+
 /** What to say when a platform has no build in the latest release. */
 export function MissingBuild({ platform, release }: { platform: Platform; release: Release }) {
   const m = t().home.download;
   return <>{fmt(m.missing, { os: m.platforms[platform].name, version: release.version })}</>;
 }
 
-function Primary({ platform, release, quiet, children }: { platform: Platform; release: Release | null; quiet?: boolean; children?: ReactNode }) {
+function Primary({ platform, release, children }: { platform: Platform; release: Release | null; children?: ReactNode }) {
   const m = t().home.download;
 
   if (!release) {
@@ -70,9 +105,16 @@ function Primary({ platform, release, quiet, children }: { platform: Platform; r
     );
   }
 
+  const panel = (
+    <div className="mt-4 max-w-[27rem] rounded-xl border border-line bg-white/[0.02] p-4 text-left text-[13.5px] leading-relaxed text-muted">
+      <p>{t().home.platforms[osOf(platform)].firstRun}</p>
+      <Checksum platform={platform} asset={asset} className="mt-3" />
+    </div>
+  );
+
   return (
-    <div>
-      <a href={asset.url} className="btn btn-primary h-12 px-5 text-[15px]">
+    <FirstRun panel={panel}>
+      <a href={asset.url} data-download className="btn btn-primary h-12 px-5 text-[15px]">
         <DownloadIcon width={18} height={18} />
         {fmt(m.for, { os: m.platforms[platform].name })}
       </a>
@@ -80,21 +122,13 @@ function Primary({ platform, release, quiet, children }: { platform: Platform; r
         <span>
           {release.version} · {fileKind(asset.name)} · {formatSize(asset.size)}
         </span>
-        {asset.shaUrl && !quiet ? (
-          <>
-            <span aria-hidden>·</span>
-            <a href={asset.shaUrl} className="underline decoration-line-strong underline-offset-4 hover:text-fg">
-              SHA-256
-            </a>
-          </>
-        ) : null}
         <span aria-hidden>·</span>
         <LocalLink path={`/changelog#v${release.version}`} className="underline decoration-line-strong underline-offset-4 hover:text-fg">
           {m.whatsNew}
         </LocalLink>
       </p>
       {children}
-    </div>
+    </FirstRun>
   );
 }
 
@@ -121,20 +155,20 @@ function OtherArch({ platform, release }: { platform: Platform; release: Release
  * One system's download. With two builds (ARM and x64), <html data-arch> picks the main one and the
  * other is offered under it.
  */
-function OsDownload({ os, release, quiet }: { os: Os; release: Release | null; quiet?: boolean }) {
+function OsDownload({ os, release }: { os: Os; release: Release | null }) {
   const builds = platformsFor(os, release);
-  if (builds.length === 1) return <Primary platform={builds[0]} release={release} quiet={quiet} />;
+  if (builds.length === 1) return <Primary platform={builds[0]} release={release} />;
   const arm = builds.find((p) => p.endsWith("-arm64")) ?? builds[0];
   const x64 = builds.find((p) => p !== arm) ?? builds[1];
   return (
     <>
       <div className="arch-variant" data-for="arm64">
-        <Primary platform={arm} release={release} quiet={quiet}>
+        <Primary platform={arm} release={release}>
           <OtherArch platform={x64} release={release} />
         </Primary>
       </div>
       <div className="arch-variant" data-for="x64">
-        <Primary platform={x64} release={release} quiet={quiet}>
+        <Primary platform={x64} release={release}>
           <OtherArch platform={arm} release={release} />
         </Primary>
       </div>
@@ -143,18 +177,18 @@ function OsDownload({ os, release, quiet }: { os: Os; release: Release | null; q
 }
 
 /** The download that already knows the visitor's system, from <html data-os/data-arch>. */
-export function Download({ release, quiet, platformsHref = "#platforms" }: { release: Release | null; quiet?: boolean; platformsHref?: string }) {
+export function Download({ release, platformsHref = "#platforms" }: { release: Release | null; platformsHref?: string }) {
   const m = t().home.download;
   return (
     <div>
       <div className="os-variant" data-for="windows">
-        <OsDownload os="windows" release={release} quiet={quiet} />
+        <OsDownload os="windows" release={release} />
       </div>
       <div className="os-variant" data-for="linux">
-        <OsDownload os="linux" release={release} quiet={quiet} />
+        <OsDownload os="linux" release={release} />
       </div>
       <div className="os-variant" data-for="mac">
-        <OsDownload os="mac" release={release} quiet={quiet} />
+        <OsDownload os="mac" release={release} />
       </div>
       <div className="os-variant" data-for="other">
         <a href={platformsHref} className="btn btn-primary h-12 px-5 text-[15px]">

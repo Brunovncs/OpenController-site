@@ -19,7 +19,7 @@ export function Hero({ release }: { release: Release | null }) {
           <p className="mt-2 max-w-[34rem] text-balance text-[15px] leading-relaxed text-muted sm:text-[16px]">{m.lead}</p>
 
           <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:items-start [&_p]:justify-center">
-            <Download release={release} quiet />
+            <Download release={release} />
             <a href="#check" className="btn btn-ghost h-12 justify-center px-5 text-[15px]">
               {m.test}
               <ArrowIcon />

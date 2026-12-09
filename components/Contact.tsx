@@ -1,6 +1,6 @@
 import { t } from "@/lib/i18n-server";
 import { ISSUES_URL } from "@/lib/site";
-import { ContactButton } from "./ContactDialog";
+import { ContactButton } from "./ContactButton";
 import { GitHubIcon } from "./icons";
 import { SectionHead } from "./SectionHead";
 

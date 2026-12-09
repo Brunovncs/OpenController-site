@@ -4,12 +4,12 @@ import { useEffect, useState } from "react";
 import { REPO_URL } from "@/lib/site";
 import { fmt } from "@/lib/text";
 import { GitHubIcon, StarIcon } from "./icons";
-import { useT } from "./lang";
+import { useCommon } from "./lang";
 
 /** Starts with the count the page was built with and swaps in the current one from /api/stars. */
 export function GitHubButton({ stars: built }: { stars: number | null }) {
   const [stars, setStars] = useState(built);
-  const label = useT().common.stars;
+  const label = useCommon().stars;
 
   useEffect(() => {
     fetch("/api/stars")

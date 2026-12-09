@@ -6,10 +6,17 @@ import type { ClientMessages } from "@/messages";
 
 export type { Lang };
 
-const LangContext = createContext<{ lang: Lang; messages: ClientMessages } | null>(null);
+/** Every page's client components get `common`; the home page's get the rest too. */
+type Text = Pick<ClientMessages, "common"> & Partial<ClientMessages>;
 
-/** The language comes from the URL (app/[lang]); everything below reads it, and its text, from here. */
-export function LangProvider({ lang, messages, children }: { lang: Lang; messages: ClientMessages; children: ReactNode }) {
+const LangContext = createContext<{ lang: Lang; messages: Text } | null>(null);
+
+/**
+ * The language comes from the URL (app/[lang]); everything below reads it, and its text, from here.
+ * The layout gives every page only `common`, so a help page doesn't carry the home page's text;
+ * the home page wraps its own client components again with all of it.
+ */
+export function LangProvider({ lang, messages, children }: { lang: Lang; messages: Text; children: ReactNode }) {
   return <LangContext.Provider value={{ lang, messages }}>{children}</LangContext.Provider>;
 }
 
@@ -17,11 +24,21 @@ export function useLang(): Lang {
   return useContext(LangContext)?.lang ?? "en";
 }
 
-/** The page's text, for client components. Server components use t() from lib/i18n-server. */
-export function useT(): ClientMessages {
+/** The text every page has (header, language menu), for client components. */
+export function useCommon(): ClientMessages["common"] {
   const ctx = useContext(LangContext);
-  if (!ctx) throw new Error("useT outside LangProvider");
-  return ctx.messages;
+  if (!ctx) throw new Error("useCommon outside LangProvider");
+  return ctx.messages.common;
+}
+
+/**
+ * The home page's text, for its client components. Server components use t() from
+ * lib/i18n-server; other pages pass what a client component needs as props.
+ */
+export function useT(): ClientMessages {
+  const m = useContext(LangContext)?.messages;
+  if (!m?.home || !m.check || !m.compat) throw new Error("useT outside the home page's LangProvider");
+  return m as ClientMessages;
 }
 
 function noop() {

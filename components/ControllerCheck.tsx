@@ -2,15 +2,17 @@
 
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import SegmentedControl from "@/components/arc/segmented-control/segmented-control";
+import { openRequest } from "@/lib/dialogs";
 import { glyphsFor, shapeFor, type Glyphs, type Shape } from "@/lib/drawings";
 import { FAMILIES, familyText, hintText, type Family } from "@/lib/families";
 import { HTML_LANG } from "@/lib/i18n";
-import { MODELS, gamepadName, lookup, parseGamepadId } from "@/lib/models";
+import { gamepadName, makeLookup, parseGamepadId } from "@/lib/model-index";
+import { loadModels, useModels } from "@/lib/models-client";
+import { seedPads, usePadOrLast } from "@/lib/pad-client";
 import { fmt, rich } from "@/lib/text";
 import { track } from "@/lib/track";
 import type { CheckMessages } from "@/messages/en/check";
-import { PadDrawing } from "./PadDrawing";
-import { openRequest } from "./RequestDialog";
+import { PadDrawing, type Pad } from "./PadDrawing";
 import { useHtmlData, useLang, useT } from "./lang";
 import { TEXT_LINK } from "./TextLink";
 
@@ -122,14 +124,24 @@ function StatusPill({ state, example }: { state: State; example: boolean }) {
 /** check.idle.help: the reason about Brave and ad blockers, left out when the Brave warning already shows. */
 const BLOCKER_REASON = 1;
 
-export function ControllerCheck() {
+/**
+ * `xbox` is the drawing shown before a controller connects, sent by the server for the first
+ * paint. The controller list and the other drawings load when a controller or an example needs
+ * them (lib/models-client.ts, lib/pad-client.ts).
+ */
+export function ControllerCheck({ xbox }: { xbox: Pad }) {
+  seedPads({ xbox });
   const lang = useLang();
   const m = useT();
   const t = m.check;
   const rootRef = useRef<HTMLDivElement>(null);
+  const models = useModels();
+  const lookup = useMemo(() => (models ? makeLookup(models) : null), [models]);
   const [pads, setPads] = useState<Snap[]>([]);
   const [active, setActive] = useState<number | null>(null);
-  const [example, setExample] = useState<string | null>(null);
+  const [picked, setExample] = useState<string | null>(null);
+  // Until the list is here, nothing can be told about a controller: the page waits, as before one connects.
+  const example = models ? picked : null;
   const [exampleDown, setExampleDown] = useState<number[]>([]);
   const os = useHtmlData("os", "other");
   const supported = useSyncExternalStore(
@@ -157,6 +169,7 @@ export function ControllerCheck() {
       const s = JSON.stringify(snaps);
       if (s === sig) return;
       sig = s;
+      if (snaps.length) void loadModels();
       for (const p of snaps) {
         const ps = JSON.stringify(p);
         if (prev.get(p.index) !== ps) {
@@ -182,6 +195,7 @@ export function ControllerCheck() {
     });
     io.observe(rootRef.current);
     const onConnect = (e: GamepadEvent) => {
+      void loadModels();
       setActive(e.gamepad.index);
       setExample(null);
       start();
@@ -202,17 +216,18 @@ export function ControllerCheck() {
     };
   }, []);
 
-  const pad = example ? null : (pads.find((p) => p.index === active) ?? pads[0] ?? null);
+  const pad = example || !lookup ? null : (pads.find((p) => p.index === active) ?? pads[0] ?? null);
   const parsed = pad ? parseGamepadId(pad.id) : null;
   const model = useMemo(() => {
+    if (!lookup) return null;
     if (example) {
       const [v, p] = example.split(":");
       return lookup(v, p);
     }
     return parsed ? lookup(parsed.vendor, parsed.product) : null;
-  }, [example, parsed]);
+  }, [lookup, example, parsed]);
   const family = model ? (FAMILIES[model.family] ?? FAMILIES.Other) : null;
-  const lookalikes = model ? MODELS.filter((x) => x.id === model.id && x.alias_of).map((x) => x.name) : [];
+  const lookalikes = model && models ? models.filter((x) => x.id === model.id && x.alias_of).map((x) => x.name) : [];
   const hint = model ? hintText(m.compat.hints, model.hint) : null;
   const note = family ? familyText(m.compat.families, family.id).note : "";
   // A pad Windows hands over as XInput has no ids ("Xbox 360 Controller (XInput STANDARD GAMEPAD)",
@@ -221,7 +236,9 @@ export function ControllerCheck() {
   const xboxOnly = !model && !parsed && !!pad && /xinput|xbox/i.test(pad.id);
   // With no controller yet, the Xbox one: the shape most people know, and what games expect.
   const shape: Shape = (!pad && !example) || xboxOnly ? "xbox" : shapeFor(model, parsed?.vendor ?? null);
-  const glyphs = glyphsFor(model, parsed?.vendor ?? null, shape);
+  // While another controller's drawing loads, the last one stays.
+  const drawn = usePadOrLast(shape);
+  const glyphs = glyphsFor(model, parsed?.vendor ?? null, shape, drawn.shape === shape ? drawn.pad?.glyphs : undefined);
   const buttons = example ? Array.from({ length: 18 }, (_, i) => (exampleDown.includes(i) ? 1 : 0)) : (pad?.buttons ?? []);
   const axes = pad?.axes ?? [0, 0, 0, 0];
   const pressed = buttons.map((b, i) => [b, i] as const).filter(([b]) => b > 0.1).map(([, i]) => i);
@@ -288,7 +305,8 @@ export function ControllerCheck() {
             />
             <div className="relative mx-auto w-full max-w-[560px]">
               <PadDrawing
-                shape={shape}
+                shape={drawn.shape}
+                pad={drawn.pad}
                 glyphs={glyphs}
                 buttons={buttons}
                 axes={axes}
@@ -386,7 +404,7 @@ export function ControllerCheck() {
                     {state === "unknown"
                       ? rich(t.unknown, {
                           a: (c) => (
-                            <button type="button" onClick={askForIt} className={TEXT_LINK}>
+                            <button type="button" data-dialog="request" onClick={askForIt} className={TEXT_LINK}>
                               {c}
                             </button>
                           ),
@@ -408,6 +426,7 @@ export function ControllerCheck() {
                     type="button"
                     aria-pressed={example === e.id}
                     onClick={() => {
+                      void loadModels();
                       setExampleDown([]);
                       setExample((cur) => (cur === e.id ? null : e.id));
                     }}

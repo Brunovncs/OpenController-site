@@ -7,7 +7,7 @@ import { ArrowIcon } from "@/components/icons";
 import { SiteShell } from "@/components/SiteShell";
 import { TextLink } from "@/components/TextLink";
 import { getLatestRelease } from "@/lib/github";
-import { HELP_SLUGS, helpLinks, helpPath, isHelpSlug } from "@/lib/help";
+import { HELP_SLUGS, helpLinks, helpPath, helpUpdated, isHelpSlug } from "@/lib/help";
 import { absUrl, HTML_LANG, LANGS, localePath } from "@/lib/i18n";
 import { pageLang } from "@/lib/i18n-server";
 import { jsonLdScript, pageMeta } from "@/lib/seo";
@@ -55,7 +55,7 @@ export default async function HelpPage({ params }: PageProps<"/[lang]/help/[slug
         inLanguage: HTML_LANG[lang],
         isPartOf: { "@id": `${SITE_URL}/#website` },
         about: { "@id": `${SITE_URL}/#app` },
-        ...(release?.publishedAt ? { dateModified: release.publishedAt } : {}),
+        dateModified: helpUpdated(slug, lang),
         author: { "@id": `${SITE_URL}/#author` },
       },
       {
@@ -98,7 +98,7 @@ export default async function HelpPage({ params }: PageProps<"/[lang]/help/[slug
             <h1 className="display max-w-[48rem] text-balance text-[32px] sm:text-[44px]">{a.title}</h1>
             <p className="mt-5 max-w-[44rem] text-pretty text-[17px] leading-relaxed text-fg/85">{rich(a.answer, tags)}</p>
             <div className="mt-8 flex flex-col items-start gap-3 sm:flex-row">
-              <Download release={release} quiet platformsHref={hrefs.download} />
+              <Download release={release} platformsHref={hrefs.download} />
               <a href={hrefs.test} className="btn btn-ghost h-12 justify-center px-5 text-[15px]">
                 {m.ui.test}
                 <ArrowIcon />

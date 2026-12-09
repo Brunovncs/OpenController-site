@@ -1,5 +1,4 @@
-import pads from "@/data/pads.json";
-import type { IndexedModel } from "./models";
+import type { IndexedModel } from "./model-index";
 
 /** Which drawing a controller gets. */
 export type Shape =
@@ -28,8 +27,9 @@ export type Glyphs = "xbox" | "ps" | "nintendo" | "numbers";
 
 const ULTIMATE = /\bUltimate\b/i;
 
+/** The drawing for a model, or for a controller known only by its vendor id. Every `drawing` in models.json is in pads.json (tests/models.test.ts). */
 export function shapeFor(model: Pick<IndexedModel, "family" | "art" | "name" | "drawing"> | null, vendor: string | null): Shape {
-  if (model?.drawing && model.drawing in pads) return model.drawing;
+  if (model?.drawing) return model.drawing;
   if (!model) {
     if (vendor === "054c") return "dualsense";
     if (vendor === "045e") return "xbox";
@@ -88,10 +88,9 @@ export function shapeFor(model: Pick<IndexedModel, "family" | "art" | "name" | "
 const PS_FAMILIES = new Set(["DualShock3", "DualShock4", "DualSense", "DualSenseEdge", "Ps2Adapter"]);
 const NINTENDO_FAMILIES = new Set(["SwitchPro", "JoyCons", "NintendoClassic", "Switch2"]);
 
-export function glyphsFor(model: Pick<IndexedModel, "family" | "name" | "drawing"> | null, vendor: string | null, shape: Shape): Glyphs {
-  // A model's own drawing says what is printed on it.
-  const own = model?.drawing ? (pads as Record<string, { glyphs?: string }>)[model.drawing]?.glyphs : undefined;
-  if (own === "xbox" || own === "ps" || own === "nintendo" || own === "numbers") return own;
+/** `own` is the `glyphs` of the model's own drawing, once it is loaded: it says what is printed on it. */
+export function glyphsFor(model: Pick<IndexedModel, "family" | "name" | "drawing"> | null, vendor: string | null, shape: Shape, own?: string): Glyphs {
+  if (model?.drawing && (own === "xbox" || own === "ps" || own === "nintendo" || own === "numbers")) return own;
   if (model) {
     if (PS_FAMILIES.has(model.family)) return "ps";
     if (NINTENDO_FAMILIES.has(model.family)) return "nintendo";

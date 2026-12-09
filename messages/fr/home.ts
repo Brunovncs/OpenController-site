@@ -102,23 +102,23 @@ const home: HomeMessages = {
       body: [
         "S'installe sans droits administrateur et se met à jour sans réinstaller. Un clic installe les deux pilotes gratuits dont il a besoin.",
         "HidHide, le pilote qui cache la manette d'origine, n'a pas encore de version ARM. Sur un PC ARM, un jeu qui lit aussi la manette d'origine peut la voir en double.",
-        "L'installateur n'est pas encore signé, donc la première fois Windows peut afficher « Windows a protégé votre ordinateur ». Clique sur Informations complémentaires, puis sur Exécuter quand même.",
       ],
+      firstRun: "L'installateur n'est pas encore signé, donc la première fois Windows peut afficher « Windows a protégé votre ordinateur ». Clique sur Informations complémentaires, puis sur Exécuter quand même.",
     },
     linux: {
       title: "Linux",
       body: [
         "Sur Ubuntu 22.04, Debian 12, Fedora 36 ou plus récent, ou toute distribution avec glibc 2.35 ou plus. Marche avec les jeux natifs et avec Proton ou Wine.",
-        "L'installateur demande ton mot de passe une fois pour donner à l'app l'accès à tes manettes. Sur un Steam Deck, définis d'abord un mot de passe en lançant passwd dans Konsole.",
       ],
+      firstRun: "L'installateur demande ton mot de passe une fois pour donner à l'app l'accès à tes manettes. Sur un Steam Deck, définis d'abord un mot de passe en lançant passwd dans Konsole.",
     },
     mac: {
       title: "macOS 13+",
       body: [
         "Une seule app pour les Mac Apple et Intel. Sur Mac, les jeux marchent déjà avec les manettes PlayStation, Xbox et Switch Pro, et macOS ne laisse pas les apps ajouter des manettes.",
         "Les boutons supplémentaires en touches ont besoin de l'autorisation Accessibilité, que la fenêtre te demande.",
-        "macOS la bloque la première fois. Ouvre-la une fois, puis va dans Réglages Système, Confidentialité et sécurité, et clique sur Ouvrir quand même.",
       ],
+      firstRun: "macOS la bloque la première fois. Ouvre-la une fois, puis va dans Réglages Système, Confidentialité et sécurité, et clique sur Ouvrir quand même.",
     },
   },
 
@@ -131,6 +131,9 @@ const home: HomeMessages = {
     build: "Compile-le toi-même",
     releases: "Toutes les versions",
     whatsNew: "Nouveautés",
+    copy: "Copier le SHA-256",
+    copied: "Copié",
+    verify: "Vérifie le fichier avec <c>{cmd}</c>",
     phone: "OpenController tourne sur ordinateur. Ouvre cette page dessus pour avoir le bon téléchargement.",
     platforms: {
       "windows-x64": { name: "Windows", ask: "PC Intel ou AMD ?" },

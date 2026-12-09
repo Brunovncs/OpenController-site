@@ -1,4 +1,5 @@
 import type { HelpSlug } from "@/messages/en/help";
+import { MESSAGES } from "@/messages";
 import { localePath, type Lang } from "./i18n";
 
 export type { HelpSlug };
@@ -31,4 +32,14 @@ export function helpLinks(lang: Lang): Record<string, string> {
     contact: `${home}#contact`,
     ds4windows: localePath(lang, helpPath("ds4windows-alternative")),
   };
+}
+
+/** The newest of a few "YYYY-MM-DD" dates. */
+export function newest(...dates: (string | undefined)[]): string {
+  return dates.reduce<string>((a, d) => (d && d > a ? d : a), "");
+}
+
+/** The day an article last changed in a language: the English date, or the translation's own if newer. */
+export function helpUpdated(slug: HelpSlug, lang: Lang): string {
+  return newest(MESSAGES.en.help.articles[slug].updated, MESSAGES[lang].help.articles[slug].updated);
 }

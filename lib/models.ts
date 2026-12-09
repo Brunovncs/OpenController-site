@@ -1,39 +1,9 @@
 import raw from "@/data/models.json";
 import compat from "@/messages/en/compat";
-import { FAMILIES, FAMILY_ORDER, GROUPS, familyText, type GroupId } from "./families";
+import { FAMILIES, FAMILY_ORDER, GROUPS, familyText } from "./families";
+import { haystackOf, makeLookup, type FamilyWords, type IndexedModel, type Model, type ModelsPayload } from "./model-index";
 
-export type Art = "Offset" | "Symmetric" | "PlayStation" | "Retro" | "JoyCons" | "JoyConLeft" | "JoyConRight" | "Handheld";
-
-/** How sure OpenController is that a model works (`rating.rs` in the app). */
-export type Rating = "Verified" | "Compatible" | "Caveats" | "Unsupported";
-
-export type Model = {
-  vendor: string;
-  product: string;
-  name: string;
-  family: string;
-  art: Art;
-  hint: string | null;
-  rating: Rating;
-  /** A drawing of its own in `data/pads.json`, traced from this model's pictures. */
-  drawing: string | null;
-  /** Set on a model that copies another's ids: its maker, where the vendor id names another. */
-  brand?: string;
-  /** The model whose ids it copies, which is what the app sees until its owner picks it. */
-  alias_of?: string;
-  /** The model listed with the same ids, which the app tells apart from this one by itself. */
-  same_ids_as?: string;
-};
-
-export type IndexedModel = Omit<Model, "brand"> & {
-  id: string;
-  /** Unique per row: two models can share an id. */
-  key: string;
-  brand: string | null;
-  group: GroupId;
-  haystack: string;
-  order: number;
-};
+export * from "./model-index";
 
 const BRANDS: Record<string, string> = {
   "054c": "Sony",
@@ -121,92 +91,49 @@ const BRANDS: Record<string, string> = {
 const groupRank = new Map(GROUPS.map((g, i) => [g.id, i]));
 const familyRank = new Map(FAMILY_ORDER.map((f, i) => [f, i]));
 
-function fold(s: string): string {
-  return s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+/** The rows of models.json with what the list sorts and searches by, in the list's order. */
+export function indexModels(raw: Model[]): IndexedModel[] {
+  return raw
+    .map((m) => {
+      const family = FAMILIES[m.family] ?? FAMILIES.Other;
+      // English names only: the list is searched by model names, which are English anyway.
+      const text = familyText(compat.families, family.id);
+      const brand = m.brand ?? BRANDS[m.vendor] ?? null;
+      const id = `${m.vendor}:${m.product}`;
+      return {
+        ...m,
+        id,
+        key: m.alias_of || m.same_ids_as ? `${id}:${m.name}` : id,
+        brand,
+        group: family.group,
+        order: 0,
+        haystack: haystackOf({ ...m, brand }, [text.label, text.short, family.id]),
+      };
+    })
+    .sort(
+      (a, b) =>
+        (groupRank.get(a.group) ?? 99) - (groupRank.get(b.group) ?? 99) ||
+        (familyRank.get(a.family) ?? 99) - (familyRank.get(b.family) ?? 99) ||
+        a.name.localeCompare(b.name),
+    )
+    .map((m, i) => ({ ...m, order: i }));
 }
 
-export const MODELS: IndexedModel[] = (raw as Model[])
-  .map((m) => {
+/** Every model, for server components. Client components fetch the same list from /models.json. */
+export const MODELS: IndexedModel[] = indexModels(raw as Model[]);
+
+/**
+ * The list as /models.json sends it: the rows without their search text, which is most of the
+ * weight, and the family words to rebuild it in the browser with haystackOf().
+ */
+export function modelsPayload(): ModelsPayload {
+  const words: Record<string, FamilyWords> = {};
+  for (const m of MODELS) {
     const family = FAMILIES[m.family] ?? FAMILIES.Other;
-    // English names only: the list is searched by model names, which are English anyway.
     const text = familyText(compat.families, family.id);
-    const brand = m.brand ?? BRANDS[m.vendor] ?? null;
-    const id = `${m.vendor}:${m.product}`;
-    return {
-      ...m,
-      id,
-      key: m.alias_of || m.same_ids_as ? `${id}:${m.name}` : id,
-      brand,
-      group: family.group,
-      order: 0,
-      haystack: fold(
-        [m.name, m.name.replace(/\s+/g, ""), brand ?? "", text.label, text.short, family.id, id, `${m.vendor} ${m.product}`, `${m.vendor}${m.product}`].join(
-          " | ",
-        ),
-      ),
-    };
-  })
-  .sort(
-    (a, b) =>
-      (groupRank.get(a.group) ?? 99) - (groupRank.get(b.group) ?? 99) ||
-      (familyRank.get(a.family) ?? 99) - (familyRank.get(b.family) ?? 99) ||
-      a.name.localeCompare(b.name),
-  )
-  .map((m, i) => ({ ...m, order: i }));
-
-// What a browser reports is the copied model, so the ids find that one.
-const byId = new Map(MODELS.filter((m) => !m.alias_of && !m.same_ids_as).map((m) => [m.id, m]));
-
-export function lookup(vendor: string, product: string): IndexedModel | null {
-  return byId.get(`${vendor.toLowerCase()}:${product.toLowerCase()}`) ?? null;
-}
-
-const ID_PAIR = /^([0-9a-f]{4})[\s:._/-]*([0-9a-f]{4})$/;
-const ID_ONE = /^[0-9a-f]{4}$/;
-
-/** Filters and ranks models for a query: names, brands, families, or USB ids in any common form. */
-export function search(models: IndexedModel[], query: string, group: GroupId | "all"): IndexedModel[] {
-  const pool = group === "all" ? models : models.filter((m) => m.group === group);
-  const q = fold(query.trim());
-  if (!q) return pool;
-
-  const pair = q.replace(/^0x/, "").match(ID_PAIR);
-  if (pair) {
-    const id = `${pair[1]}:${pair[2]}`;
-    const exact = pool.filter((m) => m.id === id);
-    if (exact.length) return exact;
+    words[m.family] ??= [text.label, text.short, family.id];
   }
-
-  const tokens = q.split(/\s+/).filter(Boolean);
-  const scored: { m: IndexedModel; score: number }[] = [];
-  for (const m of pool) {
-    if (!tokens.every((t) => m.haystack.includes(t))) continue;
-    let score = 0;
-    const name = fold(m.name);
-    if (ID_ONE.test(q) && (m.product === q || m.vendor === q)) score -= m.product === q ? 200 : 100;
-    if (name.startsWith(q)) score -= 50;
-    else if (name.includes(q)) score -= 20;
-    if (m.brand && fold(m.brand) === tokens[0]) score -= 5;
-    scored.push({ m, score });
-  }
-  scored.sort((a, b) => a.score - b.score || a.m.order - b.m.order);
-  return scored.map((s) => s.m);
+  return { words, models: MODELS.map((m) => ({ ...m, haystack: "" })) };
 }
 
-export type ParsedId = { vendor: string; product: string } | null;
-
-/** Reads the USB vendor and product out of a Gamepad API id. Chromium and Firefox write them differently. */
-export function parseGamepadId(id: string): ParsedId {
-  const chromium = id.match(/Vendor:\s*([0-9a-f]{1,4})\s+Product:\s*([0-9a-f]{1,4})/i);
-  const firefox = id.match(/^([0-9a-f]{1,4})-([0-9a-f]{1,4})-/i);
-  const m = chromium ?? firefox;
-  if (!m) return null;
-  return { vendor: m[1].toLowerCase().padStart(4, "0"), product: m[2].toLowerCase().padStart(4, "0") };
-}
-
-/** The readable part of a Gamepad API id, without the ids and mapping notes. */
-export function gamepadName(id: string): string {
-  const firefox = id.match(/^[0-9a-f]{1,4}-[0-9a-f]{1,4}-(.*)$/i);
-  if (firefox) return firefox[1].trim();
-  return id.replace(/\s*\((?:[^()]*?)(?:STANDARD GAMEPAD|Vendor:)[^()]*\)\s*$/i, "").trim() || id;
-}
+export const lookup = makeLookup(MODELS);

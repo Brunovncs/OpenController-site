@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install
+        run: npm ci
+      # next-env.d.ts and the route types are generated, not committed.
+      - name: Types
+        run: |
+          npx next typegen
+          npx tsc --noEmit
+      - name: Lint
+        run: npm run lint
+      # Release parsing, gamepad ids, languages, message tags and punctuation (tests/).
+      - name: Tests
+        run: npm test
+      # The pages read the latest release from GitHub while they build; the token only lifts the
+      # rate limit.
+      - name: Build
+        run: npx next build
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      # The app attaches models.json and pads.json to each release: a copy here that differs is a
+      # warning, as is nothing, while releases don't attach them yet.
+      - name: Data drift
+        run: node scripts/data-drift.mjs
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}

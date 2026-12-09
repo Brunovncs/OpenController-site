@@ -102,23 +102,23 @@ const home = {
       body: [
         "It installs without administrator rights and updates without reinstalling. One click sets up the two free drivers it needs.",
         "HidHide, the driver that hides the original controller, has no ARM version yet. On an ARM PC, a game that also reads the original may see it twice.",
-        "The installer isn't signed yet, so the first time Windows may show “Windows protected your PC”. Click More info, then Run anyway.",
       ],
+      firstRun: "The installer isn't signed yet, so the first time Windows may show “Windows protected your PC”. Click More info, then Run anyway.",
     },
     linux: {
       title: "Linux",
       body: [
         "On Ubuntu 22.04, Debian 12, Fedora 36 or newer, or any distribution with glibc 2.35 or later. Works with native games and with Proton or Wine.",
-        "The installer asks for your password once to give the app access to your controllers. On a Steam Deck, set a password first by running passwd in Konsole.",
       ],
+      firstRun: "The installer asks for your password once to give the app access to your controllers. On a Steam Deck, set a password first by running passwd in Konsole.",
     },
     mac: {
       title: "macOS 13+",
       body: [
         "One app for Apple and Intel Macs. On a Mac, games already work with PlayStation, Xbox and Switch Pro controllers, and macOS doesn't let apps add controllers.",
         "Extra buttons as keys need the Accessibility permission, which the window asks for.",
-        "macOS blocks it the first time. Open it once, then go to System Settings, Privacy & Security, and click Open Anyway.",
       ],
+      firstRun: "macOS blocks it the first time. Open it once, then go to System Settings, Privacy & Security, and click Open Anyway.",
     },
   },
 
@@ -131,6 +131,10 @@ const home = {
     build: "Build it yourself",
     releases: "All releases",
     whatsNew: "What's new",
+    copy: "Copy SHA-256",
+    copied: "Copied",
+    // {cmd} is the command, in <c>.
+    verify: "Check the file with <c>{cmd}</c>",
     phone: "OpenController runs on a computer. Open this page there to get the right download.",
     platforms: {
       "windows-x64": { name: "Windows", ask: "Intel or AMD PC?" },

@@ -259,6 +259,7 @@ const guides: GuidesMessages = {
           title: "L'Apex 2",
           body: [
             "Tous les boutons marchent, par câble et avec le récepteur : C, Z, M1 à M6, Return et ))), chacun comme bouton Xbox, touche ou macro, par jeu. Les gâchettes s'enfoncent jusqu'au bout, et l'air mouse, activé avec ))), vise comme un gyroscope.",
+            "La roue ABXY peut bouger le stick gauche, la souris, quatre boutons que vous assignez, les gâchettes dans les jeux de course ou le pavé tactile d'une DualShock 4. Maintenir X, Y ou B en choisit une autre. Elle se trouve dans « Sticks ».",
             "La prise en charge de l'Apex 2 a été faite avec l'aide d'un propriétaire qui a envoyé un rapport à chaque nouvelle version, jusqu'à ce que tous les boutons marchent. Merci !",
           ],
         },

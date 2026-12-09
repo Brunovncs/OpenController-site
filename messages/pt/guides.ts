@@ -251,6 +251,7 @@ const guides: GuidesMessages = {
           title: "O Apex 2",
           body: [
             "Todos os botões funcionam, pelo cabo e pelo receptor: C, Z, M1 a M6, Return e ))), cada um como botão de Xbox, tecla ou macro, por jogo. Os gatilhos apertam até o fim, e o air mouse, ligado no ))), mira como um giroscópio.",
+            "A roda ABXY pode mover o analógico esquerdo, o mouse, quatro botões que você atribui, os gatilhos em jogos de corrida ou o touchpad de um DualShock 4. Segurar X, Y ou B escolhe outra opção. Ela fica em Analógicos.",
             "O suporte ao Apex 2 foi feito com a ajuda de um dono que mandou um report a cada versão nova, até todos os botões funcionarem. Obrigado!",
           ],
         },

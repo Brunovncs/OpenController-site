@@ -231,6 +231,7 @@ const copy = {
         title: "The Apex 2",
         body: [
           "Every button works, on the cable and on the receiver: C, Z, M1 to M6, Return and ))), each one an Xbox button, a key or a macro, per game. The triggers press all the way, and the air mouse, turned on with ))), aims like a gyro.",
+          "The ABXY wheel can move the left stick, the mouse, four buttons you assign, the triggers for racing games or a DualShock 4's touchpad. Holding X, Y or B can pick another. It is under Sticks.",
           "Apex 2 support was built with the help of an owner who sent a report after every new version, until every button worked. Thank you!",
         ],
       },

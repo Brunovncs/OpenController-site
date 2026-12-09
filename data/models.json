@@ -2424,7 +2424,7 @@
     "drawing": null,
     "family": "Xbox",
     "hint": null,
-    "name": "GameSir dongle (XInput mode)",
+    "name": "GameSir Super Nova (dongle, XInput mode)",
     "product": "103e",
     "rating": "Compatible",
     "vendor": "3537"
@@ -6551,6 +6551,16 @@
   },
   {
     "art": "Offset",
+    "drawing": "logitechDrivingForceGt",
+    "family": "Other",
+    "hint": null,
+    "name": "Logitech Driving Force GT",
+    "product": "c29a",
+    "rating": "Compatible",
+    "vendor": "046d"
+  },
+  {
+    "art": "Offset",
     "drawing": null,
     "family": "Xbox",
     "hint": null,
@@ -7598,6 +7608,16 @@
     "product": "057e",
     "rating": "Compatible",
     "vendor": "1781"
+  },
+  {
+    "art": "Offset",
+    "drawing": null,
+    "family": "Flydigi",
+    "hint": null,
+    "name": "Flydigi Vader 2 (Bluetooth)",
+    "product": "0040",
+    "rating": "Compatible",
+    "vendor": "1915"
   },
   {
     "art": "Offset",
@@ -9354,6 +9374,18 @@
     "product": "3106",
     "rating": "Caveats",
     "vendor": "2dc8"
+  },
+  {
+    "alias_of": "Flydigi Vader 2 (Bluetooth)",
+    "art": "Offset",
+    "brand": "Flydigi",
+    "drawing": "flydigiApex2",
+    "family": "Flydigi",
+    "hint": null,
+    "name": "Flydigi Apex 2",
+    "product": "0040",
+    "rating": "Compatible",
+    "vendor": "1915"
   },
   {
     "art": "Offset",

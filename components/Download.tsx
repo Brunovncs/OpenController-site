@@ -1,10 +1,9 @@
 import type { ReactNode } from "react";
-import { formatSize, platformsFor, type Asset, type Os, type Platform, type Release } from "@/lib/github";
+import { formatSize, platformsFor, type Os, type Platform, type Release } from "@/lib/github";
 import { BUILD_URL, LATEST_URL, RELEASES_URL } from "@/lib/site";
 import { ArrowIcon, DownloadIcon } from "./icons";
 import { t } from "@/lib/i18n-server";
-import { fmt, rich } from "@/lib/text";
-import { CopyButton } from "./CopyButton";
+import { fmt } from "@/lib/text";
 import { FirstRun } from "./FirstRun";
 import { LocalLink } from "./LocalLink";
 import { TextLink } from "./TextLink";
@@ -26,39 +25,6 @@ export const PLATFORM_SHORT: Record<Platform, string> = {
 function fileKind(name: string) {
   if (name.endsWith("-setup.exe")) return "installer";
   return name.endsWith(".tar.gz") ? "tar.gz" : name.split(".").pop() ?? "";
-}
-
-const osOf = (p: Platform): Os => (p.startsWith("windows") ? "windows" : p.startsWith("linux") ? "linux" : "mac");
-
-/**
- * A build's SHA-256, shortened, with a button that copies all of it and the command that checks the
- * downloaded file. Without a digest from GitHub, a link to the release's .sha256 file.
- */
-export function Checksum({ platform, asset, className = "" }: { platform: Platform; asset: Asset; className?: string }) {
-  const m = t().home.download;
-  const hash = asset.sha256;
-  if (!hash) {
-    return asset.shaUrl ? (
-      <p className={className}>
-        <a href={asset.shaUrl} className="underline decoration-line-strong underline-offset-4 hover:text-fg">
-          SHA-256
-        </a>
-      </p>
-    ) : null;
-  }
-  const cmd = osOf(platform) === "windows" ? `Get-FileHash ${asset.name}` : `shasum -a 256 ${asset.name}`;
-  return (
-    <div className={`font-mono text-[11.5px] leading-relaxed text-faint ${className}`}>
-      <p className="inline-flex items-center gap-1.5">
-        <span>SHA-256</span>
-        <span title={hash} className="text-muted">
-          {hash.slice(0, 8)}…{hash.slice(-8)}
-        </span>
-        <CopyButton text={hash} label={m.copy} done={m.copied} ev="checksum" evLabel={asset.name} />
-      </p>
-      <p className="break-all">{rich(m.verify, { c: (c) => <code className="text-muted">{c}</code> }, { cmd })}</p>
-    </div>
-  );
 }
 
 /** What to say when a platform has no build in the latest release. */
@@ -105,15 +71,8 @@ function Primary({ platform, release, children }: { platform: Platform; release:
     );
   }
 
-  const panel = (
-    <div className="mt-4 max-w-[27rem] rounded-xl border border-line bg-white/[0.02] p-4 text-left text-[13.5px] leading-relaxed text-muted">
-      <p>{t().home.platforms[osOf(platform)].firstRun}</p>
-      <Checksum platform={platform} asset={asset} className="mt-3" />
-    </div>
-  );
-
   return (
-    <FirstRun panel={panel}>
+    <div>
       <a href={asset.url} data-download className="btn btn-primary h-12 px-5 text-[15px]">
         <DownloadIcon width={18} height={18} />
         {fmt(m.for, { os: m.platforms[platform].name })}
@@ -128,7 +87,8 @@ function Primary({ platform, release, children }: { platform: Platform; release:
         </LocalLink>
       </p>
       {children}
-    </FirstRun>
+      <FirstRun platform={platform} asset={asset} release={release} />
+    </div>
   );
 }
 

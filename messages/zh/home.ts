@@ -135,6 +135,11 @@ const home: HomeMessages = {
     copy: "复制 SHA-256",
     copied: "已复制",
     verify: "可用 <c>{cmd}</c> 校验文件",
+    smartscreen: "应用还没有签名，所以第一次运行时 Windows 可能显示“Windows 已保护你的电脑”：点击“更多信息”，再点击“仍要运行”。",
+    winget: "也可以在终端中运行：<c>{cmd}</c>",
+    soon: "即将推出",
+    copyCommand: "复制命令",
+    release: "GitHub 上的 {version} 版本",
     phone: "OpenController 在电脑上运行。请在电脑上打开本页，下载对应的版本。",
     platforms: {
       "windows-x64": { name: "Windows", ask: "Intel 或 AMD 电脑？" },

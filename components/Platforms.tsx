@@ -3,7 +3,8 @@ import { formatSize, platformsFor, type Os, type Platform, type Release } from "
 import { LATEST_URL } from "@/lib/site";
 import { t } from "@/lib/i18n-server";
 import type { HomeMessages } from "@/messages/en/home";
-import { Checksum, MissingBuild, PLATFORM_SHORT } from "./Download";
+import { MissingBuild, PLATFORM_SHORT } from "./Download";
+import { Checksum } from "./FirstRun";
 import { CheckIcon, DashIcon, DownloadIcon } from "./icons";
 import { SectionHead } from "./SectionHead";
 

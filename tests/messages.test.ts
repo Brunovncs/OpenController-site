@@ -38,6 +38,7 @@ const RICH: Record<string, string[]> = {
   "home.performance.bars.closed": ["b"],
   // components/Download.tsx
   "home.download.verify": ["c"],
+  "home.download.winget": ["c"],
 };
 
 function strings(value: unknown, path: string[] = []): [string[], string][] {

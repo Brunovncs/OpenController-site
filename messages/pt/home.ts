@@ -135,6 +135,11 @@ const home: HomeMessages = {
     copy: "Copiar SHA-256",
     copied: "Copiado",
     verify: "Confira o arquivo com <c>{cmd}</c>",
+    smartscreen: "O app ainda não é assinado, então na primeira vez o Windows pode dizer “O Windows protegeu o computador”: clique em Mais informações e depois em Executar assim mesmo.",
+    winget: "Ou no terminal: <c>{cmd}</c>",
+    soon: "em breve",
+    copyCommand: "Copiar comando",
+    release: "Versão {version} no GitHub",
     phone: "O OpenController roda no computador. Abra esta página nele para baixar a versão certa.",
     platforms: {
       "windows-x64": { name: "Windows", ask: "PC com Intel ou AMD?" },

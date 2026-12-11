@@ -136,6 +136,13 @@ const home = {
     copied: "Copied",
     // {cmd} is the command, in <c>.
     verify: "Check the file with <c>{cmd}</c>",
+    // Under the Windows download: why SmartScreen warns, in one sentence.
+    smartscreen: "The app isn't signed yet, so Windows may say “Windows protected your PC” the first time: click More info, then Run anyway.",
+    // {cmd} is the winget command, in <c>.
+    winget: "Or in a terminal: <c>{cmd}</c>",
+    soon: "coming soon",
+    copyCommand: "Copy command",
+    release: "Release {version} on GitHub",
     phone: "OpenController runs on a computer. Open this page there to get the right download.",
     platforms: {
       "windows-x64": { name: "Windows", ask: "Intel or AMD PC?" },

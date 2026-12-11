@@ -228,6 +228,46 @@ const help: HelpMessages = {
       ],
       related: ["ps5-controller-on-pc", "switch-controller-on-pc", "stick-drift-fix"],
     },
+    "xinput-mode": {
+      title: "XInputモードのコントローラー",
+      metaTitle: "PCでXInputモードのコントローラー：意味と切り替え方",
+      description: "XInputモードのコントローラーで追加ボタンやジャイロが使えない理由と、8BitDo、Flydigiなどのコントローラーを別のモードに切り替える方法。",
+      answer:
+        "XInputモードでは、コントローラーはWindowsに自分をXbox 360コントローラーだと伝え、Windowsはそれをそのままゲームに渡します。ゲームでは使えますが、届くのはXboxのボタンだけで、OpenControllerはそのままにしておきます。ボタンの割り当て、スティックのドリフト補正、トリガーの調整をしたいときは、コントローラーをD-inputモードかSwitchモードに切り替えてください。",
+      sections: [
+        {
+          h: "XInputモードで変わること",
+          p: [
+            "XInputが運ぶのはXboxのボタン、スティック、トリガーだけです。背面ボタン、ジャイロ、タッチパッドは、どのプログラムからも読み取れません。Windowsがすでにコントローラーをゲームに渡しているため、OpenControllerは注意書きを付けて表示するだけで、Xboxコントローラーを作りません。そのためボタン、スティック、トリガーの設定は効きません。",
+          ],
+        },
+        {
+          h: "8BitDo",
+          p: [
+            "Ultimate 2.4GやPro 2のようにモードスイッチがあるモデルは、スイッチをD（D-input）にします。それ以外のモデルは、電源を切り、Bを押したまま電源を入れ、そのまま押し続けます。ドックがあれば、モードが保存されるようにドックに置いてください。Ultimate BluetoothにはD-inputモードがありません。背面ボタンは、8BitDoのアプリで設定した別のボタンのコピーになるだけです。",
+          ],
+        },
+        {
+          h: "Flydigi",
+          p: [
+            "360モードのFlydigiが送るのはXboxのボタンだけです。AndroidモードではC、Z、Mボタンも送ります。Apex 2では、PairingとSelectを3秒間押し続けてください。Flydigiのアプリで「Apply」をクリックするたびに、360モードに戻ります。",
+          ],
+        },
+        {
+          h: "その他のコントローラー",
+          p: [
+            "多くのコントローラーは、スイッチや電源を入れるときに押すボタンでモードを選びます。説明書でD-input、Android、PC、Switchを探してください。いまどのモードかわからないときは、<test>ホームページのテスト</test>でPCからどう見えるかを確認できます。",
+          ],
+        },
+        {
+          h: "切り替えたあと",
+          p: [
+            "OpenControllerを開きます。コントローラーにプレイヤー番号が付き、ページに「Buttons」「Sticks」「Triggers」が表示されます。ゲームから2台に見えるときは、「Requirements」ページからHidHideを入れてください。",
+          ],
+        },
+      ],
+      related: ["controller-not-detected", "stick-drift-fix", "controller-works-in-menu-not-in-game"],
+    },
     "stick-drift-fix": {
       title: "PCでスティックのドリフトを直す",
       metaTitle: "コントローラーのスティックドリフトをPCで直す（全ゲーム対応）",

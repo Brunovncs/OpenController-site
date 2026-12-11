@@ -228,6 +228,46 @@ const help: HelpMessages = {
       ],
       related: ["ps5-controller-on-pc", "switch-controller-on-pc", "stick-drift-fix"],
     },
+    "xinput-mode": {
+      title: "Mando en modo XInput",
+      metaTitle: "Mando en modo XInput en PC: qué significa y cómo cambiarlo",
+      description: "Por qué un mando en modo XInput oculta sus botones extra y el giroscopio, y cómo pasar mandos 8BitDo, Flydigi y otros a otro modo.",
+      answer:
+        "En modo XInput, el mando le dice a Windows que es un mando de Xbox 360, y Windows se lo entrega directamente a los juegos. Los juegos funcionan, pero solo pasan los botones de Xbox, y OpenController deja el mando como está. Para reasignar botones, corregir el drift o ajustar los gatillos, cambia el mando a su modo D-input o Switch.",
+      sections: [
+        {
+          h: "Qué cambia en modo XInput",
+          p: [
+            "XInput solo lleva los botones, sticks y gatillos de Xbox. Los botones traseros, el giroscopio y el touchpad no envían nada que un programa pueda leer. Como Windows ya entrega el mando a los juegos, OpenController lo muestra con un aviso y no crea un mando de Xbox para él, así que los ajustes de botones, sticks y gatillos no se aplican.",
+          ],
+        },
+        {
+          h: "8BitDo",
+          p: [
+            "En los modelos con selector de modo, como el Ultimate 2.4G y el Pro 2, ponlo en D (D-input). En los demás, apaga el mando, mantén pulsado B y vuelve a encenderlo sin soltarlo. Si tiene base, ponlo en ella para que el modo se guarde. El Ultimate Bluetooth no tiene modo D-input: sus botones traseros solo copian otros botones, configurados en la app de 8BitDo.",
+          ],
+        },
+        {
+          h: "Flydigi",
+          p: [
+            "En modo 360, un Flydigi solo envía los botones de Xbox. Su modo Android envía también C, Z y los botones M: en el Apex 2, mantén pulsados Pairing y Select durante 3 segundos. La app de Flydigi lo vuelve a poner en modo 360 cada vez que haces clic en Apply en ella.",
+          ],
+        },
+        {
+          h: "Otros mandos",
+          p: [
+            "Muchos mandos eligen el modo con un selector o con un botón pulsado al encenderlos. Busca D-input, Android, PC o Switch en el manual. ¿No sabes en qué modo está? <test>La prueba de nuestra página principal</test> muestra lo que ve el PC.",
+          ],
+        },
+        {
+          h: "Después de cambiar",
+          p: [
+            "Abre OpenController. El mando aparece con un número de jugador, y su página tiene \"Buttons\", \"Sticks\" y \"Triggers\". Si los juegos lo ven dos veces, instala HidHide desde la página \"Requirements\".",
+          ],
+        },
+      ],
+      related: ["controller-not-detected", "stick-drift-fix", "controller-works-in-menu-not-in-game"],
+    },
     "stick-drift-fix": {
       title: "Arreglar el drift del stick en PC",
       metaTitle: "Cómo arreglar el drift del stick del mando en PC, en todos los juegos",

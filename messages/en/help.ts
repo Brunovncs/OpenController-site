@@ -244,6 +244,47 @@ const help = {
       ],
       related: ["ps5-controller-on-pc", "switch-controller-on-pc", "stick-drift-fix"],
     },
+    "xinput-mode": {
+      updated: "2026-12-11",
+      title: "Controller in XInput mode",
+      metaTitle: "Controller in XInput mode on PC: what it means and how to switch",
+      description: "Why a controller in XInput mode hides its extra buttons and gyro, and how to switch 8BitDo, Flydigi and other controllers to another mode.",
+      answer:
+        "In XInput mode a controller tells Windows it is an Xbox 360 controller, and Windows hands it straight to games. Games work, but only the Xbox buttons get through, and OpenController leaves it as it is. To remap it, fix drift or tune its triggers, switch it to its D-input or Switch mode.",
+      sections: [
+        {
+          h: "What changes in XInput mode",
+          p: [
+            "XInput carries only the Xbox buttons, sticks and triggers. Back buttons, gyro and touchpads send nothing a program can read. Since Windows already gives the controller to games, OpenController shows it with a note and does not make an Xbox controller of it, so its button, stick and trigger settings don't apply.",
+          ],
+        },
+        {
+          h: "8BitDo",
+          p: [
+            "On models with a mode switch, such as the Ultimate 2.4G and the Pro 2, move it to D (D-input). On others, turn the controller off, hold B and turn it back on while still holding it. If it has a dock, put it there so the mode sticks. The Ultimate Bluetooth has no D-input mode: its back buttons only copy other buttons, set in 8BitDo's app.",
+          ],
+        },
+        {
+          h: "Flydigi",
+          p: [
+            "In 360 mode a Flydigi sends only the Xbox buttons. Its Android mode also sends C, Z and the M buttons: on the Apex 2, hold Pairing and Select for 3 seconds. Flydigi's app puts it back in 360 mode each time you click Apply there.",
+          ],
+        },
+        {
+          h: "Other controllers",
+          p: [
+            "Many controllers pick their mode with a switch or a button held while turning them on. Look for D-input, Android, PC or Switch in the manual. Not sure which mode it is in? <test>The test on our home page</test> shows what the PC sees.",
+          ],
+        },
+        {
+          h: "After switching",
+          p: [
+            "Open OpenController. The controller now shows up with a player number, and its page has Buttons, Sticks and Triggers. If games see it twice, install HidHide from the Requirements page.",
+          ],
+        },
+      ],
+      related: ["controller-not-detected", "stick-drift-fix", "controller-works-in-menu-not-in-game"],
+    },
     "stick-drift-fix": {
       updated: "2026-12-09",
       title: "Fix stick drift on PC",

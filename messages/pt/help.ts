@@ -224,6 +224,46 @@ const help: HelpMessages = {
       ],
       related: ["ps5-controller-on-pc", "switch-controller-on-pc", "stick-drift-fix"],
     },
+    "xinput-mode": {
+      title: "Controle em modo XInput",
+      metaTitle: "Controle em modo XInput no PC: o que é e como trocar",
+      description: "Por que um controle em modo XInput esconde os botões extras e o giroscópio, e como trocar 8BitDo, Flydigi e outros controles para outro modo.",
+      answer:
+        "No modo XInput o controle diz ao Windows que é um controle de Xbox 360, e o Windows o entrega direto aos jogos. Os jogos funcionam, mas só os botões do Xbox passam, e o OpenController deixa o controle como está. Para remapear, corrigir drift ou ajustar os gatilhos, troque o controle para o modo D-input ou Switch.",
+      sections: [
+        {
+          h: "O que muda no modo XInput",
+          p: [
+            "O XInput só leva os botões, analógicos e gatilhos do Xbox. Botões traseiros, giroscópio e touchpad não enviam nada que um programa consiga ler. Como o Windows já entrega o controle aos jogos, o OpenController mostra o controle com um aviso e não cria um controle de Xbox para ele, então os ajustes de botões, analógicos e gatilhos não valem.",
+          ],
+        },
+        {
+          h: "8BitDo",
+          p: [
+            "Nos modelos com chave de modo, como o Ultimate 2.4G e o Pro 2, mude a chave para D (D-input). Nos outros, desligue o controle, segure o B e ligue de novo, ainda segurando. Se ele tem base, coloque-o nela para o modo ficar salvo. O Ultimate Bluetooth não tem modo D-input: os botões de trás só copiam outros botões, definidos no app da 8BitDo.",
+          ],
+        },
+        {
+          h: "Flydigi",
+          p: [
+            "No modo 360 um Flydigi só envia os botões do Xbox. O modo Android envia também C, Z e os botões M: no Apex 2, segure Pairing e Select por 3 segundos. O app da Flydigi volta o controle para o modo 360 toda vez que você clica em Apply nele.",
+          ],
+        },
+        {
+          h: "Outros controles",
+          p: [
+            "Muitos controles escolhem o modo por uma chave ou por um botão segurado ao ligar. Procure D-input, Android, PC ou Switch no manual. Não sabe em que modo ele está? <test>O teste da nossa página inicial</test> mostra o que o PC vê.",
+          ],
+        },
+        {
+          h: "Depois de trocar",
+          p: [
+            "Abra o OpenController. O controle aparece com número de jogador, e a página dele tem Botões, Analógicos e Gatilhos. Se os jogos o virem duas vezes, instale o HidHide pela página Requisitos.",
+          ],
+        },
+      ],
+      related: ["controller-not-detected", "stick-drift-fix", "controller-works-in-menu-not-in-game"],
+    },
     "stick-drift-fix": {
       title: "Corrigir o drift do analógico no PC",
       metaTitle: "Como corrigir o drift do analógico no PC, em todos os jogos",

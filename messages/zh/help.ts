@@ -226,6 +226,46 @@ const help: HelpMessages = {
       ],
       related: ["ps5-controller-on-pc", "switch-controller-on-pc", "stick-drift-fix"],
     },
+    "xinput-mode": {
+      title: "手柄处于 XInput 模式",
+      metaTitle: "电脑上手柄处于 XInput 模式：是什么意思，怎么切换",
+      description: "为什么处于 XInput 模式的手柄会隐藏额外按键和陀螺仪，以及如何把 8BitDo、Flydigi 等手柄切换到其他模式。",
+      answer:
+        "在 XInput 模式下，手柄会告诉 Windows 自己是 Xbox 360 手柄，Windows 会直接把它交给游戏。游戏可以用，但只有 Xbox 的按键能传过去，OpenController 也会让它保持原样。要重映射按键、修正摇杆漂移或调整扳机，请把手柄切换到 D-input 或 Switch 模式。",
+      sections: [
+        {
+          h: "XInput 模式下有什么不同",
+          p: [
+            "XInput 只传 Xbox 的按键、摇杆和扳机。背键、陀螺仪和触摸板发出的内容，任何程序都读不到。因为 Windows 已经把手柄交给游戏，OpenController 只会显示它并附上提示，不会为它创建 Xbox 手柄，所以按键、摇杆和扳机的设置都不生效。",
+          ],
+        },
+        {
+          h: "8BitDo",
+          p: [
+            "Ultimate 2.4G、Pro 2 这类带模式开关的型号，把开关拨到 D（D-input）。其他型号：先关机，按住 B 再开机，开机时不要松开。如果有底座，把手柄放到底座上，模式才会保存。Ultimate Bluetooth 没有 D-input 模式：它的背键只能复制其他按键，在 8BitDo 的应用里设置。",
+          ],
+        },
+        {
+          h: "Flydigi",
+          p: [
+            "360 模式下 Flydigi 只发送 Xbox 的按键。Android 模式还会发送 C、Z 和 M 键：Apex 2 上同时按住 Pairing 和 Select 3 秒。每次在 Flydigi 的应用里点击 Apply，它都会切回 360 模式。",
+          ],
+        },
+        {
+          h: "其他手柄",
+          p: [
+            "很多手柄通过开关，或开机时按住某个键来选择模式。请在说明书里找 D-input、Android、PC 或 Switch。不确定现在是哪种模式？<test>我们首页的测试</test>会显示电脑看到的是什么。",
+          ],
+        },
+        {
+          h: "切换之后",
+          p: [
+            "打开 OpenController。手柄会显示玩家编号，它的页面里会有“按键”“摇杆”和“扳机”。如果游戏里出现两个，请在“驱动与依赖”页安装 HidHide。",
+          ],
+        },
+      ],
+      related: ["controller-not-detected", "stick-drift-fix", "controller-works-in-menu-not-in-game"],
+    },
     "stick-drift-fix": {
       title: "解决电脑上的摇杆漂移",
       metaTitle: "手柄摇杆漂移怎么办：电脑上一次设置，所有游戏生效",

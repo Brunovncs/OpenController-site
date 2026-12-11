@@ -228,6 +228,46 @@ const help: HelpMessages = {
       ],
       related: ["ps5-controller-on-pc", "switch-controller-on-pc", "stick-drift-fix"],
     },
+    "xinput-mode": {
+      title: "Manette en mode XInput",
+      metaTitle: "Manette en mode XInput sur PC : ce que ça veut dire et comment changer",
+      description: "Pourquoi une manette en mode XInput cache ses boutons en plus et son gyroscope, et comment passer une manette 8BitDo, Flydigi ou autre dans un autre mode.",
+      answer:
+        "En mode XInput, la manette dit à Windows qu'elle est une manette Xbox 360, et Windows la donne directement aux jeux. Les jeux fonctionnent, mais seuls les boutons Xbox passent, et OpenController laisse la manette telle quelle. Pour réassigner les boutons, corriger le drift ou régler les gâchettes, passe la manette en mode D-input ou Switch.",
+      sections: [
+        {
+          h: "Ce qui change en mode XInput",
+          p: [
+            "XInput ne transmet que les boutons, sticks et gâchettes Xbox. Les boutons arrière, le gyroscope et le pavé tactile n'envoient rien qu'un programme puisse lire. Comme Windows donne déjà la manette aux jeux, OpenController l'affiche avec un avertissement et n'en fait pas une manette Xbox, donc les réglages des boutons, sticks et gâchettes ne s'appliquent pas.",
+          ],
+        },
+        {
+          h: "8BitDo",
+          p: [
+            "Sur les modèles avec un sélecteur de mode, comme l'Ultimate 2.4G et la Pro 2, mets-le sur D (D-input). Sur les autres, éteins la manette, maintiens B et rallume-la sans lâcher. Si elle a un socle, pose-la dessus pour que le mode reste. L'Ultimate Bluetooth n'a pas de mode D-input : ses boutons arrière ne font que copier d'autres boutons, réglés dans l'app de 8BitDo.",
+          ],
+        },
+        {
+          h: "Flydigi",
+          p: [
+            "En mode 360, une Flydigi n'envoie que les boutons Xbox. Son mode Android envoie aussi C, Z et les boutons M : sur l'Apex 2, maintiens Pairing et Select pendant 3 secondes. L'app de Flydigi la remet en mode 360 chaque fois que tu cliques sur Apply.",
+          ],
+        },
+        {
+          h: "Autres manettes",
+          p: [
+            "Beaucoup de manettes choisissent leur mode avec un sélecteur ou un bouton maintenu à l'allumage. Cherche D-input, Android, PC ou Switch dans le manuel. Tu ne sais pas dans quel mode elle est ? <test>Le test de notre page d'accueil</test> montre ce que voit le PC.",
+          ],
+        },
+        {
+          h: "Après le changement",
+          p: [
+            "Ouvre OpenController. La manette apparaît avec un numéro de joueur, et sa page a « Buttons », « Sticks » et « Triggers ». Si les jeux la voient deux fois, installe HidHide depuis la page « Requirements ».",
+          ],
+        },
+      ],
+      related: ["controller-not-detected", "stick-drift-fix", "controller-works-in-menu-not-in-game"],
+    },
     "stick-drift-fix": {
       title: "Corriger le drift d'un stick sur PC",
       metaTitle: "Corriger le drift d'une manette sur PC, pour tous les jeux",

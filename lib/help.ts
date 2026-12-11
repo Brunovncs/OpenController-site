@@ -11,6 +11,7 @@ export const HELP_SLUGS: HelpSlug[] = [
   "switch-controller-on-pc",
   "controller-works-in-menu-not-in-game",
   "controller-not-detected",
+  "xinput-mode",
   "ds4windows-alternative",
   "gyro-aiming-on-pc",
   "stick-drift-fix",

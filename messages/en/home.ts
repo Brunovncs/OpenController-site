@@ -336,6 +336,8 @@ const home = {
     },
   },
 
+  opendoo: "Also try OpenDoo",
+
   footer: {
     nav: "Project",
     controllers: "Controllers",

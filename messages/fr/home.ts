@@ -334,6 +334,8 @@ const home: HomeMessages = {
     },
   },
 
+  opendoo: "Découvrez aussi OpenDoo",
+
   footer: {
     nav: "Projet",
     controllers: "Manettes",

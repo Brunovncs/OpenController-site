@@ -514,3 +514,160 @@ html:not([data-arch]) .arch-variant[data-for="arm64"] {
   opacity: 0;
   transform: translateY(8px);
 }
+
+/* "Also try OpenDoo" balloon on the home page (components/TryOpenDoo.tsx). */
+.od {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 40;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 44px;
+  padding: 0 16px 0 7px;
+  border-radius: 999px;
+  color: #ffeaa7;
+  font: 500 14px/1 var(--font-sans);
+  text-decoration: none;
+  transition: transform 0.58s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: od-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.8s backwards;
+}
+.od::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: rgb(255 234 167 / 0.1);
+  border: 1px solid rgb(255 234 167 / 0.26);
+  backdrop-filter: blur(14px) saturate(1.2);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  box-shadow: 0 12px 32px -12px rgb(0 0 0 / 0.8);
+  transition: opacity 0.2s;
+}
+.od:active {
+  transform: scale(0.97);
+}
+.od-key {
+  flex: none;
+}
+.od-goo {
+  position: absolute;
+  inset: -16px;
+  z-index: -1;
+  filter: url(#od-goo);
+  opacity: 0;
+  transition: opacity 0.25s;
+  pointer-events: none;
+}
+.od-goo i {
+  position: absolute;
+  background: #ffeaa7;
+  border-radius: 999px;
+}
+.od-blob {
+  inset: 16px;
+}
+.od-drop {
+  width: 16px;
+  height: 16px;
+  transform: scale(0.4);
+}
+.od-cap,
+.od-arrow {
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.od-cap {
+  animation: od-press 0.46s cubic-bezier(0.65, 0, 0.35, 1) 1.5s;
+}
+.od-arrow {
+  flex: none;
+  opacity: 0.8;
+}
+@media (hover: hover) {
+  .od:hover {
+    transform: translateY(-2px);
+  }
+  .od:hover::before {
+    opacity: 0;
+  }
+  .od:hover .od-goo {
+    opacity: 0.34;
+  }
+  .od:hover .od-blob {
+    animation: od-wobble 1.6s ease-in-out infinite;
+  }
+  .od:hover .od-drop {
+    animation: od-drip var(--t) ease-in-out var(--w) infinite;
+  }
+  .od:hover .od-cap {
+    transform: translateY(7px);
+  }
+  .od:hover .od-arrow {
+    transform: translate(2px, -2px);
+    opacity: 1;
+  }
+}
+@media (max-width: 639px) {
+  .od {
+    right: 16px;
+    bottom: 16px;
+    height: 40px;
+    gap: 8px;
+    padding: 0 14px 0 6px;
+    font-size: 13px;
+  }
+  .od-key {
+    width: 27px;
+    height: 27px;
+  }
+}
+@keyframes od-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+@keyframes od-press {
+  45% {
+    transform: translateY(7px);
+  }
+}
+@keyframes od-wobble {
+  0%,
+  100% {
+    border-radius: 999px;
+    transform: none;
+  }
+  25% {
+    border-radius: 38px 64px 30px 58px / 30px 48px 40px 56px;
+    transform: scale(1.06, 0.88) rotate(-1.5deg);
+  }
+  50% {
+    border-radius: 64px 30px 56px 40px / 48px 30px 58px 38px;
+    transform: scale(0.96, 1.14) rotate(1deg);
+  }
+  75% {
+    border-radius: 30px 58px 40px 64px / 58px 40px 48px 30px;
+    transform: scale(1.04, 0.93) rotate(-0.5deg);
+  }
+}
+@keyframes od-drip {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(0.4);
+  }
+  50% {
+    transform: translate(var(--x), var(--y)) scale(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .od,
+  .od-cap,
+  .od:hover .od-blob,
+  .od:hover .od-drop {
+    animation: none;
+  }
+}

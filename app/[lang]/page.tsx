@@ -12,6 +12,7 @@ import { RailToc } from "@/components/RailToc";
 import { SectionHead } from "@/components/SectionHead";
 import { SiteShell } from "@/components/SiteShell";
 import { Spotlight } from "@/components/Spotlight";
+import { TryOpenDoo } from "@/components/TryOpenDoo";
 import type { Metadata } from "next";
 import { GuideLinks } from "@/components/GuideLinks";
 import { LangProvider } from "@/components/lang";
@@ -83,6 +84,7 @@ export default async function Page({ params }: PageProps<"/[lang]">) {
             <Faq appReports={appReports} appMapping={appMapping} />
             <Contact />
           </main>
+          <TryOpenDoo lang={lang} label={m.opendoo} />
         </LangProvider>
       </SiteShell>
     </>

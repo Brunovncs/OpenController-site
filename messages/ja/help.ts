@@ -176,10 +176,22 @@ const help: HelpMessages = {
     "ds4windows-alternative": {
       title: "DS4Windowsの代わりに",
       metaTitle: "DS4Windowsの代替：無料・オープンソース・開発継続中",
-      description: "DS4Windowsはもうメンテナンスされていません。OpenControllerはPlayStationコントローラーで同じことができ、Switch、8BitDoなど数百種類にも対応します。",
+      description: "Ryochan7のDS4Windowsは公開が終わり、最後のフォークもアーカイブされました。OpenControllerはPlayStationコントローラーで同じことができ、Switch、8BitDoなど数百機種にも対応しています。",
       answer:
-        "DS4Windowsはもうメンテナンスされておらず、今その名前で配布されているダウンロードは、作者とは関係のないサイトからのものです。OpenControllerは無料のオープンソースアプリで、PlayStationコントローラーで同じことができるうえ、Switch、8BitDoなど数百種類のコントローラーにも対応しています。",
+        "多くの人が使っていたRyochan7のDS4WindowsはGitHubで開けなくなり、最後まで更新されていたschmaldeoのフォークも2026年3月にアーカイブされました。OpenControllerは無料のオープンソースアプリで、PlayStationコントローラーで同じことができ、Switch、8BitDoなど数百機種にも対応しています。",
+      steps: [
+        "DS4Windowsの設定で「Run at Startup」をオフにします。DS4Windowsを閉じてフォルダーを削除するか、インストールした場合はWindowsのアプリ一覧からアンインストールします。",
+        "ViGEmBusとHidHideは残しておきます。OpenControllerはどちらもそのまま使います。",
+        "何年も前にDS4Windowsを使っていた場合、HidGuardianという古いドライバーが残っていることがあります。作者自身がHidHideに置き換えたものです。NefariusのLegacinatorなら、見つけて安全に削除できます。",
+        "<download>OpenControllerをダウンロード</download>して開き、コントローラーをつなぎます。",
+      ],
       sections: [
+        {
+          h: "DS4Windowsの現状",
+          p: [
+            "Jays2Kingsによる最初のDS4Windowsは2021年にアーカイブされました。多くのガイドがリンクしているRyochan7の後継版は、いまGitHubで「見つかりません」と表示され、schmaldeoのフォークは2026年3月5日にアーカイブされました。作者と関係のないサイトやアカウントが、いまもDS4Windowsの名前でダウンロードを配っており、公式を名乗るものもあります。インストールするものは、確認できるページから入手してください。OpenControllerのダウンロードはこのサイトとGitHubにあり、ファイルごとにSHA-256が付いています。",
+          ],
+        },
         {
           h: "引き継げること",
           p: [
@@ -193,9 +205,9 @@ const help: HelpMessages = {
           ],
         },
         {
-          h: "乗り換え方",
+          h: "削除する前に",
           p: [
-            "先にDS4Windowsを終了してください。両方が同じコントローラーの仮想コントローラーを作ってしまうのを防ぐためです。DS4WindowsがViGEmBusとHidHideをインストールしていれば、OpenControllerはそのまま使います。",
+            "HidGuardianを専用の手順を使わずに手で消すと、元に戻すまでキーボードとマウスが動かなくなることがあります。そのためLegacinatorを使うのが安全です。ほかに必要なソフトがなくてViGEmBusやHidHideをアンインストールしても、OpenControllerの「Requirements」ページからまた入れられます。",
           ],
         },
       ],

@@ -176,10 +176,22 @@ const help: HelpMessages = {
     "ds4windows-alternative": {
       title: "Una alternativa a DS4Windows",
       metaTitle: "Alternativa a DS4Windows: gratis, de código abierto y mantenida",
-      description: "DS4Windows ya no se mantiene. OpenController hace lo mismo con los mandos de PlayStation y además cubre Switch, 8BitDo y cientos más.",
+      description: "El DS4Windows de Ryochan7 ya no está en línea y el último fork está archivado. OpenController hace lo mismo con los mandos de PlayStation y además cubre Switch, 8BitDo y cientos más.",
       answer:
-        "DS4Windows ya no se mantiene, y las descargas con su nombre ahora vienen de sitios que no son de sus autores. OpenController es una app gratuita y de código abierto que hace lo mismo con los mandos de PlayStation y además cubre Switch, 8BitDo y cientos más.",
+        "El DS4Windows de Ryochan7, la versión que usaba casi todo el mundo, ya no se abre en GitHub, y el fork de schmaldeo, el último que se actualizaba, se archivó en marzo de 2026. OpenController es una app gratuita y de código abierto que hace lo mismo con los mandos de PlayStation y además cubre Switch, 8BitDo y cientos de otros.",
+      steps: [
+        "En la configuración de DS4Windows, desactiva \"Run at Startup\". Ciérralo y borra su carpeta, o desinstálalo desde las aplicaciones de Windows si lo instalaste.",
+        "Conserva ViGEmBus y HidHide. OpenController usa los dos tal como están.",
+        "Si usaste DS4Windows hace años, puede que siga instalado un driver antiguo llamado HidGuardian. Su propio autor lo reemplazó por HidHide. Legacinator, de Nefarius, lo encuentra y lo quita de forma segura.",
+        "<download>Descarga OpenController</download>, ábrelo y conecta tu mando.",
+      ],
       sections: [
+        {
+          h: "Dónde está DS4Windows hoy",
+          p: [
+            "El original, de Jays2Kings, se archivó en 2021. La continuación de Ryochan7, la que enlazan la mayoría de las guías, hoy muestra una página de no encontrado en GitHub, y el fork de schmaldeo se archivó el 5 de marzo de 2026. Sitios y cuentas que no son de sus autores siguen ofreciendo descargas con su nombre, algunas diciendo que son oficiales. Instala solo lo que venga de una página que puedas comprobar: las descargas de OpenController están en este sitio y en GitHub, cada una con su SHA-256.",
+          ],
+        },
         {
           h: "Lo que se mantiene",
           p: [
@@ -193,9 +205,9 @@ const help: HelpMessages = {
           ],
         },
         {
-          h: "Cómo cambiar",
+          h: "Antes de borrar nada",
           p: [
-            "Cierra DS4Windows primero, para que los dos no creen un mando virtual para el mismo mando. Si DS4Windows instaló ViGEmBus y HidHide, OpenController los usa tal como están.",
+            "Quitar HidGuardian a mano, sin sus propios pasos, puede dejar el teclado y el mouse sin funcionar hasta que vuelva. Por eso Legacinator es el camino más seguro. Si desinstalas ViGEmBus o HidHide porque nada más los necesita, OpenController los vuelve a ofrecer en la página \"Requirements\".",
           ],
         },
       ],

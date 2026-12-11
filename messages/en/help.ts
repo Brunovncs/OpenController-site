@@ -187,14 +187,37 @@ const help = {
       ],
       related: ["controller-works-in-menu-not-in-game", "switch-controller-on-pc"],
     },
+    // Checked 2026-12-11:
+    // - github.com/Ryochan7/DS4Windows returns 404 (gh api repos/Ryochan7/DS4Windows); it had been
+    //   archived on 2024-01-01.
+    // - github.com/schmaldeo/DS4Windows: archived, read-only since 2026-03-05.
+    // - github.com/Jays2Kings/DS4Windows: archived in 2021.
+    // - github.com/ds4windowsapp/DS4Windows, homepage ds4-windows.com, created 2026-02-09 and not a
+    //   fork, publishes a "DS4Windows v3.5" marked "Official"; Ryochan7 had called ds4-windows.com a
+    //   fan made site (Ryochan7/DS4Windows discussion #2903, now offline with the repository).
+    // - HidGuardian: archived, "Its direct successor is HidHide"; removing it by hand "could end up
+    //   with no keyboard/mouse" (docs.nefarius.at/projects/HidGuardian/ and its Gen1 installation
+    //   page). github.com/nefarius/Legacinator "Detects and removes HidGuardian".
     "ds4windows-alternative": {
-      updated: "2026-11-18",
+      updated: "2026-12-11",
       title: "A DS4Windows alternative",
       metaTitle: "DS4Windows alternative: free, open source and maintained",
-      description: "DS4Windows is no longer maintained. OpenController does the same job for PlayStation controllers and covers Switch, 8BitDo and hundreds more.",
+      description: "Ryochan7's DS4Windows is offline and the last fork is archived. OpenController does the same job for PlayStation controllers and covers Switch, 8BitDo and hundreds more.",
       answer:
-        "DS4Windows is no longer maintained, and downloads with its name now come from sites that are not its authors. OpenController is a free, open source app that does the same job for PlayStation controllers and also covers Switch, 8BitDo and hundreds of others.",
+        "Ryochan7's DS4Windows, the version most people used, no longer opens on GitHub, and schmaldeo's fork, the last one updated, was archived in March 2026. OpenController is a free, open source app that does the same job for PlayStation controllers and also covers Switch, 8BitDo and hundreds of others.",
+      steps: [
+        "In DS4Windows' settings, turn off Run at Startup. Close it and delete its folder, or uninstall it from Windows' apps if you installed it.",
+        "Keep ViGEmBus and HidHide. OpenController uses both as they are.",
+        "If you used DS4Windows years ago, an old driver called HidGuardian may still be installed. Its own author replaced it with HidHide. Nefarius' Legacinator finds it and removes it safely.",
+        "<download>Download OpenController</download>, open it and connect your controller.",
+      ],
       sections: [
+        {
+          h: "Where DS4Windows stands",
+          p: [
+            "Jays2Kings' original was archived in 2021. Ryochan7's continuation, the one most guides link to, now shows a not found page on GitHub, and schmaldeo's fork was archived on 5 March 2026. Sites and accounts its authors don't run still offer downloads under its name, some calling themselves official. Install only what comes from a page you can check: OpenController's downloads are on this site and on GitHub, each with its SHA-256.",
+          ],
+        },
         {
           h: "What carries over",
           p: [
@@ -208,9 +231,9 @@ const help = {
           ],
         },
         {
-          h: "Switching",
+          h: "Before you delete anything",
           p: [
-            "Quit DS4Windows first, so the two don't both make a virtual controller for the same pad. If DS4Windows installed ViGEmBus and HidHide, OpenController uses them as they are.",
+            "Removing HidGuardian by hand, without its own steps, can leave the keyboard and mouse dead until it is put back. That is why the Legacinator is the safer way. If you uninstall ViGEmBus or HidHide because nothing else needs them, OpenController offers them again on the Requirements page.",
           ],
         },
       ],

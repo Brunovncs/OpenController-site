@@ -174,10 +174,22 @@ const help: HelpMessages = {
     "ds4windows-alternative": {
       title: "DS4Windows 的替代品",
       metaTitle: "DS4Windows 替代软件：免费、开源、持续维护",
-      description: "DS4Windows 已不再维护。OpenController 能为 PlayStation 手柄做同样的事，还支持 Switch、8BitDo 等数百款手柄。",
+      description: "Ryochan7 的 DS4Windows 已经下线，最后一个分支也已归档。OpenController 能为 PlayStation 手柄做同样的事，还支持 Switch、8BitDo 等数百款手柄。",
       answer:
-        "DS4Windows 已不再维护，现在以它的名义提供下载的网站都不是原作者的。OpenController 是免费开源的应用，能为 PlayStation 手柄做同样的事，还支持 Switch、8BitDo 等数百款手柄。",
+        "大多数人用的 Ryochan7 版 DS4Windows 在 GitHub 上已经打不开，最后还在更新的 schmaldeo 分支也在 2026 年 3 月归档。OpenController 是免费开源的应用，能为 PlayStation 手柄做同样的事，还支持 Switch、8BitDo 等数百款手柄。",
+      steps: [
+        "在 DS4Windows 的设置里关闭“Run at Startup”。关闭程序并删除它的文件夹；如果是安装的，就在 Windows 的应用列表里卸载。",
+        "保留 ViGEmBus 和 HidHide。OpenController 会直接使用它们。",
+        "如果你几年前用过 DS4Windows，可能还装着一个叫 HidGuardian 的旧驱动。它的作者已经用 HidHide 取代了它。Nefarius 的 Legacinator 可以找到并安全地删除它。",
+        "<download>下载 OpenController</download>，打开后连接手柄。",
+      ],
       sections: [
+        {
+          h: "DS4Windows 的现状",
+          p: [
+            "Jays2Kings 的原版在 2021 年归档。多数教程链接的 Ryochan7 后续版本，现在在 GitHub 上显示“找不到页面”，schmaldeo 的分支也在 2026 年 3 月 5 日归档。与作者无关的网站和账号仍在用它的名字提供下载，有些还自称官方。安装任何东西，都请从能核实的页面获取：OpenController 的下载在本站和 GitHub 上，每个文件都附有 SHA-256。",
+          ],
+        },
         {
           h: "保留的功能",
           p: [
@@ -191,9 +203,9 @@ const help: HelpMessages = {
           ],
         },
         {
-          h: "如何切换",
+          h: "删除之前",
           p: [
-            "请先退出 DS4Windows，避免两个程序为同一个手柄各创建一个虚拟手柄。如果 DS4Windows 已经安装了 ViGEmBus 和 HidHide，OpenController 会直接使用。",
+            "不按专门的步骤手动删除 HidGuardian，可能让键盘和鼠标失灵，直到把它装回去。所以用 Legacinator 更安全。如果因为别的软件都不需要而卸载了 ViGEmBus 或 HidHide，OpenController 会在“驱动与依赖”页再次提供安装。",
           ],
         },
       ],

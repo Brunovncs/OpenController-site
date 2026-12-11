@@ -57,6 +57,11 @@ export function Footer({ version, path = "/", home = "" }: { version: string | n
               </LocalLink>
             </li>
             <li>
+              <LocalLink className={LINK} path="/code-signing">
+                {m.codeSigning}
+              </LocalLink>
+            </li>
+            <li>
               <a className={LINK} href={`${home}#contact`}>
                 {m.report}
               </a>

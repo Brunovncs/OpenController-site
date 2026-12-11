@@ -347,6 +347,7 @@ const home: HomeMessages = {
     whatsNew: "更新内容",
     report: "报告问题",
     contact: "联系我们",
+    codeSigning: "代码签名政策",
     license: "MIT 许可证",
     notices: "第三方声明",
     official: "OpenController 只通过 <a>{repo}</a> 和 {domain} 发布。其他使用该名称的网站与本项目无关。",

@@ -347,6 +347,7 @@ const home: HomeMessages = {
     whatsNew: "更新情報",
     report: "問題を報告",
     contact: "お問い合わせ",
+    codeSigning: "コード署名ポリシー",
     license: "MITライセンス",
     notices: "サードパーティーの表記",
     official: "OpenControllerの配布元は<a>{repo}</a>と{domain}だけです。この名前を使うほかのサイトは、このプロジェクトとは関係ありません。",

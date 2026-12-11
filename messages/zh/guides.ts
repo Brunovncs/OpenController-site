@@ -277,6 +277,18 @@ const guides: GuidesMessages = {
       source: "在 GitHub 上查看",
     },
   },
+  codeSigning: {
+    metaTitle: "代码签名政策 | OpenController",
+    description: "OpenController 的 Windows 程序和安装程序如何签名，谁来批准每个版本，以及应用会通过网络发送什么。",
+    title: "代码签名政策",
+    status: "SignPath Foundation 接受本项目之后的第一个版本开始签名。在此之前安装程序没有签名，每个下载都附有 SHA-256，可以用来核对。",
+    sections: [
+      { h: "谁来签名", p: "免费代码签名由 <signpath>SignPath.io</signpath> 提供，证书由 <foundation>SignPath Foundation</foundation> 颁发。" },
+      { h: "团队", p: "提交与审查：<dev>Brunovncs</dev>。批准：<dev>Brunovncs</dev>。" },
+      { h: "签名的内容", p: "发布工作流从 <repo>GitHub 仓库</repo>构建的 Windows 程序和安装程序，每个带标签的版本都会签名。每一次签名请求都由人工批准。" },
+      { h: "隐私", p: "窗口会向 GitHub 查询是否有新版本（“设置”中的“检查更新”，默认开启），并在你选择更新时从 GitHub 下载。驱动只在你安装时才从它们的 GitHub 发布页下载，报告只有在你发送时才会到达本站。除此之外，没有任何内容离开电脑。" },
+    ],
+  },
 };
 
 export default guides;

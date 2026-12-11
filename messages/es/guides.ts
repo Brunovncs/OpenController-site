@@ -281,6 +281,18 @@ const guides: GuidesMessages = {
       source: "En GitHub",
     },
   },
+  codeSigning: {
+    metaTitle: "Política de firma de código | OpenController",
+    description: "Cómo se firman los programas e instaladores de OpenController para Windows, quién aprueba cada versión y qué envía la app por la red.",
+    title: "Política de firma de código",
+    status: "La firma empieza con la primera versión publicada después de que la SignPath Foundation acepte el proyecto. Hasta entonces los instaladores no están firmados, y cada descarga muestra su SHA-256 para que puedas comprobarla.",
+    sections: [
+      { h: "Quién firma", p: "Firma de código gratuita proporcionada por <signpath>SignPath.io</signpath>, con certificado de <foundation>SignPath Foundation</foundation>." },
+      { h: "Equipo", p: "Quien hace commits y revisa: <dev>Brunovncs</dev>. Quien aprueba: <dev>Brunovncs</dev>." },
+      { h: "Qué se firma", p: "Los programas e instaladores para Windows que el workflow de publicación genera a partir del <repo>repositorio de GitHub</repo>, en cada versión etiquetada. Una persona aprueba cada solicitud de firma." },
+      { h: "Privacidad", p: "La ventana pregunta a GitHub si hay una versión nueva (\"Settings\", \"Check for updates\", activado por defecto) y la descarga de GitHub cuando eliges actualizar. Los drivers se descargan de sus páginas de versiones en GitHub solo cuando instalas uno, y un informe solo llega a este sitio cuando lo envías. Nada más sale del ordenador." },
+    ],
+  },
 };
 
 export default guides;

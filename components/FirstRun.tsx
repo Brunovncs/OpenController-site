@@ -3,6 +3,7 @@ import { WINGET_ID, WINGET_LIVE } from "@/lib/site";
 import { t } from "@/lib/i18n-server";
 import { fmt, rich } from "@/lib/text";
 import { CopyButton } from "./CopyButton";
+import { LocalLink } from "./LocalLink";
 
 export const osOf = (p: Platform): Os => (p.startsWith("windows") ? "windows" : p.startsWith("linux") ? "linux" : "mac");
 
@@ -72,10 +73,15 @@ export function FirstRun({ platform, asset, release }: { platform: Platform; ass
       <p>{os === "windows" ? m.smartscreen : t().home.platforms[os].firstRun}</p>
       <Checksum platform={platform} asset={asset} className="mt-3" />
       {os === "windows" && <Winget className="mt-2" />}
-      <p className="mt-3 text-[13px]">
+      <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[13px]">
         <a href={release.url} target="_blank" rel="noopener noreferrer" className={link}>
           {fmt(m.release, { version: release.version })}
         </a>
+        {os === "windows" && (
+          <LocalLink path="/code-signing" className={link}>
+            {t().home.footer.codeSigning}
+          </LocalLink>
+        )}
       </p>
     </div>
   );

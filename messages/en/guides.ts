@@ -346,13 +346,31 @@ const guides = {
       source: "On GitHub",
     },
   },
+  codeSigning: {
+    /** The day the policy's text last changed, for the sitemap. */
+    updated: "2026-12-11",
+    metaTitle: "Code signing policy | OpenController",
+    description: "How OpenController's Windows programs and installers are signed, who approves each release, and what the app sends over the network.",
+    title: "Code signing policy",
+    /** Above the policy until SIGNING_LIVE (lib/site.ts) turns on. */
+    status: "Signing starts with the first release after the SignPath Foundation accepts the project. Until then the installers are not signed, and each download lists its SHA-256 so you can check it.",
+    sections: [
+      { h: "Who signs", p: "Free code signing provided by <signpath>SignPath.io</signpath>, certificate by <foundation>SignPath Foundation</foundation>." },
+      { h: "Team", p: "Committers and reviewers: <dev>Brunovncs</dev>. Approvers: <dev>Brunovncs</dev>." },
+      { h: "What is signed", p: "The Windows programs and installers that the release workflow builds from the <repo>GitHub repository</repo>, for each tagged version. A person approves every signing request." },
+      { h: "Privacy", p: "The window asks GitHub whether there is a new version (Settings, Check for updates, on by default), and downloads it from GitHub when you choose to update. Drivers are downloaded from their GitHub releases only when you install one, and a report reaches this site only when you send it. Nothing else leaves the computer." },
+    ],
+  },
 };
 
 /** A text whose `updated` only English has to set. */
 export type Dated<T> = Omit<T, "updated"> & { updated?: string };
 
 type Copies = typeof copy;
-export type GuidesMessages = Dated<Omit<typeof guides, "copy">> & { copy: { [K in keyof Copies]: Dated<Copies[K]> } };
+export type GuidesMessages = Dated<Omit<typeof guides, "copy" | "codeSigning">> & {
+  copy: { [K in keyof Copies]: Dated<Copies[K]> };
+  codeSigning: Dated<(typeof guides)["codeSigning"]>;
+};
 
 const typed: GuidesMessages = guides;
 export default typed;

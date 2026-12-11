@@ -277,6 +277,18 @@ const guides: GuidesMessages = {
       source: "GitHubで見る",
     },
   },
+  codeSigning: {
+    metaTitle: "コード署名ポリシー | OpenController",
+    description: "OpenControllerのWindows向けプログラムとインストーラーの署名方法、各リリースを承認する人、アプリがネットワークに送る内容。",
+    title: "コード署名ポリシー",
+    status: "署名は、SignPath Foundationがこのプロジェクトを承認したあとの最初のリリースから始まります。それまでインストーラーは署名されていません。各ダウンロードにSHA-256が表示されるので、それで確認できます。",
+    sections: [
+      { h: "署名するのは", p: "無料のコード署名は<signpath>SignPath.io</signpath>が提供し、証明書は<foundation>SignPath Foundation</foundation>が発行しています。" },
+      { h: "チーム", p: "コミットとレビュー：<dev>Brunovncs</dev>。承認：<dev>Brunovncs</dev>。" },
+      { h: "署名されるもの", p: "<repo>GitHubリポジトリ</repo>からリリース用のワークフローがビルドする、Windows向けのプログラムとインストーラーです。タグの付いたバージョンごとに署名し、署名の依頼はすべて人が承認します。" },
+      { h: "プライバシー", p: "ウィンドウは新しいバージョンがあるかをGitHubに問い合わせ（「Settings」の「Check for updates」、初期設定でオン）、更新を選んだときにGitHubからダウンロードします。ドライバーは、インストールするときだけGitHubのリリースページからダウンロードされ、レポートは送信したときだけこのサイトに届きます。それ以外のものがコンピューターの外に出ることはありません。" },
+    ],
+  },
 };
 
 export default guides;

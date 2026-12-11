@@ -23,6 +23,8 @@ const RICH: Record<string, string[]> = {
   "guides.index.intro": ["a"],
   // app/[lang]/changelog/page.tsx
   "guides.changelog.offlineLink": ["a"],
+  // app/[lang]/code-signing/page.tsx
+  "guides.codeSigning.sections.*.p": ["signpath", "foundation", "dev", "repo"],
   // components/Compat.tsx, ControllerCheck.tsx and FamilyFacts.tsx
   "compat.missing": ["a"],
   "check.unknown": ["a"],

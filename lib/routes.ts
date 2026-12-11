@@ -22,6 +22,7 @@ export const PAGES = [
   { path: "/controllers", priority: 0.8 },
   { path: "/controllers/:slug", priority: 0.6 },
   { path: "/changelog", priority: 0.5 },
+  { path: "/code-signing", priority: 0.3 },
   { path: "/help", priority: 0.7 },
   { path: "/help/:slug", priority: 0.7 },
 ] as const;

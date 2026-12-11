@@ -288,6 +288,18 @@ const guides: GuidesMessages = {
       source: "Sur GitHub",
     },
   },
+  codeSigning: {
+    metaTitle: "Politique de signature du code | OpenController",
+    description: "Comment les programmes et installateurs Windows d'OpenController sont signés, qui approuve chaque version, et ce que l'app envoie sur le réseau.",
+    title: "Politique de signature du code",
+    status: "La signature commence avec la première version publiée après que la SignPath Foundation a accepté le projet. D'ici là, les installateurs ne sont pas signés, et chaque téléchargement affiche son SHA-256 pour que tu puisses le vérifier.",
+    sections: [
+      { h: "Qui signe", p: "Signature du code gratuite fournie par <signpath>SignPath.io</signpath>, certificat de <foundation>SignPath Foundation</foundation>." },
+      { h: "Équipe", p: "Commits et relectures : <dev>Brunovncs</dev>. Approbation : <dev>Brunovncs</dev>." },
+      { h: "Ce qui est signé", p: "Les programmes et installateurs Windows que le workflow de publication construit à partir du <repo>dépôt GitHub</repo>, pour chaque version étiquetée. Une personne approuve chaque demande de signature." },
+      { h: "Confidentialité", p: "La fenêtre demande à GitHub s'il existe une nouvelle version (« Settings », « Check for updates », activé par défaut) et la télécharge depuis GitHub quand tu choisis de mettre à jour. Les pilotes sont téléchargés depuis leurs pages de versions sur GitHub seulement quand tu en installes un, et un rapport n'arrive sur ce site que quand tu l'envoies. Rien d'autre ne quitte l'ordinateur." },
+    ],
+  },
 };
 
 export default guides;

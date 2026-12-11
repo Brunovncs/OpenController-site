@@ -344,6 +344,7 @@ const home = {
     whatsNew: "What's new",
     report: "Report a problem",
     contact: "Contact us",
+    codeSigning: "Code signing policy",
     license: "MIT License",
     notices: "Third-party notices",
     official: "OpenController is only distributed from <a>{repo}</a> and {domain}. Other sites using the name are not affiliated with this project.",

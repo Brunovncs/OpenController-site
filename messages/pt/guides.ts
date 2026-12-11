@@ -280,6 +280,18 @@ const guides: GuidesMessages = {
       source: "No GitHub",
     },
   },
+  codeSigning: {
+    metaTitle: "Política de assinatura de código | OpenController",
+    description: "Como os programas e instaladores do OpenController para Windows são assinados, quem aprova cada versão e o que o app envia pela rede.",
+    title: "Política de assinatura de código",
+    status: "A assinatura começa no primeiro release depois que a SignPath Foundation aceitar o projeto. Até lá os instaladores não são assinados, e cada download mostra o SHA-256 para você conferir.",
+    sections: [
+      { h: "Quem assina", p: "Assinatura de código gratuita fornecida pela <signpath>SignPath.io</signpath>, com certificado da <foundation>SignPath Foundation</foundation>." },
+      { h: "Equipe", p: "Quem faz commits e revisa: <dev>Brunovncs</dev>. Quem aprova: <dev>Brunovncs</dev>." },
+      { h: "O que é assinado", p: "Os programas e instaladores para Windows que o workflow de release gera a partir do <repo>repositório no GitHub</repo>, a cada versão marcada. Uma pessoa aprova cada pedido de assinatura." },
+      { h: "Privacidade", p: "A janela pergunta ao GitHub se há versão nova (Configurações, Procurar atualizações, ligado por padrão) e baixa a versão do GitHub quando você escolhe atualizar. Os drivers são baixados das páginas de release deles só quando você instala um, e um relatório só chega a este site quando você o envia. Nada mais sai do computador." },
+    ],
+  },
 };
 
 export default guides;

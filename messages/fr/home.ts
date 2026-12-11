@@ -342,6 +342,7 @@ const home: HomeMessages = {
     whatsNew: "Nouveautés",
     report: "Signaler un problème",
     contact: "Nous contacter",
+    codeSigning: "Politique de signature du code",
     license: "Licence MIT",
     notices: "Licences tierces",
     official: "OpenController est distribué uniquement depuis <a>{repo}</a> et {domain}. Les autres sites qui utilisent ce nom n'ont aucun lien avec ce projet.",

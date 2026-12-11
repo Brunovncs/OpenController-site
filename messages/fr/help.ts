@@ -213,6 +213,73 @@ const help: HelpMessages = {
       ],
       related: ["ps4-controller-on-pc", "ps5-controller-on-pc", "gyro-aiming-on-pc"],
     },
+    "betterjoy-alternative": {
+      title: "Une alternative à BetterJoy",
+      metaTitle: "Alternative à BetterJoy pour les Joy-Con et la manette Pro Switch",
+      description: "BetterJoy transforme les manettes Switch en manettes Xbox sous Windows. Comment OpenController se compare, et comment changer.",
+      answer:
+        "BetterJoy fait fonctionner les Joy-Con, la manette Pro Switch et la manette SNES de Nintendo comme des manettes Xbox sous Windows. OpenController fait de même avec celles-ci et avec les manettes PlayStation, 8BitDo et des centaines d'autres, dans une app gratuite et open source pour Windows, Linux et Mac.",
+      steps: [
+        "Ferme BetterJoy, pour que les deux ne créent pas une manette virtuelle pour la même manette.",
+        "Garde ViGEmBus et HidHide : OpenController utilise les deux. Si un ancien BetterJoy a installé HidGuardian, retire-le avec Legacinator, de Nefarius.",
+        "<download>Télécharge OpenController</download>, ouvre-le et connecte tes Joy-Con ou ta manette Pro. Les manettes déjà appairées n'ont pas besoin d'être appairées de nouveau.",
+        "Pour viser au gyroscope, ouvre la page de la manette, puis « Motion ».",
+      ],
+      sections: [
+        {
+          h: "Où en est BetterJoy",
+          p: [
+            "L'original, de Davidobot, a publié sa dernière version en novembre 2021, et son auteur dit avoir peu de temps pour lui. Un fork de d3xMachina prend la suite, avec des corrections, les manettes NES, N64 et Famicom, et HidHide à la place de HidGuardian. Les deux fonctionnent sous Windows et montrent aux jeux une manette Xbox via ViGEmBus.",
+          ],
+        },
+        {
+          h: "Ce qui reste",
+          p: [
+            "Les Joy-Con fonctionnent en paire ou, séparés, chacun tenu à l'horizontale comme une manette à part. La manette Pro et les manettes SNES et N64 sont dans la liste. Le gyroscope vise dans n'importe quel jeu, et les émulateurs comme Cemu lisent le mouvement via DSU, comme ils lisaient le serveur Cemuhook de BetterJoy. Capture peut appuyer sur un bouton, taper un raccourci ou lancer une macro.",
+          ],
+        },
+        {
+          h: "Ce qui change",
+          p: [
+            "OpenController lit les manettes via SDL, donc une seule app gère tes manettes Switch à côté des manettes PlayStation, 8BitDo et autres, chacune comme un joueur, avec des profils qui changent selon le jeu au premier plan. Il fonctionne aussi sous Linux et Mac. BetterJoy est plus léger et fait uniquement pour les manettes Nintendo, et son fork est celui à essayer si tu veux le garder.",
+          ],
+        },
+      ],
+      related: ["switch-controller-on-pc", "gyro-aiming-on-pc", "ds4windows-alternative"],
+    },
+    "dsx-alternative": {
+      title: "Une alternative à DSX",
+      metaTitle: "Alternative à DSX : une app gratuite et open source pour ta DualSense sur PC",
+      description: "DSX est une app payante pour la DualSense sous Windows. Ce qu'OpenController fait pareil, ce que seul DSX fait, et comment changer.",
+      answer:
+        "DSX est une app payante sur Steam pour la DualSense, la DualSense Edge et la DualShock 4 sous Windows, pensée pour les gâchettes adaptatives, le retour haptique et l'éclairage. OpenController est gratuit et open source : il montre ces manettes aux jeux comme des manettes Xbox, avec la visée au gyroscope, des profils et des effets de gâchette, et prend aussi en charge Switch, 8BitDo et des centaines d'autres.",
+      steps: [
+        "Ferme DSX, pour que les deux ne prennent pas la même manette. Si tu le gardes pour certains jeux, utilise l'un ou l'autre.",
+        "<download>Télécharge OpenController</download>, ouvre-le et connecte ta DualSense en USB ou en Bluetooth. Sous Windows, la page « Requirements » installe ViGEmBus et HidHide.",
+        "Pour un jeu qui prend en charge la DualSense telle quelle, active « Native mode » sur la page de la manette : le jeu reçoit les gâchettes adaptatives et, en filaire, le retour haptique.",
+      ],
+      sections: [
+        {
+          h: "Ce que font les deux",
+          p: [
+            "Les deux lisent la DualSense en USB et en Bluetooth, réassignent ses boutons, changent la couleur de la barre lumineuse, affichent la batterie et gardent les réglages dans des profils. Les deux peuvent donner de la résistance ou des vibrations aux gâchettes dans les jeux qui ne le font pas.",
+          ],
+        },
+        {
+          h: "Ce que seul DSX fait",
+          p: [
+            "Il transforme le son ou les vibrations du jeu en retour haptique sur la DualSense, propose plus de modes de gâchette et des mods pour certains jeux, et vend une extension pour l'audio et le retour haptique en Bluetooth. Il prend aussi en partie en charge les manettes PS VR2 Sense et Access.",
+          ],
+        },
+        {
+          h: "Ce que seul OpenController fait",
+          p: [
+            "Il est gratuit et open source, et fonctionne sous Linux et Mac en plus de Windows. Il lit les manettes Switch, 8BitDo, Flydigi et des centaines d'autres à côté de ta DualSense, chacune comme un joueur, avec la visée au gyroscope, Flick Stick et des réglages qui corrigent un stick qui dérive.",
+          ],
+        },
+      ],
+      related: ["ps5-controller-on-pc", "ds4windows-alternative", "gyro-aiming-on-pc"],
+    },
     "gyro-aiming-on-pc": {
       title: "Viser au gyroscope sur PC",
       metaTitle: "Visée au gyroscope sur PC avec une manette PlayStation ou Switch",

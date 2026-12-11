@@ -211,6 +211,73 @@ const help: HelpMessages = {
       ],
       related: ["ps4-controller-on-pc", "ps5-controller-on-pc", "gyro-aiming-on-pc"],
     },
+    "betterjoy-alternative": {
+      title: "BetterJoy 的替代方案",
+      metaTitle: "适用于 Joy-Con 和 Switch Pro 手柄的 BetterJoy 替代方案",
+      description: "BetterJoy 能在 Windows 上把 Switch 手柄变成 Xbox 手柄。OpenController 与它的对比，以及如何切换。",
+      answer:
+        "BetterJoy 让 Joy-Con、Switch Pro 手柄和任天堂的 SNES 手柄在 Windows 上作为 Xbox 手柄使用。OpenController 不仅能为这些手柄做同样的事，还支持 PlayStation、8BitDo 等数百款手柄，是一款适用于 Windows、Linux 和 Mac 的免费开源应用。",
+      steps: [
+        "关闭 BetterJoy，以免两个程序为同一个手柄各建一个虚拟手柄。",
+        "保留 ViGEmBus 和 HidHide：OpenController 会用到它们。如果旧版 BetterJoy 装过 HidGuardian，请用 Nefarius 的 Legacinator 删除。",
+        "<download>下载 OpenController</download>，打开后连接 Joy-Con 或 Pro 手柄。已经配对过的手柄不需要重新配对。",
+        "要用陀螺仪瞄准，打开手柄的页面，再打开“体感”。",
+      ],
+      sections: [
+        {
+          h: "BetterJoy 的现状",
+          p: [
+            "Davidobot 的原版最后一次发布是在 2021 年 11 月，作者表示没有太多时间维护。d3xMachina 的分支仍在继续，修复了问题，加入了 NES、N64 和 Famicom 手柄，并用 HidHide 取代了 HidGuardian。两者都只在 Windows 上运行，通过 ViGEmBus 把手柄作为 Xbox 手柄交给游戏。",
+          ],
+        },
+        {
+          h: "可以延续的",
+          p: [
+            "Joy-Con 可以成对使用，也可以拆开，每只横握作为独立手柄。Pro 手柄以及 SNES、N64 手柄都在支持列表里。陀螺仪可以在任何游戏中瞄准，Cemu 等模拟器可以通过 DSU 读取体感，就像读取 BetterJoy 的 Cemuhook 服务器一样。截图键可以按下某个按键、输入快捷键或运行宏。",
+          ],
+        },
+        {
+          h: "不同之处",
+          p: [
+            "OpenController 通过 SDL 读取手柄，一个应用就能同时管理 Switch 手柄以及 PlayStation、8BitDo 等手柄，每个手柄都是独立的玩家，配置方案会随前台游戏切换。它还能在 Linux 和 Mac 上运行。BetterJoy 更小巧，只为任天堂手柄而做；如果想继续用它，可以试试那个分支。",
+          ],
+        },
+      ],
+      related: ["switch-controller-on-pc", "gyro-aiming-on-pc", "ds4windows-alternative"],
+    },
+    "dsx-alternative": {
+      title: "DSX 的替代方案",
+      metaTitle: "DSX 替代方案：在电脑上使用 DualSense 的免费开源应用",
+      description: "DSX 是一款用于 Windows 的付费 DualSense 应用。OpenController 能做到哪些相同的事，哪些只有 DSX 能做，以及如何切换。",
+      answer:
+        "DSX 是 Steam 上的付费应用，用于在 Windows 上使用 DualSense、DualSense Edge 和 DualShock 4，主打自适应扳机、触觉反馈和灯光。OpenController 免费开源：它把这些手柄作为 Xbox 手柄交给游戏，支持陀螺仪瞄准、配置方案和扳机效果，还支持 Switch、8BitDo 等数百款手柄。",
+      steps: [
+        "关闭 DSX，以免两个程序争用同一个手柄。如果为某些游戏保留 DSX，请一次只运行一个。",
+        "<download>下载 OpenController</download>，打开后通过 USB 或蓝牙连接 DualSense。在 Windows 上，“驱动与依赖”页会安装 ViGEmBus 和 HidHide。",
+        "对于原本就支持 DualSense 的游戏，在手柄页面打开“原生模式”：游戏会获得自适应扳机，有线连接时还有触觉反馈。",
+      ],
+      sections: [
+        {
+          h: "两者都能做的",
+          p: [
+            "两者都能通过 USB 和蓝牙读取 DualSense，重映射按键，更改灯条颜色，显示电量，并把设置保存在配置方案里。在不支持的游戏里，两者都能给扳机加上阻力或振动。",
+          ],
+        },
+        {
+          h: "只有 DSX 能做的",
+          p: [
+            "它能把游戏声音或震动转成 DualSense 的触觉反馈，扳机模式更多，有针对特定游戏的模组，还出售蓝牙音频和触觉反馈的附加内容。它也部分支持 PS VR2 Sense 和 Access 手柄。",
+          ],
+        },
+        {
+          h: "只有 OpenController 能做的",
+          p: [
+            "它免费开源，除了 Windows 也能在 Linux 和 Mac 上运行。它能在 DualSense 之外同时读取 Switch、8BitDo、Flydigi 等数百款手柄，每个手柄都是独立的玩家，并支持陀螺仪瞄准、Flick Stick 和修正摇杆漂移的设置。",
+          ],
+        },
+      ],
+      related: ["ps5-controller-on-pc", "ds4windows-alternative", "gyro-aiming-on-pc"],
+    },
     "gyro-aiming-on-pc": {
       title: "电脑上的陀螺仪瞄准",
       metaTitle: "电脑游戏用 PS 或 Switch 手柄陀螺仪瞄准",

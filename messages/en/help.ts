@@ -239,6 +239,89 @@ const help = {
       ],
       related: ["ps4-controller-on-pc", "ps5-controller-on-pc", "gyro-aiming-on-pc"],
     },
+    // Checked 2026-12-11:
+    // - github.com/Davidobot/BetterJoy: last release v7.1 on 2021-11-22 (gh api .../releases/latest),
+    //   MIT; its README: "I don't have too much time to work on this project". Pro Controller,
+    //   Joy-Cons and SNES controller as "generic XInput" through ViGEmBus, motion for Cemu over
+    //   Cemuhook; its LICENSE carries HidGuardian's notice.
+    // - github.com/d3xMachina/BetterJoy: fork, v8.5.0a on 2026-06-29, MIT; adds Famicom, NES and N64
+    //   controllers and "use HidHide instead of the outdated HIDGuardian".
+    "betterjoy-alternative": {
+      updated: "2026-12-11",
+      title: "A BetterJoy alternative",
+      metaTitle: "BetterJoy alternative for Joy-Cons and the Switch Pro Controller",
+      description: "BetterJoy turns Switch controllers into Xbox controllers on Windows. How OpenController compares, and how to switch.",
+      answer:
+        "BetterJoy makes Joy-Cons, the Switch Pro Controller and Nintendo's SNES controller work as Xbox controllers on Windows. OpenController does the same for those and for PlayStation, 8BitDo and hundreds of other controllers, in a free and open source app for Windows, Linux and Mac.",
+      steps: [
+        "Close BetterJoy, so the two don't both make a virtual controller for the same pad.",
+        "Keep ViGEmBus and HidHide: OpenController uses both. If an older BetterJoy installed HidGuardian, remove it with Nefarius' Legacinator.",
+        "<download>Download OpenController</download>, open it and connect your Joy-Cons or Pro Controller. Paired controllers don't need pairing again.",
+        "To aim with the gyro, open the controller's page, then Motion.",
+      ],
+      sections: [
+        {
+          h: "Where BetterJoy stands",
+          p: [
+            "The original, by Davidobot, last released a version in November 2021, and its README says its author has little time for it. A fork by d3xMachina carries on, with fixes, NES, N64 and Famicom controllers, and HidHide in place of HidGuardian. Both run on Windows and show games an Xbox controller through ViGEmBus.",
+          ],
+        },
+        {
+          h: "What carries over",
+          p: [
+            "Joy-Cons work as a pair or, split, each held sideways as its own controller. The Pro Controller and the SNES and N64 controllers are on the list. The gyro aims in any game, and emulators like Cemu read the motion over DSU, as they read BetterJoy's Cemuhook server. Capture can press a button, type a shortcut or play a macro.",
+          ],
+        },
+        {
+          h: "What is different",
+          p: [
+            "OpenController reads controllers through SDL, so one app covers your Switch controllers next to PlayStation, 8BitDo and others, each as its own player, with profiles that switch with the game in front. It runs on Linux and Mac too. BetterJoy is smaller and made for Nintendo pads only, and its fork is the one to try if you want to stay with it.",
+          ],
+        },
+      ],
+      related: ["switch-controller-on-pc", "gyro-aiming-on-pc", "ds4windows-alternative"],
+    },
+    // Checked 2026-12-11:
+    // - store.steampowered.com/app/1812620/DSX/: paid, Windows 10 and 11, by Paliverse. Supports
+    //   DualSense, DualSense Edge, DualShock 4, partly PS VR2 Sense and Access controllers. Adaptive
+    //   triggers, haptics from sound or rumble, lighting, profiles; DSX+ add-on for Bluetooth audio
+    //   and haptics.
+    // - github.com/Paliverse/DSX: mod system for games (Apache-2.0); "The rest of this repository is
+    //   not licensed", the app's source is not there.
+    "dsx-alternative": {
+      updated: "2026-12-11",
+      title: "A DSX alternative",
+      metaTitle: "DSX alternative: a free, open source app for your DualSense on PC",
+      description: "DSX is a paid DualSense app for Windows. What OpenController does the same, what only DSX does, and how to switch.",
+      answer:
+        "DSX is a paid app on Steam for the DualSense, DualSense Edge and DualShock 4 on Windows, built around adaptive triggers, haptics and lighting. OpenController is free and open source: it shows those controllers to games as Xbox controllers, with gyro aiming, profiles and trigger effects, and also covers Switch, 8BitDo and hundreds of others.",
+      steps: [
+        "Close DSX, so the two don't both take the same controller. If you keep it for some games, run one at a time.",
+        "<download>Download OpenController</download>, open it and connect your DualSense by USB or Bluetooth. On Windows, the Requirements page installs ViGEmBus and HidHide.",
+        "For a game that supports the DualSense itself, turn on Native mode on the controller's page: the game gets its adaptive triggers and, over the cable, haptic feedback.",
+      ],
+      sections: [
+        {
+          h: "What both do",
+          p: [
+            "Both read the DualSense over USB and Bluetooth, remap its buttons, set the light bar's colour, show the battery and keep settings in profiles. Both can give the triggers resistance or vibration in games that don't.",
+          ],
+        },
+        {
+          h: "What only DSX does",
+          p: [
+            "It turns game sound or rumble into the DualSense's haptics, has more trigger modes and mods for specific games, and sells an add-on for Bluetooth audio and haptics. It also partly supports the PS VR2 Sense and Access controllers.",
+          ],
+        },
+        {
+          h: "What only OpenController does",
+          p: [
+            "It is free and open source, and runs on Linux and Mac as well as Windows. It reads Switch, 8BitDo, Flydigi and hundreds of other controllers next to your DualSense, each as its own player, with gyro aiming, Flick Stick and settings that fix a drifting stick.",
+          ],
+        },
+      ],
+      related: ["ps5-controller-on-pc", "ds4windows-alternative", "gyro-aiming-on-pc"],
+    },
     "gyro-aiming-on-pc": {
       updated: "2026-12-09",
       title: "Gyro aiming on PC",

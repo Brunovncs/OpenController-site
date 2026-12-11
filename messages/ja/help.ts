@@ -213,6 +213,73 @@ const help: HelpMessages = {
       ],
       related: ["ps4-controller-on-pc", "ps5-controller-on-pc", "gyro-aiming-on-pc"],
     },
+    "betterjoy-alternative": {
+      title: "BetterJoyの代わりに",
+      metaTitle: "Joy-ConとSwitch Proコントローラー向けのBetterJoy代替",
+      description: "BetterJoyはWindowsでSwitchのコントローラーをXboxコントローラーにします。OpenControllerとの違いと乗り換え方。",
+      answer:
+        "BetterJoyは、Joy-Con、Switch Proコントローラー、任天堂のスーパーファミコン用コントローラーを、WindowsでXboxコントローラーとして使えるようにします。OpenControllerはそれらに加えて、PlayStation、8BitDoなど数百機種でも同じことができる、Windows、Linux、Mac向けの無料のオープンソースアプリです。",
+      steps: [
+        "BetterJoyを閉じます。両方が同じコントローラーの仮想コントローラーを作らないようにするためです。",
+        "ViGEmBusとHidHideは残しておきます。OpenControllerはどちらも使います。古いBetterJoyがHidGuardianを入れていた場合は、NefariusのLegacinatorで削除してください。",
+        "<download>OpenControllerをダウンロード</download>して開き、Joy-ConかProコントローラーをつなぎます。ペアリング済みのコントローラーは、ペアリングし直す必要はありません。",
+        "ジャイロでエイムするには、コントローラーのページを開き、「Motion」を開きます。",
+      ],
+      sections: [
+        {
+          h: "BetterJoyの現状",
+          p: [
+            "Davidobotによるオリジナルの最後のリリースは2021年11月で、作者はあまり時間を割けないと書いています。d3xMachinaのフォークが開発を続けており、不具合の修正、NES、N64、ファミコンのコントローラーへの対応、HidGuardianに代わるHidHideの採用が加わっています。どちらもWindows向けで、ViGEmBusを通じてゲームにXboxコントローラーとして見せます。",
+          ],
+        },
+        {
+          h: "引き継げること",
+          p: [
+            "Joy-Conは2本1組でも、分けて1本ずつ横持ちの独立したコントローラーとしても使えます。ProコントローラーとスーパーファミコンやNINTENDO64のコントローラーも一覧にあります。ジャイロはどのゲームでもエイムに使え、CemuなどのエミュレーターはBetterJoyのCemuhookサーバーと同じように、DSUでモーションを読み取れます。キャプチャーボタンには、ボタン、ショートカット、マクロを割り当てられます。",
+          ],
+        },
+        {
+          h: "違うところ",
+          p: [
+            "OpenControllerはSDLを通じてコントローラーを読み取るので、1つのアプリでSwitchのコントローラーと、PlayStation、8BitDoなどをまとめて扱えます。それぞれが別のプレイヤーになり、前面のゲームに合わせてプロファイルが切り替わります。LinuxとMacでも動きます。BetterJoyは任天堂のコントローラー専用で軽く、使い続けたいならフォーク版を試す価値があります。",
+          ],
+        },
+      ],
+      related: ["switch-controller-on-pc", "gyro-aiming-on-pc", "ds4windows-alternative"],
+    },
+    "dsx-alternative": {
+      title: "DSXの代わりに",
+      metaTitle: "DSXの代替：PCでDualSenseを使える無料のオープンソースアプリ",
+      description: "DSXはWindows向けの有料DualSenseアプリです。OpenControllerでも同じようにできること、DSXだけができること、乗り換え方。",
+      answer:
+        "DSXは、WindowsでDualSense、DualSense Edge、DualShock 4を使うためのSteamの有料アプリで、アダプティブトリガー、ハプティクス、ライトの設定が中心です。OpenControllerは無料のオープンソースアプリで、これらのコントローラーをゲームにXboxコントローラーとして見せ、ジャイロエイム、プロファイル、トリガー効果を備え、Switch、8BitDoなど数百機種にも対応しています。",
+      steps: [
+        "DSXを閉じます。両方が同じコントローラーを取り合わないようにするためです。一部のゲーム用にDSXを残す場合は、片方ずつ使ってください。",
+        "<download>OpenControllerをダウンロード</download>して開き、DualSenseをUSBかBluetoothでつなぎます。Windowsでは「Requirements」ページからViGEmBusとHidHideを入れられます。",
+        "DualSenseにそのまま対応しているゲームでは、コントローラーのページで「Native mode」をオンにします。ゲームにアダプティブトリガーと、有線ならハプティクスが届きます。",
+      ],
+      sections: [
+        {
+          h: "どちらもできること",
+          p: [
+            "どちらもUSBとBluetoothでDualSenseを読み取り、ボタンの割り当て、ライトバーの色の変更、バッテリー表示ができ、設定をプロファイルに保存できます。対応していないゲームでも、トリガーに抵抗や振動を付けられます。",
+          ],
+        },
+        {
+          h: "DSXだけができること",
+          p: [
+            "ゲームの音や振動をDualSenseのハプティクスに変換でき、トリガーのモードが多く、特定のゲーム向けのMODがあり、Bluetoothでの音声とハプティクスの追加コンテンツを販売しています。PS VR2 SenseコントローラーとAccessコントローラーにも一部対応しています。",
+          ],
+        },
+        {
+          h: "OpenControllerだけができること",
+          p: [
+            "無料のオープンソースで、WindowsだけでなくLinuxとMacでも動きます。DualSenseと並べて、Switch、8BitDo、Flydigiなど数百機種を読み取り、それぞれを別のプレイヤーにでき、ジャイロエイム、Flick Stick、スティックのドリフトを補正する設定があります。",
+          ],
+        },
+      ],
+      related: ["ps5-controller-on-pc", "ds4windows-alternative", "gyro-aiming-on-pc"],
+    },
     "gyro-aiming-on-pc": {
       title: "PCでジャイロエイム",
       metaTitle: "PlayStationやSwitchのコントローラーでPCでもジャイロエイム",

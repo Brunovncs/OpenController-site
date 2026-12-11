@@ -213,6 +213,73 @@ const help: HelpMessages = {
       ],
       related: ["ps4-controller-on-pc", "ps5-controller-on-pc", "gyro-aiming-on-pc"],
     },
+    "betterjoy-alternative": {
+      title: "Una alternativa a BetterJoy",
+      metaTitle: "Alternativa a BetterJoy para Joy-Con y el mando Pro de Switch",
+      description: "BetterJoy convierte los mandos de Switch en mandos de Xbox en Windows. Cómo se compara OpenController y cómo cambiar.",
+      answer:
+        "BetterJoy hace que los Joy-Con, el mando Pro de Switch y el mando de SNES de Nintendo funcionen como mandos de Xbox en Windows. OpenController hace lo mismo con esos y con mandos de PlayStation, 8BitDo y cientos más, en una app gratuita y de código abierto para Windows, Linux y Mac.",
+      steps: [
+        "Cierra BetterJoy, para que los dos no creen un mando virtual para el mismo mando.",
+        "Conserva ViGEmBus y HidHide: OpenController usa los dos. Si un BetterJoy antiguo instaló HidGuardian, quítalo con Legacinator, de Nefarius.",
+        "<download>Descarga OpenController</download>, ábrelo y conecta tus Joy-Con o tu mando Pro. Los mandos ya emparejados no necesitan emparejarse de nuevo.",
+        "Para apuntar con el giroscopio, abre la página del mando y luego \"Motion\".",
+      ],
+      sections: [
+        {
+          h: "Dónde está BetterJoy hoy",
+          p: [
+            "El original, de Davidobot, publicó su última versión en noviembre de 2021, y su autor dice que tiene poco tiempo para él. Un fork de d3xMachina sigue adelante, con correcciones, mandos de NES, N64 y Famicom, y HidHide en lugar de HidGuardian. Los dos funcionan en Windows y muestran a los juegos un mando de Xbox mediante ViGEmBus.",
+          ],
+        },
+        {
+          h: "Lo que se mantiene",
+          p: [
+            "Los Joy-Con funcionan en pareja o, separados, cada uno en horizontal como un mando propio. El mando Pro y los mandos de SNES y N64 están en la lista. El giroscopio apunta en cualquier juego, y emuladores como Cemu leen el movimiento por DSU, como leían el servidor Cemuhook de BetterJoy. Capture puede pulsar un botón, escribir un atajo o ejecutar una macro.",
+          ],
+        },
+        {
+          h: "Lo que cambia",
+          p: [
+            "OpenController lee los mandos mediante SDL, así que una sola app cubre tus mandos de Switch junto a los de PlayStation, 8BitDo y otros, cada uno como su propio jugador, con perfiles que cambian según el juego en primer plano. También funciona en Linux y Mac. BetterJoy es más pequeño y está hecho solo para mandos de Nintendo, y su fork es el que conviene probar si quieres seguir con él.",
+          ],
+        },
+      ],
+      related: ["switch-controller-on-pc", "gyro-aiming-on-pc", "ds4windows-alternative"],
+    },
+    "dsx-alternative": {
+      title: "Una alternativa a DSX",
+      metaTitle: "Alternativa a DSX: una app gratuita y de código abierto para tu DualSense en PC",
+      description: "DSX es una app de pago para el DualSense en Windows. Lo que OpenController hace igual, lo que solo hace DSX y cómo cambiar.",
+      answer:
+        "DSX es una app de pago en Steam para DualSense, DualSense Edge y DualShock 4 en Windows, pensada para los gatillos adaptativos, la vibración háptica y la iluminación. OpenController es gratuito y de código abierto: muestra esos mandos a los juegos como mandos de Xbox, con apuntado por giroscopio, perfiles y efectos en los gatillos, y además cubre Switch, 8BitDo y cientos más.",
+      steps: [
+        "Cierra DSX, para que los dos no tomen el mismo mando. Si lo conservas para algunos juegos, usa uno cada vez.",
+        "<download>Descarga OpenController</download>, ábrelo y conecta tu DualSense por USB o Bluetooth. En Windows, la página \"Requirements\" instala ViGEmBus y HidHide.",
+        "En un juego que admite el DualSense tal como es, activa \"Native mode\" en la página del mando: el juego recibe los gatillos adaptativos y, por cable, la vibración háptica.",
+      ],
+      sections: [
+        {
+          h: "Lo que hacen los dos",
+          p: [
+            "Los dos leen el DualSense por USB y Bluetooth, reasignan sus botones, cambian el color de la barra de luz, muestran la batería y guardan los ajustes en perfiles. Los dos pueden dar resistencia o vibración a los gatillos en juegos que no lo hacen.",
+          ],
+        },
+        {
+          h: "Lo que solo hace DSX",
+          p: [
+            "Convierte el sonido o la vibración del juego en la vibración háptica del DualSense, tiene más modos de gatillo y mods para juegos concretos, y vende un complemento para audio y vibración háptica por Bluetooth. También admite en parte los mandos PS VR2 Sense y Access.",
+          ],
+        },
+        {
+          h: "Lo que solo hace OpenController",
+          p: [
+            "Es gratuito y de código abierto, y funciona en Linux y Mac además de Windows. Lee mandos de Switch, 8BitDo, Flydigi y cientos más junto a tu DualSense, cada uno como su propio jugador, con apuntado por giroscopio, Flick Stick y ajustes que corrigen un stick con drift.",
+          ],
+        },
+      ],
+      related: ["ps5-controller-on-pc", "ds4windows-alternative", "gyro-aiming-on-pc"],
+    },
     "gyro-aiming-on-pc": {
       title: "Apuntar con giroscopio en PC",
       metaTitle: "Apuntar con giroscopio en PC con un mando de PlayStation o Switch",

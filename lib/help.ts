@@ -13,6 +13,8 @@ export const HELP_SLUGS: HelpSlug[] = [
   "controller-not-detected",
   "xinput-mode",
   "ds4windows-alternative",
+  "betterjoy-alternative",
+  "dsx-alternative",
   "gyro-aiming-on-pc",
   "stick-drift-fix",
 ];

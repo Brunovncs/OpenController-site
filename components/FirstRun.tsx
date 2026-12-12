@@ -59,10 +59,9 @@ function Winget({ className = "" }: { className?: string }) {
 }
 
 /**
- * What to know before running a download, shown under its button from the start: what the first
- * start looks like (on Windows, why SmartScreen warns), the file's SHA-256, the winget command and
- * the release on GitHub it comes from. It is in the page's HTML, so the boot script's choice of
- * system moves nothing when the page loads.
+ * What to know before running a download, shown under its button once it is clicked: what the
+ * first start looks like (on Windows, why SmartScreen warns), the file's SHA-256, the winget command
+ * and the release on GitHub it comes from.
  */
 export function FirstRun({ platform, asset, release }: { platform: Platform; asset: Asset; release: Release }) {
   const m = t().home.download;

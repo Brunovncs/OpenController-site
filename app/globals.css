@@ -362,6 +362,11 @@ html:not([data-arch]) .arch-variant[data-for="arm64"] {
     }
   }
 }
+@media (prefers-reduced-motion: no-preference) {
+  .after-download:not([hidden]) {
+    animation: reveal 0.3s ease-out both;
+  }
+}
 @keyframes reveal {
   from {
     opacity: 0;

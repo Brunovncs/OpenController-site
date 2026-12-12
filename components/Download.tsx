@@ -4,6 +4,7 @@ import { BUILD_URL, LATEST_URL, RELEASES_URL } from "@/lib/site";
 import { ArrowIcon, DownloadIcon } from "./icons";
 import { t } from "@/lib/i18n-server";
 import { fmt } from "@/lib/text";
+import { AfterDownload } from "./AfterDownload";
 import { FirstRun } from "./FirstRun";
 import { LocalLink } from "./LocalLink";
 import { TextLink } from "./TextLink";
@@ -72,7 +73,7 @@ function Primary({ platform, release, children }: { platform: Platform; release:
   }
 
   return (
-    <div>
+    <AfterDownload after={<FirstRun platform={platform} asset={asset} release={release} />}>
       <a href={asset.url} data-download className="btn btn-primary h-12 px-5 text-[15px]">
         <DownloadIcon width={18} height={18} />
         {fmt(m.for, { os: m.platforms[platform].name })}
@@ -87,8 +88,7 @@ function Primary({ platform, release, children }: { platform: Platform; release:
         </LocalLink>
       </p>
       {children}
-      <FirstRun platform={platform} asset={asset} release={release} />
-    </div>
+    </AfterDownload>
   );
 }
 

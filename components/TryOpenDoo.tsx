@@ -11,7 +11,7 @@ const DROPS = [
 export function TryOpenDoo({ lang, label }: { lang: Lang; label: string }) {
   const path = lang === "en" ? "/" : `/${lang}/`;
   return (
-    <a className="od" href={`https://opendoo.brunovncs.workers.dev${path}?utm_source=opencontroller`} target="_blank" rel="noopener">
+    <a className="od" href={`https://opendoo.app${path}?utm_source=opencontroller`} target="_blank" rel="noopener">
       <svg width="0" height="0" className="absolute" aria-hidden="true">
         <filter id="od-goo">
           <feGaussianBlur in="SourceGraphic" stdDeviation="5" />

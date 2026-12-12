@@ -109,6 +109,7 @@ const home: HomeMessages = {
       title: "Linux",
       body: [
         "En Ubuntu 22.04, Debian 12, Fedora 36 o más nuevos, o cualquier distribución con glibc 2.35 o posterior. Funciona con juegos nativos y con Proton o Wine.",
+        "Un icono en la bandeja del sistema abre la ventana y cambia los perfiles. En GNOME necesita la extensión AppIndicator.",
         "También hay paquetes .deb y .rpm, en Todas las versiones.",
       ],
       firstRun: "El instalador pide tu contraseña una vez para dar a la app acceso a tus mandos. En una Steam Deck, primero crea una contraseña ejecutando passwd en Konsole.",
@@ -220,6 +221,11 @@ const home: HomeMessages = {
         id: "joycons",
         q: "¿Puede cada Joy-Con ser un mando por separado?",
         a: "Sí, en Windows y Linux. Abre la pareja y pulsa \"Split Joy-Cons\": cada uno se convierte en un mando que se sujeta de lado, así dos personas pueden jugar con una sola pareja. \"Join Joy-Cons\" los vuelve a juntar. Es experimental.",
+      },
+      {
+        id: "sleep",
+        q: "¿Puede apagar el mando cuando dejo de jugar?",
+        a: "Sí, en Windows y Linux. En \"Settings\", en \"Turn off unused controllers\", elige de 5 a 30 minutos o escribe cualquier tiempo hasta 4 horas. Funciona con los mandos Bluetooth que tienen el botón \"Turn off\" en su página.",
       },
       {
         id: "gyro",

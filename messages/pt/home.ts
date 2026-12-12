@@ -109,6 +109,7 @@ const home: HomeMessages = {
       title: "Linux",
       body: [
         "No Ubuntu 22.04, Debian 12, Fedora 36 ou mais novos, ou qualquer distribuição com glibc 2.35 ou mais recente. Funciona com jogos nativos e com Proton ou Wine.",
+        "Um ícone na bandeja abre a janela e troca os perfis. No GNOME, ele precisa da extensão AppIndicator.",
         "Também há pacotes .deb e .rpm, em Todas as versões.",
       ],
       firstRun: "O instalador pede sua senha uma vez, para o app poder usar seus controles. No Steam Deck, crie uma senha antes rodando passwd no Konsole.",
@@ -220,6 +221,11 @@ const home: HomeMessages = {
         id: "joycons",
         q: "Dá para usar cada Joy-Con como um controle?",
         a: "Sim, no Windows e no Linux. Abra o par e aperte Separar Joy-Cons: cada um vira um controle segurado de lado, e duas pessoas jogam com um par só. Juntar Joy-Cons junta de novo. É experimental.",
+      },
+      {
+        id: "sleep",
+        q: "Dá para desligar o controle quando eu paro de jogar?",
+        a: "Sim, no Windows e no Linux. Em Configurações, em Desligar controles parados, escolha de 5 a 30 minutos ou digite qualquer tempo até 4 horas. Vale para os controles Bluetooth que têm o botão Desligar na página.",
       },
       {
         id: "gyro",

@@ -109,6 +109,7 @@ const home: HomeMessages = {
       title: "Linux",
       body: [
         "需要 Ubuntu 22.04、Debian 12、Fedora 36 或更新版本，或任何 glibc 2.35 及以上的发行版。原生游戏和 Proton、Wine 都能用。",
+        "托盘图标可以打开窗口、切换配置方案。在 GNOME 上需要 AppIndicator 扩展。",
         "在“所有版本”中还有 .deb 和 .rpm 安装包。",
       ],
       firstRun: "安装程序会请求输入一次密码，让应用能访问手柄。在 Steam Deck 上，请先在 Konsole 中运行 passwd 设置密码。",
@@ -220,6 +221,11 @@ const home: HomeMessages = {
         id: "joycons",
         q: "每只 Joy-Con 能单独当一个手柄吗？",
         a: "可以，在 Windows 和 Linux 上。打开这对 Joy-Con，点击“拆分 Joy-Con”：每只都变成一个横握的手柄，两个人就能用一对一起玩。“合并 Joy-Con”可以合回去。这是实验性功能。",
+      },
+      {
+        id: "sleep",
+        q: "不玩的时候能自动关闭手柄吗？",
+        a: "可以，在 Windows 和 Linux 上。在“设置”的“自动关闭闲置手柄”中选择 5 到 30 分钟，或输入最长 4 小时的任意时间。适用于页面上有“关闭手柄”按钮的蓝牙手柄。",
       },
       {
         id: "gyro",

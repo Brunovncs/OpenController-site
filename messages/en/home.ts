@@ -109,6 +109,7 @@ const home = {
       title: "Linux",
       body: [
         "On Ubuntu 22.04, Debian 12, Fedora 36 or newer, or any distribution with glibc 2.35 or later. Works with native games and with Proton or Wine.",
+        "A tray icon opens the window and switches profiles. On GNOME it needs the AppIndicator extension.",
         "There are also .deb and .rpm packages, under All releases.",
       ],
       firstRun: "The installer asks for your password once to give the app access to your controllers. On a Steam Deck, set a password first by running passwd in Konsole.",
@@ -224,6 +225,11 @@ const home = {
         id: "joycons",
         q: "Can each Joy-Con be a controller of its own?",
         a: "Yes, on Windows and Linux. Open the pair and press Split Joy-Cons: each one becomes a controller held sideways, so two people can play with one pair. Join Joy-Cons puts them back. It's experimental.",
+      },
+      {
+        id: "sleep",
+        q: "Can it turn my controller off when I stop playing?",
+        a: "Yes, on Windows and Linux. In Settings, under Turn off unused controllers, pick 5 to 30 minutes or type any time up to 4 hours. It works on the Bluetooth controllers with a Turn off button on their page.",
       },
       {
         id: "gyro",

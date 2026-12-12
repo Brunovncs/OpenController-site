@@ -109,6 +109,7 @@ const home: HomeMessages = {
       title: "Linux",
       body: [
         "Ubuntu 22.04、Debian 12、Fedora 36以降、またはglibc 2.35以降のディストリビューションで動きます。ネイティブのゲームでもProtonやWineでも使えます。",
+        "トレイのアイコンから、ウィンドウを開いたりプロファイルを切り替えたりできます。GNOMEではAppIndicator拡張機能が必要です。",
         "「すべてのリリース」には、.debと.rpmのパッケージもあります。",
       ],
       firstRun: "アプリがコントローラーを使えるように、インストーラーが一度だけパスワードを求めます。Steam Deckでは、先にKonsoleでpasswdを実行してパスワードを設定してください。",
@@ -220,6 +221,11 @@ const home: HomeMessages = {
         id: "joycons",
         q: "Joy-Conを1本ずつ別のコントローラーにできますか？",
         a: "はい、WindowsとLinuxでできます。ペアを開いて「Split Joy-Cons」を押すと、それぞれが横持ちのコントローラーになり、1組で2人遊べます。「Join Joy-Cons」で元に戻ります。試験的な機能です。",
+      },
+      {
+        id: "sleep",
+        q: "遊ぶのをやめたら、コントローラーの電源を切れますか？",
+        a: "はい、WindowsとLinuxでできます。「Settings」の「Turn off unused controllers」で5分から30分を選ぶか、4時間までの好きな時間を入力します。ページに「Turn off」ボタンがあるBluetoothコントローラーで使えます。",
       },
       {
         id: "gyro",

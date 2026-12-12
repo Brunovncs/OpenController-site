@@ -109,6 +109,7 @@ const home: HomeMessages = {
       title: "Linux",
       body: [
         "Sur Ubuntu 22.04, Debian 12, Fedora 36 ou plus récent, ou toute distribution avec glibc 2.35 ou plus. Marche avec les jeux natifs et avec Proton ou Wine.",
+        "Une icône dans la zone de notification ouvre la fenêtre et change de profil. Sous GNOME, il faut l'extension AppIndicator.",
         "Il y a aussi des paquets .deb et .rpm, dans Toutes les versions.",
       ],
       firstRun: "L'installateur demande ton mot de passe une fois pour donner à l'app l'accès à tes manettes. Sur un Steam Deck, définis d'abord un mot de passe en lançant passwd dans Konsole.",
@@ -220,6 +221,11 @@ const home: HomeMessages = {
         id: "joycons",
         q: "Chaque Joy-Con peut-il être une manette à part ?",
         a: "Oui, sous Windows et Linux. Ouvre la paire et appuie sur « Split Joy-Cons » : chacun devient une manette tenue à l'horizontale, pour jouer à deux avec une seule paire. « Join Joy-Cons » les réunit. C'est expérimental.",
+      },
+      {
+        id: "sleep",
+        q: "Peut-il éteindre la manette quand j'arrête de jouer ?",
+        a: "Oui, sous Windows et Linux. Dans « Settings », sous « Turn off unused controllers », choisis de 5 à 30 minutes ou tape une durée jusqu'à 4 heures. Ça marche avec les manettes Bluetooth qui ont le bouton « Turn off » sur leur page.",
       },
       {
         id: "gyro",

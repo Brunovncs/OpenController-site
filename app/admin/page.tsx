@@ -250,12 +250,12 @@ const sourceLabel = (s: string) => (AI_SOURCES.has(s) ? `${s} · IA` : s);
  * What changed or needs a look, worded so it can be acted on: comparisons with the period just
  * before (only when that one had enough visits to compare), and the open loose ends.
  */
-function signals(stats: Stats, prev: Compare, release: string | null): Signal[] {
+function signals(stats: Stats, prev: Compare | null, release: string | null): Signal[] {
   const out: Signal[] = [];
   const t = stats.totals;
-  const p = prev.totals;
 
-  if (p.visitors >= 30) {
+  if (prev && prev.totals.visitors >= 30) {
+    const p = prev.totals;
     const d = change(t.visitors, p.visitors)!;
     if (Math.abs(d) >= 15)
       out.push({ tone: d > 0 ? "good" : "warn", text: `Visitantes ${d > 0 ? "subiram" : "caíram"} ${Math.abs(d)}%: ${fmt.format(t.visitors)} contra ${fmt.format(p.visitors)}.` });
@@ -305,6 +305,23 @@ function signals(stats: Stats, prev: Compare, release: string | null): Signal[] 
   return out.sort((a, b) => order[a.tone] - order[b.tone]);
 }
 
+/** The functions the page can do without, and what goes missing with each. */
+const OPTIONAL = { admin_compare: "tendências e comparações", admin_live: "faixa de agora" };
+
+/**
+ * A part the page can do without, like a function the deploy expects before schema.sql was run:
+ * logged, named in `failed` for the warning at the top, and left out instead of taking the page down.
+ */
+async function optional<T>(name: keyof typeof OPTIONAL, call: Promise<T>, failed: (keyof typeof OPTIONAL)[]): Promise<T | null> {
+  try {
+    return await call;
+  } catch (error) {
+    console.error(`admin ${name}:`, (error as Error).message);
+    failed.push(name);
+    return null;
+  }
+}
+
 export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
   await requireAdmin();
   if (!dbReady()) return <p className="p-8">Banco de dados não configurado.</p>;
@@ -313,16 +330,17 @@ export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
   const to = new Date();
   const from = new Date(to.getTime() - days * 86_400_000);
   const before = new Date(from.getTime() - days * 86_400_000);
+  const failed: (keyof typeof OPTIONAL)[] = [];
   const [stats, prev, live, release, stars] = await Promise.all([
     rpc<Stats>("admin_stats", { p_from: from.toISOString(), p_to: to.toISOString() }),
-    rpc<Compare>("admin_compare", { p_from: before.toISOString(), p_to: from.toISOString() }),
-    rpc<LiveStats>("admin_live"),
+    optional("admin_compare", rpc<Compare>("admin_compare", { p_from: before.toISOString(), p_to: from.toISOString() }), failed),
+    optional("admin_live", rpc<LiveStats>("admin_live"), failed),
     getLatestRelease(),
     getStars(),
   ]);
   const t = stats.totals;
-  const pt = prev.totals;
-  const trend = pt.visitors >= 30;
+  const pt = prev?.totals;
+  const trend = (pt?.visitors ?? 0) >= 30;
 
   const funnelCount = (name: string, field: "n" | "visitors" = "visitors") => stats.funnels.filter((f) => f.name === name).reduce((s, f) => s + f[field], 0);
   const funnelErrors = (prefix: string) =>
@@ -332,7 +350,8 @@ export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
   const aiVisitors = aiOf(stats);
   const unknownTests = stats.tests.filter((x) => x.name === "unknown");
 
-  const tr = (before: number) => (trend ? { before, label: days === 1 ? "nas 24 h anteriores" : `nos ${days} dias anteriores` } : undefined);
+  const tr = (before: number | undefined) =>
+    trend && before !== undefined ? { before, label: days === 1 ? "nas 24 h anteriores" : `nos ${days} dias anteriores` } : undefined;
 
   return (
     <main className="mx-auto max-w-6xl px-4 pb-20 sm:px-6">
@@ -344,7 +363,14 @@ export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
         <AdminActions />
       </header>
 
-      <Live initial={live} />
+      {failed.length ? (
+        <p role="alert" className="mb-4 rounded-[14px] border border-warn/40 bg-warn/10 px-4 py-3 text-[13px] leading-relaxed text-fg/90">
+          Falhou no banco: <span className="font-mono text-warn">{failed.join(", ")}</span>. Fora do painel: {failed.map((f) => OPTIONAL[f]).join(" e ")}. Se
+          a função é nova, rode ela do <code className="font-mono">supabase/schema.sql</code> no SQL editor do Supabase. O erro exato está no log da Vercel.
+        </p>
+      ) : null}
+
+      {live ? <Live initial={live} /> : null}
 
       <nav className={`mt-8 ${SEGMENTED}`} aria-label="Período">
         {RANGES.map((r) => (
@@ -355,12 +381,12 @@ export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
       </nav>
 
       <div className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-6">
-        <Tile label="Visitantes" value={t.visitors} sub={`${fmt.format(t.views)} páginas vistas`} trend={tr(pt.visitors)} />
-        <Tile label="Clicaram em baixar" value={t.downloaders} sub={`${pct(t.downloaders, t.visitors)} dos visitantes`} trend={tr(pt.downloaders)} />
-        <Tile label="Testaram um controle" value={t.testers} sub={`${pct(t.testers, t.visitors)} dos visitantes`} trend={tr(pt.testers)} />
-        <Tile label="Vieram de IA" value={aiVisitors} sub={`${pct(aiVisitors, t.visitors)} dos visitantes`} trend={tr(aiOf(prev))} />
-        <Tile label="Buscas" value={t.searches} sub={`${stats.searches.filter((s) => s.empty > 0).length} sem resultado`} trend={tr(pt.searches)} good={null} />
-        <Tile label="Reports do app" value={t.appReports} trend={tr(pt.appReports)} good="down" />
+        <Tile label="Visitantes" value={t.visitors} sub={`${fmt.format(t.views)} páginas vistas`} trend={tr(pt?.visitors)} />
+        <Tile label="Clicaram em baixar" value={t.downloaders} sub={`${pct(t.downloaders, t.visitors)} dos visitantes`} trend={tr(pt?.downloaders)} />
+        <Tile label="Testaram um controle" value={t.testers} sub={`${pct(t.testers, t.visitors)} dos visitantes`} trend={tr(pt?.testers)} />
+        <Tile label="Vieram de IA" value={aiVisitors} sub={`${pct(aiVisitors, t.visitors)} dos visitantes`} trend={tr(prev ? aiOf(prev) : undefined)} />
+        <Tile label="Buscas" value={t.searches} sub={`${stats.searches.filter((s) => s.empty > 0).length} sem resultado`} trend={tr(pt?.searches)} good={null} />
+        <Tile label="Reports do app" value={t.appReports} trend={tr(pt?.appReports)} good="down" />
       </div>
 
       <Section title="Pra olhar" className="mt-8">

@@ -204,7 +204,7 @@ const home = {
       {
         id: "icons",
         q: "Will games show PlayStation button icons?",
-        a: "Not by default, since games see an Xbox controller. If a game supports your controller, open it in the app and turn on Native mode: the game sees the real controller, with its icons, adaptive triggers and, over the cable, haptic feedback. Profiles, gyro aiming and remapping are off while it's native, and you should close the game before switching. Native mode also lets the app work alongside a DS5Dongle.",
+        a: "Not by default, since games see an Xbox controller. If a game supports your controller, open it in the app and turn on Native mode: the game sees the real controller, with its icons, adaptive triggers and, over the cable, haptic feedback. Profiles, gyro aiming and remapping are off while it's native, and you should close the game before switching. To switch only for some games, turn on Native mode with this profile in a profile: the controller turns native as one of its games opens and back to Xbox when it closes. Native mode also lets the app work alongside a DS5Dongle.",
       },
       {
         id: "remap",

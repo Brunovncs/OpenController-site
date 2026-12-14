@@ -72,7 +72,7 @@ const pick = (n: GuideNoun, one: string, many: string) => (n.plural ? many : one
 
 const copy = {
   dualsense: {
-    updated: "2026-12-09",
+    updated: "2026-12-14",
     title: "PS5 DualSense on PC: works in any game, with gyro | OpenController",
     description:
       "Use the PS5 DualSense in any PC game as an Xbox controller, over USB or Bluetooth. Gyro aiming, touchpad as buttons, light bar. Free for Windows and Linux.",
@@ -80,7 +80,7 @@ const copy = {
       native: {
         title: "Xbox or native",
         body: [
-          "By default games get an Xbox 360 controller, with Xbox prompts and rumble. They can't use the haptics or the adaptive triggers, though the app's Triggers section can give them resistance or vibration of its own. For games that support the DualSense, turn on Native mode on the controller's page: they get PlayStation prompts, adaptive triggers and, by cable, haptics. Profiles, gyro and remapping are off in Native mode.",
+          "By default games get an Xbox 360 controller, with Xbox prompts and rumble. They can't use the haptics or the adaptive triggers, though the app's Triggers section can give them resistance or vibration of its own. For games that support the DualSense, turn on Native mode on the controller's page: they get PlayStation prompts, adaptive triggers and, by cable, haptics. Profiles, gyro and remapping are off in Native mode. To use it only in some games, turn on Native mode with this profile in a profile and add those games: it switches as they open.",
         ],
       },
       "gyro-touchpad": {

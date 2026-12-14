@@ -200,7 +200,7 @@ const home: HomeMessages = {
       {
         id: "icons",
         q: "Os jogos vão mostrar os ícones do PlayStation?",
-        a: "Não por padrão, já que os jogos veem um controle de Xbox. Se o jogo aceita o seu controle, abra-o no app e ligue o Modo nativo: o jogo vê o controle de verdade, com os próprios ícones, os gatilhos adaptáveis e, no cabo, a vibração háptica. Enquanto ele está nativo, os perfis, a mira com giroscópio e os botões remapeados ficam desligados, e é bom fechar o jogo antes de trocar. O Modo nativo também permite usar o app junto com um DS5Dongle.",
+        a: "Não por padrão, já que os jogos veem um controle de Xbox. Se o jogo aceita o seu controle, abra-o no app e ligue o Modo nativo: o jogo vê o controle de verdade, com os próprios ícones, os gatilhos adaptáveis e, no cabo, a vibração háptica. Enquanto ele está nativo, os perfis, a mira com giroscópio e os botões remapeados ficam desligados, e é bom fechar o jogo antes de trocar. Para trocar só em alguns jogos, ligue Modo nativo neste perfil num perfil: o controle fica nativo quando um dos jogos dele abre e volta a ser Xbox quando ele fecha. O Modo nativo também permite usar o app junto com um DS5Dongle.",
       },
       {
         id: "remap",

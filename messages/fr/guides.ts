@@ -113,7 +113,7 @@ const guides: GuidesMessages = {
         native: {
           title: "Xbox ou natif",
           body: [
-            "Par défaut, les jeux reçoivent une manette Xbox 360, avec les icônes Xbox et la vibration. Ils ne peuvent pas utiliser le retour haptique ni les gâchettes adaptatives, mais la section « Triggers » de l'app peut leur donner sa propre résistance ou vibration. Pour les jeux qui prennent en charge la DualSense, active « Native mode » sur la page de la manette : ils reçoivent les icônes PlayStation, les gâchettes adaptatives et, en filaire, le retour haptique. Les profils, le gyroscope et la réassignation sont désactivés en « Native mode ».",
+            "Par défaut, les jeux reçoivent une manette Xbox 360, avec les icônes Xbox et la vibration. Ils ne peuvent pas utiliser le retour haptique ni les gâchettes adaptatives, mais la section « Triggers » de l'app peut leur donner sa propre résistance ou vibration. Pour les jeux qui prennent en charge la DualSense, active « Native mode » sur la page de la manette : ils reçoivent les icônes PlayStation, les gâchettes adaptatives et, en filaire, le retour haptique. Les profils, le gyroscope et la réassignation sont désactivés en « Native mode ». Pour ne l'utiliser que dans certains jeux, active « Native mode with this profile » dans un profil et ajoute ces jeux : le changement se fait à leur ouverture.",
           ],
         },
         "gyro-touchpad": {

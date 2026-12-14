@@ -106,7 +106,7 @@ const guides: GuidesMessages = {
         native: {
           title: "Xbox o nativo",
           body: [
-            "Por defecto los juegos reciben un mando de Xbox 360, con iconos de Xbox y vibración. No pueden usar la respuesta háptica ni los gatillos adaptativos, aunque la sección \"Triggers\" de la app puede darles resistencia o vibración por su cuenta. En los juegos compatibles con el DualSense, activa \"Native mode\" en la página del mando: reciben iconos de PlayStation, gatillos adaptativos y, por cable, respuesta háptica. Los perfiles, el giroscopio y la reasignación se desactivan en \"Native mode\".",
+            "Por defecto los juegos reciben un mando de Xbox 360, con iconos de Xbox y vibración. No pueden usar la respuesta háptica ni los gatillos adaptativos, aunque la sección \"Triggers\" de la app puede darles resistencia o vibración por su cuenta. En los juegos compatibles con el DualSense, activa \"Native mode\" en la página del mando: reciben iconos de PlayStation, gatillos adaptativos y, por cable, respuesta háptica. Los perfiles, el giroscopio y la reasignación se desactivan en \"Native mode\". Para usarlo solo en algunos juegos, activa \"Native mode with this profile\" en un perfil y añade esos juegos: cambia cuando se abren.",
           ],
         },
         "gyro-touchpad": {

@@ -105,7 +105,7 @@ const guides: GuidesMessages = {
         native: {
           title: "Xbox ou nativo",
           body: [
-            "Por padrão o jogo recebe um controle de Xbox 360, com ícones de Xbox e vibração. Ele não usa a resposta tátil nem os gatilhos adaptáveis, mas a seção Gatilhos do app pode dar a eles resistência ou vibração por conta própria. Nos jogos que suportam o DualSense, ligue o Modo nativo na página do controle: eles recebem ícones de PlayStation, gatilhos adaptáveis e, no cabo, resposta tátil. Perfis, giroscópio e remapeamento ficam desligados no Modo nativo.",
+            "Por padrão o jogo recebe um controle de Xbox 360, com ícones de Xbox e vibração. Ele não usa a resposta tátil nem os gatilhos adaptáveis, mas a seção Gatilhos do app pode dar a eles resistência ou vibração por conta própria. Nos jogos que suportam o DualSense, ligue o Modo nativo na página do controle: eles recebem ícones de PlayStation, gatilhos adaptáveis e, no cabo, resposta tátil. Perfis, giroscópio e remapeamento ficam desligados no Modo nativo. Para usar só em alguns jogos, ligue Modo nativo neste perfil num perfil e adicione esses jogos: a troca acontece quando eles abrem.",
           ],
         },
         "gyro-touchpad": {

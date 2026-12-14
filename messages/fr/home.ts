@@ -200,7 +200,7 @@ const home: HomeMessages = {
       {
         id: "icons",
         q: "Les jeux afficheront-ils les icônes des boutons PlayStation ?",
-        a: "Pas par défaut, puisque les jeux voient une manette Xbox. Si un jeu prend en charge ta manette, ouvre-la dans l'app et active « Native mode » : le jeu voit la vraie manette, avec ses icônes, ses gâchettes adaptatives et, en filaire, le retour haptique. Les profils, la visée au gyroscope et la réassignation sont désactivés tant qu'elle est en natif, et mieux vaut fermer le jeu avant de changer. « Native mode » permet aussi à l'app de fonctionner avec un DS5Dongle.",
+        a: "Pas par défaut, puisque les jeux voient une manette Xbox. Si un jeu prend en charge ta manette, ouvre-la dans l'app et active « Native mode » : le jeu voit la vraie manette, avec ses icônes, ses gâchettes adaptatives et, en filaire, le retour haptique. Les profils, la visée au gyroscope et la réassignation sont désactivés tant qu'elle est en natif, et mieux vaut fermer le jeu avant de changer. Pour ne changer que dans certains jeux, active « Native mode with this profile » dans un profil : la manette passe en natif quand l'un de ses jeux s'ouvre et redevient Xbox quand il se ferme. « Native mode » permet aussi à l'app de fonctionner avec un DS5Dongle.",
       },
       {
         id: "remap",

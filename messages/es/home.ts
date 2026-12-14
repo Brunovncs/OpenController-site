@@ -200,7 +200,7 @@ const home: HomeMessages = {
       {
         id: "icons",
         q: "¿Los juegos mostrarán los iconos de los botones de PlayStation?",
-        a: "No por defecto, ya que los juegos ven un mando de Xbox. Si un juego admite tu mando, ábrelo en la app y activa \"Native mode\": el juego ve el mando real, con sus iconos, los gatillos adaptativos y, por cable, la vibración háptica. Los perfiles, apuntar con giroscopio y la reasignación se desactivan mientras está en modo nativo, y conviene cerrar el juego antes de cambiar. \"Native mode\" también permite usar la app junto con un DS5Dongle.",
+        a: "No por defecto, ya que los juegos ven un mando de Xbox. Si un juego admite tu mando, ábrelo en la app y activa \"Native mode\": el juego ve el mando real, con sus iconos, los gatillos adaptativos y, por cable, la vibración háptica. Los perfiles, apuntar con giroscopio y la reasignación se desactivan mientras está en modo nativo, y conviene cerrar el juego antes de cambiar. Para cambiar solo en algunos juegos, activa \"Native mode with this profile\" en un perfil: el mando pasa a nativo cuando se abre uno de sus juegos y vuelve a Xbox cuando se cierra. \"Native mode\" también permite usar la app junto con un DS5Dongle.",
       },
       {
         id: "remap",

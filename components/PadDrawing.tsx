@@ -14,13 +14,17 @@ export type { Glyphs, Shape };
  * JavaScript doesn't carry every controller's drawing.
  */
 
-/** `grip`: carried by a flight stick's grip, so it leans and turns with it. */
-type Btn = { input: string; circle?: [number, number, number]; d?: string; icon?: string; label?: string; grip?: boolean };
+/**
+ * `grip`: carried by a flight stick's grip, so it leans and turns with it. `mark`: a symbol of its own, an outline in
+ * a box one unit wide round its middle.
+ */
+type Btn = { input: string; circle?: [number, number, number]; d?: string; icon?: string; mark?: string; label?: string; grip?: boolean };
 /**
  * `grip`: a flight stick's grip seen from above, drawn in place of the cap, turning up to `twist` degrees.
  * With `steer`, a wheel: it turns with the left stick's x up to `steer` degrees and does not lean.
+ * `dpad`: an arcade stick's lever, which follows the d-pad too.
  */
-type Stick = { circle: [number, number, number]; well?: number; ring?: [number, number]; grip?: string; twist?: number; steer?: number };
+type Stick = { circle: [number, number, number]; well?: number; ring?: [number, number]; grip?: string; twist?: number; steer?: number; dpad?: boolean };
 /** A throttle's slot, filled from the back as far as the trigger it stands for; a pedal has no `handle`. */
 type Lever = { input: string; d: string; handle?: boolean };
 /** `grip`: carried by the grip, as a wheel's plate and hub are. */
@@ -122,6 +126,38 @@ function PsGlyph({ i, x, y, r, color }: { i: number; x: number; y: number; r: nu
   return <path d={`M${x} ${y - 4.4 * k}L${x + 4.4 * k} ${y + 3 * k}H${x - 4.4 * k}Z`} {...common} />;
 }
 
+/** Stadia's mark, one unit wide round its middle. */
+const STADIA = "M-0.492 -0.139C-0.497 -0.135 -0.5 -0.129 -0.5 -0.123L-0.5 -0.122C-0.5 -0.12 -0.499 -0.117 -0.498 -0.114L-0.403 0.102C-0.398 0.112 -0.387 0.117 -0.377 0.113C-0.315 0.091 -0.098 0.02 0.043 0.058C0.043 0.058 -0.098 0.066 -0.226 0.166C-0.233 0.172 -0.235 0.182 -0.232 0.19C-0.221 0.214 -0.2 0.26 -0.189 0.287L-0.172 0.326C-0.168 0.335 -0.156 0.336 -0.15 0.328C-0.12 0.283 -0.07 0.261 -0.022 0.241C0.027 0.221 0.079 0.206 0.131 0.197C0.187 0.188 0.244 0.185 0.301 0.19C0.31 0.191 0.319 0.185 0.322 0.176L0.365 0.038C0.367 0.03 0.365 0.021 0.358 0.016C0.309 -0.019 0.118 -0.136 -0.217 -0.089C-0.217 -0.089 0.069 -0.254 0.433 -0.073C0.444 -0.067 0.457 -0.073 0.461 -0.085L0.499 -0.207C0.5 -0.209 0.5 -0.211 0.5 -0.212L0.5 -0.213C0.5 -0.22 0.496 -0.226 0.49 -0.23C0.444 -0.256 0.29 -0.333 0.077 -0.333C-0.086 -0.333 -0.283 -0.288 -0.492 -0.139Z";
+
+/** GameSir's mark, the same. */
+const GAMESIR = "M0.211 0.113L0.098 0.078L0.255 0.044L0.211 0.113ZM0.299 -0.029C0.216 -0.01 0.137 0.005 0.054 0.024C0.049 0.039 0.039 0.054 0.034 0.074C-0.024 0.093 -0.044 0.123 -0.064 0.157C-0.01 0.123 0.039 0.132 0.059 0.147C0.064 0.172 0.073 0.265 0.029 0.348C-0.201 0.358 -0.328 0.157 -0.294 -0.015C-0.324 0 -0.338 0.015 -0.358 0.029C-0.358 0.029 -0.363 -0.127 -0.221 -0.245C-0.25 -0.255 -0.294 -0.255 -0.294 -0.255C-0.24 -0.323 -0.118 -0.402 0.024 -0.392C0.024 -0.392 0.005 -0.426 -0.015 -0.451C0.157 -0.456 0.314 -0.392 0.426 -0.265C0.333 -0.407 0.181 -0.5 0.005 -0.5C-0.27 -0.5 -0.49 -0.269 -0.49 0.005C-0.49 0.279 -0.27 0.5 0.005 0.5C0.24 0.5 0.441 0.338 0.49 0.118C0.451 0.044 0.392 -0.005 0.299 -0.029ZM0.338 -0.275C0.338 -0.225 0.328 -0.152 0.314 -0.093L0.005 -0.024C-0.064 -0.073 -0.167 -0.108 -0.28 -0.073C-0.255 -0.142 -0.191 -0.216 -0.103 -0.255C-0.118 -0.265 -0.142 -0.275 -0.167 -0.284C-0.069 -0.338 0.029 -0.343 0.108 -0.323C0.108 -0.323 0.098 -0.353 0.083 -0.387C0.191 -0.368 0.284 -0.319 0.338 -0.275Z";
+
+/** How much of its room a button that is not round gives its symbol, against a round one. */
+const KEY_ICON = 1.4;
+
+/**
+ * Where a button that is not round gets its symbol, and how big: its middle, and the distance from
+ * there to its nearest edge, which a slanted button's box would overstate.
+ */
+function iconSpot(d: string): [number, number, number] {
+  const [l, t, r, b] = pathBox(d);
+  const x = (l + r) / 2;
+  const y = (t + b) / 2;
+  const points = [...d.matchAll(/[MLC]([^MLHVCZ]*)/g)].map(([, args]) => (args.match(/-?\d*\.?\d+/g) ?? []).slice(-2).map(Number));
+  const edge = points.map(([ax, ay], i) => {
+    const [bx, by] = points[(i + 1) % points.length];
+    const [dx, dy] = [bx - ax, by - ay];
+    const k = Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / Math.max(dx * dx + dy * dy, 1e-6)));
+    return Math.hypot(x - ax - k * dx, y - ay - k * dy);
+  });
+  return [x, y, Math.min(...edge) * KEY_ICON];
+}
+
+/** A symbol the drawing brings itself, in the button's own size. */
+function Mark({ d, x, y, r, color }: { d: string; x: number; y: number; r: number; color: string }) {
+  return <path d={d} transform={`translate(${x} ${y}) scale(${r * 1.4})`} fill={color} fillRule="evenodd" />;
+}
+
 /** A small button's symbol, in the button's own size. */
 function Icon({ name, x, y, r, color }: { name: string; x: number; y: number; r: number; color: string }) {
   const line = { fill: "none", stroke: color, strokeWidth: Math.max(0.9, r * 0.12), strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
@@ -167,6 +203,52 @@ function Icon({ name, x, y, r, color }: { name: string; x: number; y: number; r:
       );
     case "ps":
       return <circle cx={x} cy={y} r={r * 0.5} {...line} />;
+    case "capture":
+      return (
+        <g>
+          <circle cx={x} cy={y} r={r * 0.46} {...line} />
+          <circle cx={x} cy={y} r={r * 0.16} fill={color} />
+        </g>
+      );
+    case "gamesir":
+      return <Mark d={GAMESIR} x={x} y={y} r={r} color={color} />;
+    case "left":
+    case "right": {
+      const s = name === "left" ? -r : r;
+      return <path d={`M${x - s * 0.3} ${y - r * 0.42}L${x + s * 0.45} ${y}L${x - s * 0.3} ${y + r * 0.42}Z`} fill={color} />;
+    }
+    case "share":
+      return (
+        <path
+          d={`M${x} ${y - r * 0.4}V${y + r * 0.12}M${x - r * 0.2} ${y - r * 0.2}L${x} ${y - r * 0.4}L${x + r * 0.2} ${y - r * 0.2}M${x - r * 0.42} ${y}V${y + r * 0.36}H${x + r * 0.42}V${y}`}
+          {...line}
+        />
+      );
+    case "mic":
+      return <rect x={x - r * 0.5} y={y - r * 0.12} width={r} height={r * 0.24} rx={r * 0.12} fill={color} />;
+    case "dots":
+      return (
+        <g fill={color}>
+          {[-0.4, 0, 0.4].map((dx) => (
+            <circle key={dx} cx={x + r * dx} cy={y} r={r * 0.14} />
+          ))}
+        </g>
+      );
+    case "assistant":
+      return (
+        <g fill={color}>
+          <circle cx={x - r * 0.3} cy={y - r * 0.24} r={r * 0.3} />
+          <circle cx={x + r * 0.22} cy={y - r * 0.02} r={r * 0.14} />
+          <circle cx={x + r * 0.5} cy={y - r * 0.3} r={r * 0.1} />
+          <circle cx={x + r * 0.17} cy={y + r * 0.42} r={r * 0.18} />
+        </g>
+      );
+    case "frame": {
+      const corner = ([sx, sy]: number[]) => `M${x + sx * r * 0.48} ${y + sy * r * 0.16}V${y + sy * r * 0.48}H${x + sx * r * 0.16}`;
+      return <path d={[[-1, -1], [1, -1], [1, 1], [-1, 1]].map(corner).join("")} {...line} />;
+    }
+    case "stadia":
+      return <path d={STADIA} transform={`translate(${x} ${y}) scale(${r * 1.15})`} fill={color} />;
     default:
       return null;
   }
@@ -274,8 +356,8 @@ function Drawing({ P, shape, glyphs, buttons, axes, dim, className = "", onPress
     const [x, y, cap] = s.circle;
     const well = s.well ?? cap * 1.18;
     const [ax, ay, click] = k === 0 ? [axes[0], axes[1], 10] : [axes[2], axes[3], 11];
-    const mx = Math.max(-1, Math.min(1, ax || 0));
-    const my = Math.max(-1, Math.min(1, ay || 0));
+    const mx = Math.max(-1, Math.min(1, (ax || 0) + (s.dpad ? v(15) - v(14) : 0)));
+    const my = Math.max(-1, Math.min(1, (ay || 0) + (s.dpad ? v(13) - v(12) : 0)));
     const lit = !s.grip && on(click);
     const moved = s.grip ? lean(s).moved : Math.hypot(mx, my) > 0.2;
     const reach = Math.max(well - cap, cap * 0.25) * 0.8;
@@ -314,6 +396,15 @@ function Drawing({ P, shape, glyphs, buttons, axes, dim, className = "", onPress
         </g>
       );
     }
+    if (!b.circle && b.d && (b.icon || b.mark)) {
+      const [x, y, r] = iconSpot(b.d);
+      return (
+        <g key={k} {...press(i)}>
+          <path d={b.d} fill={fill(i)} stroke={stroke(i)} strokeLinejoin="round" filter={glow(i)} className="pad-part" />
+          {b.mark ? <Mark d={b.mark} x={x} y={y} r={r} color={symbol} /> : <Icon name={b.icon ?? ""} x={x} y={y} r={r} color={symbol} />}
+        </g>
+      );
+    }
     if (!b.circle) return <path key={k} d={b.d} fill={fill(i)} stroke={stroke(i)} strokeLinejoin="round" filter={glow(i)} className="pad-part" {...press(i)} />;
     const [x, y, r] = b.circle;
     return (
@@ -325,7 +416,8 @@ function Drawing({ P, shape, glyphs, buttons, axes, dim, className = "", onPress
             {b.label ?? FACE_LABELS[glyphs][face]}
           </text>
         ) : null}
-        {face < 0 && b.icon ? <Icon name={b.icon} x={x} y={y} r={r} color={symbol} /> : null}
+        {face < 0 && b.mark ? <Mark d={b.mark} x={x} y={y} r={r} color={symbol} /> : null}
+        {face < 0 && !b.mark && b.icon ? <Icon name={b.icon} x={x} y={y} r={r} color={symbol} /> : null}
       </g>
     );
   };
@@ -334,6 +426,7 @@ function Drawing({ P, shape, glyphs, buttons, axes, dim, className = "", onPress
     if (p.style === "line") return <path key={k} d={p.d} fill="none" stroke={SOFT} strokeWidth={1.2} />;
     if (p.style === "glow") return <path key={k} d={p.d} fill="none" stroke="rgba(96,205,255,0.55)" strokeWidth={2.2} />;
     if (p.style === "light") return <path key={k} d={p.d} fill="rgba(96,205,255,0.28)" stroke="rgba(96,205,255,0.5)" />;
+    if (p.style === "print") return <path key={k} d={p.d} fill={GLYPH} fillOpacity={0.6} fillRule="evenodd" />;
     if (p.style === "part") return <path key={k} d={p.d} fill="rgba(0,0,0,0.35)" stroke={LINE} />;
     return <path key={k} d={p.d} fill="rgba(0,0,0,0.3)" stroke={SOFT} />;
   };
@@ -373,7 +466,7 @@ function Drawing({ P, shape, glyphs, buttons, axes, dim, className = "", onPress
 
       <path d={P.body} fill="#0b0c0f" />
       <path d={P.body} fill={url("sheen")} stroke="rgba(255,255,255,0.2)" strokeWidth={1.2} />
-      {P.panels?.filter((p) => !p.grip).map(panel)}
+      {P.panels?.filter((p) => !p.grip && p.style !== "print").map(panel)}
       {P.dots?.map(([x, y, r], k) => (
         <circle key={k} cx={x} cy={y} r={r} fill="rgba(255,255,255,0.28)" />
       ))}
@@ -388,6 +481,8 @@ function Drawing({ P, shape, glyphs, buttons, axes, dim, className = "", onPress
           {...press(17)}
         />
       ) : null}
+      {/* After the touchpad, which can carry a name. */}
+      {P.panels?.filter((p) => !p.grip && p.style === "print").map(panel)}
 
       {P.levers?.map(lever)}
       {P.sticks?.slice(0, 2).map(stick)}

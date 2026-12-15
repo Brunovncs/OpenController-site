@@ -1,7 +1,7 @@
 [
   {
     "art": "Symmetric",
-    "drawing": null,
+    "drawing": "arcadeStick",
     "family": "DualShock3",
     "hint": null,
     "name": "Venom Arcade Stick",
@@ -101,7 +101,7 @@
   },
   {
     "art": "Symmetric",
-    "drawing": null,
+    "drawing": "arcadeStick",
     "family": "DualShock3",
     "hint": null,
     "name": "Mad Catz FightStick TE 2+ PS3",
@@ -121,7 +121,7 @@
   },
   {
     "art": "Symmetric",
-    "drawing": null,
+    "drawing": "arcadeStick",
     "family": "DualShock3",
     "hint": null,
     "name": "Madcatz Fightstick Pro",
@@ -301,7 +301,7 @@
   },
   {
     "art": "Symmetric",
-    "drawing": null,
+    "drawing": "arcadeStick",
     "family": "DualShock3",
     "hint": null,
     "name": "Real Arcade Pro 4",
@@ -341,7 +341,7 @@
   },
   {
     "art": "Symmetric",
-    "drawing": null,
+    "drawing": "arcadeStick",
     "family": "DualShock3",
     "hint": null,
     "name": "HORI Fighting Stick mini 4",
@@ -351,7 +351,7 @@
   },
   {
     "art": "Symmetric",
-    "drawing": null,
+    "drawing": "arcadeStick",
     "family": "DualShock3",
     "hint": null,
     "name": "Qanba Q1 fight stick",
@@ -721,7 +721,7 @@
   },
   {
     "art": "Symmetric",
-    "drawing": null,
+    "drawing": "arcadeStick",
     "family": "DualShock3",
     "hint": null,
     "name": "Qanba Drone",
@@ -731,7 +731,7 @@
   },
   {
     "art": "Symmetric",
-    "drawing": null,
+    "drawing": "arcadeStick",
     "family": "DualShock3",
     "hint": null,
     "name": "Qanba Obsidian",
@@ -741,7 +741,7 @@
   },
   {
     "art": "Symmetric",
-    "drawing": null,
+    "drawing": "arcadeStick",
     "family": "DualShock3",
     "hint": null,
     "name": "Qanba Dragon",
@@ -771,7 +771,7 @@
   },
   {
     "art": "PlayStation",
-    "drawing": null,
+    "drawing": "arcadeStick",
     "family": "DualShock4",
     "hint": null,
     "name": "Venom Arcade Stick",
@@ -841,7 +841,7 @@
   },
   {
     "art": "PlayStation",
-    "drawing": null,
+    "drawing": "arcadeStick",
     "family": "DualShock4",
     "hint": null,
     "name": "Mad Catz FightStick TE S+ PS4",
@@ -851,7 +851,7 @@
   },
   {
     "art": "PlayStation",
-    "drawing": null,
+    "drawing": "arcadeStick",
     "family": "DualShock4",
     "hint": null,
     "name": "Mad Catz FightStick TE 2 PS4",
@@ -861,7 +861,7 @@
   },
   {
     "art": "PlayStation",
-    "drawing": null,
+    "drawing": "arcadeStick",
     "family": "DualShock4",
     "hint": null,
     "name": "Mad Catz FightStick TE 2+ PS4",
@@ -951,7 +951,7 @@
   },
   {
     "art": "PlayStation",
-    "drawing": null,
+    "drawing": "arcadeStick",
     "family": "DualShock4",
     "hint": null,
     "name": "Victrix Pro FS (PS4 peripheral but no trackpad/lightbar)",
@@ -961,7 +961,7 @@
   },
   {
     "art": "PlayStation",
-    "drawing": null,
+    "drawing": "arcadeStick",
     "family": "DualShock4",
     "hint": null,
     "name": "Victrix Pro FS V2 w/ Touchpad for PS4",
@@ -971,7 +971,7 @@
   },
   {
     "art": "PlayStation",
-    "drawing": null,
+    "drawing": "arcadeStick",
     "family": "DualShock4",
     "hint": null,
     "name": "Victrix Pro FS PS4/PS5 (PS4 mode)",
@@ -1021,7 +1021,7 @@
   },
   {
     "art": "PlayStation",
-    "drawing": null,
+    "drawing": "arcadeStick",
     "family": "DualShock4",
     "hint": null,
     "name": "HORI Fighting Stick mini 4",
@@ -1031,7 +1031,7 @@
   },
   {
     "art": "PlayStation",
-    "drawing": null,
+    "drawing": "arcadeStick",
     "family": "DualShock4",
     "hint": null,
     "name": "HORI Real Arcade Pro 4",
@@ -1061,7 +1061,7 @@
   },
   {
     "art": "PlayStation",
-    "drawing": null,
+    "drawing": "arcadeStick",
     "family": "DualShock4",
     "hint": "PlayStationInXboxMode",
     "name": "Hori Fighting Stick mini 4 kai",
@@ -1081,7 +1081,7 @@
   },
   {
     "art": "PlayStation",
-    "drawing": null,
+    "drawing": "arcadeStick",
     "family": "DualShock4",
     "hint": null,
     "name": "Hori Fighting Stick α",
@@ -1141,7 +1141,7 @@
   },
   {
     "art": "PlayStation",
-    "drawing": null,
+    "drawing": "arcadeStick",
     "family": "DualShock4",
     "hint": "PlayStationInXboxMode",
     "name": "NACON Daija Arcade Stick (Xbox/PC mode)",
@@ -1221,7 +1221,7 @@
   },
   {
     "art": "PlayStation",
-    "drawing": null,
+    "drawing": "arcadeStick",
     "family": "DualShock4",
     "hint": null,
     "name": "NACON Daija Fight Stick",
@@ -1291,7 +1291,7 @@
   },
   {
     "art": "PlayStation",
-    "drawing": null,
+    "drawing": "arcadeStick",
     "family": "DualShock4",
     "hint": null,
     "name": "Razer Panthera Evo Fightstick",
@@ -1341,7 +1341,7 @@
   },
   {
     "art": "PlayStation",
-    "drawing": null,
+    "drawing": "arcadeStick",
     "family": "DualShock4",
     "hint": null,
     "name": "Qanba Drone",
@@ -1351,7 +1351,7 @@
   },
   {
     "art": "PlayStation",
-    "drawing": null,
+    "drawing": "arcadeStick",
     "family": "DualShock4",
     "hint": null,
     "name": "Qanba Obsidian",
@@ -1361,7 +1361,7 @@
   },
   {
     "art": "PlayStation",
-    "drawing": null,
+    "drawing": "arcadeStick",
     "family": "DualShock4",
     "hint": "PlayStationInXboxMode",
     "name": "Qanba Obsidian Arcade Joystick (Xbox/PC mode)",
@@ -1371,7 +1371,7 @@
   },
   {
     "art": "PlayStation",
-    "drawing": null,
+    "drawing": "arcadeStick",
     "family": "DualShock4",
     "hint": null,
     "name": "Qanba Dragon",
@@ -1381,7 +1381,7 @@
   },
   {
     "art": "PlayStation",
-    "drawing": null,
+    "drawing": "arcadeStick",
     "family": "DualShock4",
     "hint": "PlayStationInXboxMode",
     "name": "Qanba Dragon Arcade Joystick (Xbox/PC mode)",
@@ -1461,7 +1461,7 @@
   },
   {
     "art": "PlayStation",
-    "drawing": null,
+    "drawing": "arcadeStick",
     "family": "DualSense",
     "hint": null,
     "name": "Victrix Pro FS PS4/PS5 (PS5 mode)",
@@ -1481,7 +1481,7 @@
   },
   {
     "art": "PlayStation",
-    "drawing": null,
+    "drawing": "arcadeStick",
     "family": "DualSense",
     "hint": null,
     "name": "Hori Fighting Stick α",
@@ -1651,7 +1651,7 @@
   },
   {
     "art": "Offset",
-    "drawing": null,
+    "drawing": "switch2Pro",
     "family": "Switch2",
     "hint": "Switch2Unsupported",
     "name": "Nintendo Switch 2 Pro Controller",
@@ -1661,7 +1661,7 @@
   },
   {
     "art": "Offset",
-    "drawing": null,
+    "drawing": "horipadSwitch",
     "family": "SwitchPro",
     "hint": null,
     "name": "HORIPAD for Nintendo Switch",
@@ -1691,7 +1691,7 @@
   },
   {
     "art": "Offset",
-    "drawing": null,
+    "drawing": "horipadSwitch",
     "family": "SwitchPro",
     "hint": null,
     "name": "HORIPAD for Nintendo Switch, XInput mode",
@@ -1791,7 +1791,7 @@
   },
   {
     "art": "Offset",
-    "drawing": null,
+    "drawing": "arcadeStick",
     "family": "SwitchPro",
     "hint": null,
     "name": "HORI Real Arcade Pro V Hayabusa in Switch Mode",
@@ -1801,7 +1801,7 @@
   },
   {
     "art": "Offset",
-    "drawing": null,
+    "drawing": "powerASwitch",
     "family": "SwitchPro",
     "hint": null,
     "name": "PowerA Wired Controller Plus/PowerA Wired Controller Nintendo GameCube Style",
@@ -1821,7 +1821,7 @@
   },
   {
     "art": "Offset",
-    "drawing": null,
+    "drawing": "powerASwitch",
     "family": "SwitchPro",
     "hint": null,
     "name": "PowerA Super Mario Controller",
@@ -1831,7 +1831,7 @@
   },
   {
     "art": "Offset",
-    "drawing": null,
+    "drawing": "powerASwitch",
     "family": "SwitchPro",
     "hint": null,
     "name": "PowerA Nintendo Switch Spectra Controller",
@@ -1841,7 +1841,7 @@
   },
   {
     "art": "Offset",
-    "drawing": null,
+    "drawing": "arcadeStick",
     "family": "SwitchPro",
     "hint": null,
     "name": "Power A Fusion Wireless Arcade Stick (USB Mode)",
@@ -1931,7 +1931,7 @@
   },
   {
     "art": "Offset",
-    "drawing": null,
+    "drawing": "xboxElite2",
     "family": "XboxElite",
     "hint": "XboxPaddlesHidden",
     "name": "Microsoft Xbox One Elite Series 2 Controller",
@@ -1941,7 +1941,7 @@
   },
   {
     "art": "Offset",
-    "drawing": null,
+    "drawing": "xboxElite2",
     "family": "XboxElite",
     "hint": "XboxPaddlesHidden",
     "name": "Microsoft Xbox One Elite Series 2 Controller (Bluetooth)",
@@ -1951,7 +1951,7 @@
   },
   {
     "art": "Offset",
-    "drawing": null,
+    "drawing": "xboxElite2",
     "family": "XboxElite",
     "hint": "XboxPaddlesHidden",
     "name": "Microsoft Xbox One Elite Series 2 Controller (BLE)",
@@ -1961,7 +1961,7 @@
   },
   {
     "art": "Offset",
-    "drawing": null,
+    "drawing": "steamController",
     "family": "SteamController",
     "hint": "SteamInput",
     "name": "Valve Legacy Steam Controller (CHELL)",
@@ -1971,7 +1971,7 @@
   },
   {
     "art": "Offset",
-    "drawing": null,
+    "drawing": "steamController",
     "family": "SteamController",
     "hint": "SteamInput",
     "name": "Valve wired Steam Controller (D0G)",
@@ -1981,7 +1981,7 @@
   },
   {
     "art": "Offset",
-    "drawing": null,
+    "drawing": "steamController",
     "family": "SteamController",
     "hint": "SteamInput",
     "name": "Valve Bluetooth Steam Controller (D0G)",
@@ -1991,7 +1991,7 @@
   },
   {
     "art": "Offset",
-    "drawing": null,
+    "drawing": "steamController",
     "family": "SteamController",
     "hint": "SteamInput",
     "name": "Valve Bluetooth Steam Controller (D0G)",
@@ -2001,7 +2001,7 @@
   },
   {
     "art": "Offset",
-    "drawing": null,
+    "drawing": "steamController",
     "family": "SteamController",
     "hint": "SteamInput",
     "name": "Valve wireless Steam Controller",
@@ -2011,7 +2011,7 @@
   },
   {
     "art": "Offset",
-    "drawing": null,
+    "drawing": "steamController",
     "family": "SteamController",
     "hint": "SteamInput",
     "name": "Valve wired Steam Controller (HEADCRAB)",
@@ -2021,7 +2021,7 @@
   },
   {
     "art": "Offset",
-    "drawing": null,
+    "drawing": "steamController",
     "family": "SteamController",
     "hint": "SteamInput",
     "name": "Valve Bluetooth Steam Controller (HEADCRAB)",
@@ -2031,7 +2031,7 @@
   },
   {
     "art": "Handheld",
-    "drawing": null,
+    "drawing": "steamDeck",
     "family": "SteamDeck",
     "hint": "SteamInput",
     "name": "Valve Steam Deck Builtin Controller",
@@ -2041,7 +2041,7 @@
   },
   {
     "art": "Offset",
-    "drawing": null,
+    "drawing": "steamController2",
     "family": "SteamDeck",
     "hint": "SteamInput",
     "name": "Valve Steam Triton Controller",
@@ -2051,7 +2051,7 @@
   },
   {
     "art": "Offset",
-    "drawing": null,
+    "drawing": "steamController2",
     "family": "SteamDeck",
     "hint": "SteamInput",
     "name": "Valve Steam Triton Controller (BLE)",
@@ -2061,7 +2061,7 @@
   },
   {
     "art": "Offset",
-    "drawing": null,
+    "drawing": "steamController2",
     "family": "SteamDeck",
     "hint": "SteamInput",
     "name": "Valve Steam Proteus Dongle (Proprietary)",
@@ -2071,7 +2071,7 @@
   },
   {
     "art": "Offset",
-    "drawing": null,
+    "drawing": "steamController2",
     "family": "SteamDeck",
     "hint": "SteamInput",
     "name": "Valve Steam Nereid Dongle (Proprietary)",
@@ -2081,7 +2081,7 @@
   },
   {
     "art": "Offset",
-    "drawing": null,
+    "drawing": "horipadSteam",
     "family": "SteamDeck",
     "hint": "SteamInput",
     "name": "HORI Wireless HORIPAD for Steam",
@@ -2091,7 +2091,7 @@
   },
   {
     "art": "Offset",
-    "drawing": null,
+    "drawing": "horipadSteam",
     "family": "SteamDeck",
     "hint": "SteamInput",
     "name": "HORI Wireless HORIPAD for Steam ( BT )",
@@ -2121,7 +2121,7 @@
   },
   {
     "art": "Offset",
-    "drawing": null,
+    "drawing": "xboxOne",
     "family": "Xbox",
     "hint": null,
     "name": "Xbox One (2013)",
@@ -2131,7 +2131,7 @@
   },
   {
     "art": "Offset",
-    "drawing": null,
+    "drawing": "xboxOne",
     "family": "Xbox",
     "hint": null,
     "name": "Xbox One (2015 fw)",
@@ -2141,7 +2141,7 @@
   },
   {
     "art": "Offset",
-    "drawing": null,
+    "drawing": "xboxOne",
     "family": "Xbox",
     "hint": null,
     "name": "Xbox One S (USB)",
@@ -2151,7 +2151,7 @@
   },
   {
     "art": "Offset",
-    "drawing": null,
+    "drawing": "xboxOne",
     "family": "Xbox",
     "hint": null,
     "name": "Xbox One S (BT rev1)",
@@ -2161,7 +2161,7 @@
   },
   {
     "art": "Offset",
-    "drawing": null,
+    "drawing": "xboxOne",
     "family": "Xbox",
     "hint": null,
     "name": "Xbox One S (BT rev2)",
@@ -2171,7 +2171,7 @@
   },
   {
     "art": "Offset",
-    "drawing": null,
+    "drawing": "xboxOne",
     "family": "Xbox",
     "hint": null,
     "name": "Xbox One S (BLE)",
@@ -2361,7 +2361,7 @@
   },
   {
     "art": "Offset",
-    "drawing": null,
+    "drawing": "razerWolverineV2",
     "family": "Xbox",
     "hint": null,
     "name": "Razer Wolverine V2",
@@ -2371,7 +2371,7 @@
   },
   {
     "art": "Offset",
-    "drawing": null,
+    "drawing": "razerWolverineV2",
     "family": "Xbox",
     "hint": null,
     "name": "Razer Wolverine V2 Chroma",
@@ -2421,7 +2421,7 @@
   },
   {
     "art": "Offset",
-    "drawing": null,
+    "drawing": "gamesirSuperNova",
     "family": "Xbox",
     "hint": null,
     "name": "GameSir Super Nova (dongle, XInput mode)",
@@ -2451,7 +2451,7 @@
   },
   {
     "art": "Symmetric",
-    "drawing": null,
+    "drawing": "bitdoSn30Pro",
     "family": "EightBitDo",
     "hint": null,
     "name": "8BitDo SN30 Pro",
@@ -2461,7 +2461,7 @@
   },
   {
     "art": "Symmetric",
-    "drawing": null,
+    "drawing": "bitdoSn30Pro",
     "family": "EightBitDo",
     "hint": null,
     "name": "8BitDo SN30 Pro",
@@ -2511,7 +2511,7 @@
   },
   {
     "art": "Symmetric",
-    "drawing": null,
+    "drawing": "bitdoPro3",
     "family": "EightBitDoFour",
     "hint": null,
     "name": "8BitDo Pro 3",
@@ -2791,7 +2791,7 @@
   },
   {
     "art": "Retro",
-    "drawing": null,
+    "drawing": "bitdoM30",
     "family": "EightBitDo",
     "hint": null,
     "name": "8BitDo M30 (wired/2.4G)",
@@ -2801,7 +2801,7 @@
   },
   {
     "art": "Retro",
-    "drawing": null,
+    "drawing": "bitdoM30",
     "family": "EightBitDo",
     "hint": null,
     "name": "8BitDo M30 (BT)",
@@ -2981,7 +2981,7 @@
   },
   {
     "art": "Offset",
-    "drawing": null,
+    "drawing": "amazonLuna",
     "family": "Luna",
     "hint": null,
     "name": "Amazon Luna Controller (USB)",
@@ -2991,7 +2991,7 @@
   },
   {
     "art": "Offset",
-    "drawing": null,
+    "drawing": "amazonLuna",
     "family": "Luna",
     "hint": null,
     "name": "Amazon Luna Controller (BT)",
@@ -3001,7 +3001,7 @@
   },
   {
     "art": "Offset",
-    "drawing": null,
+    "drawing": "googleStadia",
     "family": "Stadia",
     "hint": null,
     "name": "Google Stadia Controller",
@@ -3021,7 +3021,7 @@
   },
   {
     "art": "Offset",
-    "drawing": null,
+    "drawing": "nvidiaShield",
     "family": "Shield",
     "hint": null,
     "name": "NVIDIA SHIELD Controller (2017)",
@@ -3031,7 +3031,7 @@
   },
   {
     "art": "Offset",
-    "drawing": null,
+    "drawing": "gamecube",
     "family": "GameCube",
     "hint": null,
     "name": "Nintendo Wii U GameCube Adapter",
@@ -3041,7 +3041,7 @@
   },
   {
     "art": "Offset",
-    "drawing": null,
+    "drawing": "gamecube",
     "family": "GameCube",
     "hint": null,
     "name": "EVORETRO/Mayflash GC adapter (PC mode)",
@@ -3051,7 +3051,7 @@
   },
   {
     "art": "Offset",
-    "drawing": null,
+    "drawing": "gamecube",
     "family": "GameCube",
     "hint": null,
     "name": "EVORETRO/Mayflash GC adapter (PC mode)",
@@ -3061,7 +3061,7 @@
   },
   {
     "art": "Offset",
-    "drawing": null,
+    "drawing": "gamecube",
     "family": "GameCube",
     "hint": null,
     "name": "EVORETRO GC adapter",
@@ -3071,7 +3071,7 @@
   },
   {
     "art": "Offset",
-    "drawing": null,
+    "drawing": "gamecube",
     "family": "Switch2",
     "hint": "Switch2Unsupported",
     "name": "NSO GameCube Controller (Switch 2)",
@@ -3081,7 +3081,7 @@
   },
   {
     "art": "Retro",
-    "drawing": null,
+    "drawing": "superNintendo",
     "family": "NintendoClassic",
     "hint": null,
     "name": "NSO SNES Controller",
@@ -3091,7 +3091,7 @@
   },
   {
     "art": "Offset",
-    "drawing": null,
+    "drawing": "nintendo64",
     "family": "NintendoClassic",
     "hint": null,
     "name": "NSO N64 Controller",
@@ -3161,7 +3161,7 @@
   },
   {
     "art": "Offset",
-    "drawing": null,
+    "drawing": "flydigiApex6",
     "family": "FlydigiApex",
     "hint": "FlydigiThirdParty",
     "name": "Flydigi Apex 6",
@@ -3531,7 +3531,7 @@
   },
   {
     "art": "Offset",
-    "drawing": null,
+    "drawing": "arcadeStick",
     "family": "Xbox",
     "hint": null,
     "name": "Mad Catz Street Fighter IV FightStick SE",
@@ -3621,7 +3621,7 @@
   },
   {
     "art": "Offset",
-    "drawing": null,
+    "drawing": "arcadeStick",
     "family": "Xbox",
     "hint": null,
     "name": "Mad Catz MVC2TE Stick 2",
@@ -3671,7 +3671,7 @@
   },
   {
     "art": "Offset",
-    "drawing": null,
+    "drawing": "arcadeStick",
     "family": "Xbox",
     "hint": null,
     "name": "Super SFIV FightStick TE S",
@@ -3691,7 +3691,7 @@
   },
   {
     "art": "Offset",
-    "drawing": null,
+    "drawing": "rogRaikiri2",
     "family": "Xbox",
     "hint": null,
     "name": "ASUS ROG Raikiri II",
@@ -3701,7 +3701,7 @@
   },
   {
     "art": "Offset",
-    "drawing": null,
+    "drawing": "rogRaikiri2",
     "family": "Xbox",
     "hint": null,
     "name": "ASUS ROG Raikiri II Wireless",
@@ -3891,7 +3891,7 @@
   },
   {
     "art": "Offset",
-    "drawing": null,
+    "drawing": "arcadeStick",
     "family": "Xbox",
     "hint": null,
     "name": "Hori Real Arcade Pro.EX",
@@ -3901,7 +3901,7 @@
   },
   {
     "art": "Offset",
-    "drawing": null,
+    "drawing": "arcadeStick",
     "family": "Xbox",
     "hint": null,
     "name": "Hori Real Arcade Pro VX",
@@ -4171,7 +4171,7 @@
   },
   {
     "art": "Handheld",
-    "drawing": null,
+    "drawing": "legionGo",
     "family": "Handheld",
     "hint": null,
     "name": "Lenovo Legion Go",
@@ -4241,7 +4241,7 @@
   },
   {
     "art": "Offset",
-    "drawing": null,
+    "drawing": "arcadeStick",
     "family": "Xbox",
     "hint": null,
     "name": "Mad Catz Street Fighter IV SE Fighting Stick",
@@ -4251,7 +4251,7 @@
   },
   {
     "art": "Offset",
-    "drawing": null,
+    "drawing": "arcadeStick",
     "family": "Xbox",
     "hint": null,
     "name": "Mad Catz Brawlstick for Xbox 360",
@@ -4341,7 +4341,7 @@
   },
   {
     "art": "Offset",
-    "drawing": null,
+    "drawing": "arcadeStick",
     "family": "Xbox",
     "hint": null,
     "name": "Street Fighter IV FightStick TE",
@@ -4351,7 +4351,7 @@
   },
   {
     "art": "Offset",
-    "drawing": null,
+    "drawing": "arcadeStick",
     "family": "Xbox",
     "hint": null,
     "name": "Mad Catz MvC2 TE",
@@ -4361,7 +4361,7 @@
   },
   {
     "art": "Offset",
-    "drawing": null,
+    "drawing": "arcadeStick",
     "family": "Xbox",
     "hint": null,
     "name": "Mad Catz SFxT Fightstick Pro",
@@ -4371,7 +4371,7 @@
   },
   {
     "art": "Offset",
-    "drawing": null,
+    "drawing": "arcadeStick",
     "family": "Xbox",
     "hint": null,
     "name": "Street Fighter IV Arcade Stick TE - Chun Li",
@@ -4381,7 +4381,7 @@
   },
   {
     "art": "Offset",
-    "drawing": null,
+    "drawing": "arcadeStick",
     "family": "Xbox",
     "hint": null,
     "name": "Mad Catz MLG FightStick TE",
@@ -4391,7 +4391,7 @@
   },
   {
     "art": "Offset",
-    "drawing": null,
+    "drawing": "arcadeStick",
     "family": "Xbox",
     "hint": null,
     "name": "Mad Catz FightStick SoulCaliber",
@@ -4401,7 +4401,7 @@
   },
   {
     "art": "Offset",
-    "drawing": null,
+    "drawing": "arcadeStick",
     "family": "Xbox",
     "hint": null,
     "name": "Mad Catz FightStick TES+",
@@ -4411,7 +4411,7 @@
   },
   {
     "art": "Offset",
-    "drawing": null,
+    "drawing": "arcadeStick",
     "family": "Xbox",
     "hint": null,
     "name": "Mad Catz FightStick TE2",
@@ -4431,7 +4431,7 @@
   },
   {
     "art": "Offset",
-    "drawing": null,
+    "drawing": "arcadeStick",
     "family": "Xbox",
     "hint": null,
     "name": "Hori Real Arcade Pro.VX SA",
@@ -4441,7 +4441,7 @@
   },
   {
     "art": "Offset",
-    "drawing": null,
+    "drawing": "arcadeStick",
     "family": "Xbox",
     "hint": null,
     "name": "Hori Fighting Stick VX",
@@ -4451,7 +4451,7 @@
   },
   {
     "art": "Offset",
-    "drawing": null,
+    "drawing": "arcadeStick",
     "family": "Xbox",
     "hint": null,
     "name": "Hori Real Arcade Pro. EX",
@@ -4471,7 +4471,7 @@
   },
   {
     "art": "Offset",
-    "drawing": null,
+    "drawing": "arcadeStick",
     "family": "Xbox",
     "hint": null,
     "name": "Hori Real Arcade Pro.EX Premium VLX",
@@ -4611,7 +4611,7 @@
   },
   {
     "art": "Offset",
-    "drawing": null,
+    "drawing": "arcadeStick",
     "family": "Xbox",
     "hint": null,
     "name": "Razer Atrox Arcade Stick",
@@ -4681,7 +4681,7 @@
   },
   {
     "art": "Offset",
-    "drawing": null,
+    "drawing": "arcadeStick",
     "family": "Xbox",
     "hint": null,
     "name": "Hori Real Arcade Pro VX-SA",
@@ -4691,7 +4691,7 @@
   },
   {
     "art": "Offset",
-    "drawing": null,
+    "drawing": "arcadeStick",
     "family": "Xbox",
     "hint": null,
     "name": "Hori Fighting Stick VX Alt",
@@ -4701,7 +4701,7 @@
   },
   {
     "art": "Offset",
-    "drawing": null,
+    "drawing": "arcadeStick",
     "family": "Xbox",
     "hint": null,
     "name": "Hori Fighting Edge",
@@ -4711,7 +4711,7 @@
   },
   {
     "art": "Offset",
-    "drawing": null,
+    "drawing": "arcadeStick",
     "family": "Xbox",
     "hint": null,
     "name": "Hori SOULCALIBUR V Stick",
@@ -4731,7 +4731,7 @@
   },
   {
     "art": "Offset",
-    "drawing": null,
+    "drawing": "arcadeStick",
     "family": "Xbox",
     "hint": null,
     "name": "Hori Real Arcade Pro V Kai 360",
@@ -5041,7 +5041,7 @@
   },
   {
     "art": "Offset",
-    "drawing": null,
+    "drawing": "arcadeStick",
     "family": "Xbox",
     "hint": null,
     "name": "Mad Catz FightStick TE 2",
@@ -5071,7 +5071,7 @@
   },
   {
     "art": "Offset",
-    "drawing": null,
+    "drawing": "rogRaikiri2",
     "family": "Xbox",
     "hint": null,
     "name": "ASUS ROG Raikiri II Xbox",
@@ -5081,7 +5081,7 @@
   },
   {
     "art": "Offset",
-    "drawing": null,
+    "drawing": "rogRaikiri2",
     "family": "Xbox",
     "hint": null,
     "name": "ASUS ROG Raikiri II Xbox Wireless",
@@ -5121,7 +5121,7 @@
   },
   {
     "art": "Offset",
-    "drawing": null,
+    "drawing": "arcadeStick",
     "family": "Xbox",
     "hint": null,
     "name": "PDP Xbox One Arcade Stick",
@@ -5331,7 +5331,7 @@
   },
   {
     "art": "Offset",
-    "drawing": null,
+    "drawing": "arcadeStick",
     "family": "Xbox",
     "hint": null,
     "name": "Hori Real Arcade Pro Hayabusa (USA) Xbox One",
@@ -5351,7 +5351,7 @@
   },
   {
     "art": "Offset",
-    "drawing": null,
+    "drawing": "arcadeStick",
     "family": "Xbox",
     "hint": null,
     "name": "Hori Real Arcade Pro V Kai Xbox One",
@@ -5421,7 +5421,7 @@
   },
   {
     "art": "Offset",
-    "drawing": null,
+    "drawing": "arcadeStick",
     "family": "Xbox",
     "hint": null,
     "name": "Razer Atrox Arcade Stick",
@@ -5441,7 +5441,7 @@
   },
   {
     "art": "Offset",
-    "drawing": null,
+    "drawing": "powerAXbox",
     "family": "Xbox",
     "hint": null,
     "name": "BDA Xbox Series X Wired Controller",
@@ -5451,7 +5451,7 @@
   },
   {
     "art": "Offset",
-    "drawing": null,
+    "drawing": "powerAXbox",
     "family": "Xbox",
     "hint": null,
     "name": "PowerA Enhanced Wired Controller for Xbox Series X|S",
@@ -5461,7 +5461,7 @@
   },
   {
     "art": "Offset",
-    "drawing": null,
+    "drawing": "powerAXbox",
     "family": "Xbox",
     "hint": null,
     "name": "PowerA Wired Controller for Xbox",
@@ -5961,7 +5961,7 @@
   },
   {
     "art": "Handheld",
-    "drawing": null,
+    "drawing": "rogAllyX",
     "family": "Handheld",
     "hint": null,
     "name": "ASUS ROG Ally X",
@@ -5971,7 +5971,7 @@
   },
   {
     "art": "Handheld",
-    "drawing": null,
+    "drawing": "legionGo",
     "family": "Handheld",
     "hint": null,
     "name": "Lenovo Legion Go (D-input)",
@@ -6051,7 +6051,7 @@
   },
   {
     "art": "Handheld",
-    "drawing": null,
+    "drawing": "rogAlly",
     "family": "Handheld",
     "hint": null,
     "name": "ASUS ROG Ally",
@@ -6121,7 +6121,7 @@
   },
   {
     "art": "Offset",
-    "drawing": null,
+    "drawing": "gamecube",
     "family": "GameCube",
     "hint": null,
     "name": "GameCube controller adapter",
@@ -6131,7 +6131,7 @@
   },
   {
     "art": "Offset",
-    "drawing": null,
+    "drawing": "gamecube",
     "family": "GameCube",
     "hint": null,
     "name": "GameCube controller adapter",
@@ -6681,7 +6681,7 @@
   },
   {
     "art": "Offset",
-    "drawing": null,
+    "drawing": "gamecube",
     "family": "GameCube",
     "hint": null,
     "name": "GameCube controller adapter",
@@ -6901,7 +6901,7 @@
   },
   {
     "art": "Offset",
-    "drawing": null,
+    "drawing": "gamecube",
     "family": "GameCube",
     "hint": null,
     "name": "GameCube controller adapter",
@@ -6911,7 +6911,7 @@
   },
   {
     "art": "Offset",
-    "drawing": null,
+    "drawing": "gamecube",
     "family": "GameCube",
     "hint": null,
     "name": "Cyber Gadget GameCube controller adapter",
@@ -6961,7 +6961,7 @@
   },
   {
     "art": "Offset",
-    "drawing": null,
+    "drawing": "gamecube",
     "family": "GameCube",
     "hint": null,
     "name": "EMS GameCube controller adapter",
@@ -7141,6 +7141,46 @@
   },
   {
     "art": "Offset",
+    "drawing": "victrixBfg",
+    "family": "Xbox",
+    "hint": null,
+    "name": "Victrix Pro BFG Reloaded for PC",
+    "product": "0258",
+    "rating": "Compatible",
+    "vendor": "0e6f"
+  },
+  {
+    "art": "Offset",
+    "drawing": null,
+    "family": "Xbox",
+    "hint": null,
+    "name": "PDP Wired Controller for Xbox Series X|S",
+    "product": "02d7",
+    "rating": "Compatible",
+    "vendor": "0e6f"
+  },
+  {
+    "art": "Offset",
+    "drawing": null,
+    "family": "Xbox",
+    "hint": null,
+    "name": "PDP Wired Controller for Xbox Series X|S",
+    "product": "02d8",
+    "rating": "Compatible",
+    "vendor": "0e6f"
+  },
+  {
+    "art": "Offset",
+    "drawing": null,
+    "family": "Xbox",
+    "hint": null,
+    "name": "PDP Wired Controller for Xbox Series X|S",
+    "product": "02d9",
+    "rating": "Compatible",
+    "vendor": "0e6f"
+  },
+  {
+    "art": "Offset",
     "drawing": null,
     "family": "Xbox",
     "hint": null,
@@ -7156,6 +7196,26 @@
     "hint": null,
     "name": "PDP Wired Controller for Xbox Series",
     "product": "02db",
+    "rating": "Compatible",
+    "vendor": "0e6f"
+  },
+  {
+    "art": "Offset",
+    "drawing": null,
+    "family": "Xbox",
+    "hint": null,
+    "name": "PDP Wired Controller for Xbox Series X|S",
+    "product": "02ef",
+    "rating": "Compatible",
+    "vendor": "0e6f"
+  },
+  {
+    "art": "Offset",
+    "drawing": null,
+    "family": "Xbox",
+    "hint": null,
+    "name": "PDP Wired Controller for Xbox Series X|S",
+    "product": "02f0",
     "rating": "Compatible",
     "vendor": "0e6f"
   },
@@ -7260,6 +7320,16 @@
     "vendor": "0f00"
   },
   {
+    "art": "Offset",
+    "drawing": "arcadeStick",
+    "family": "Xbox",
+    "hint": null,
+    "name": "HORI Fighting Stick alpha",
+    "product": "011e",
+    "rating": "Compatible",
+    "vendor": "0f0d"
+  },
+  {
     "art": "Retro",
     "drawing": null,
     "family": "Other",
@@ -7324,6 +7394,16 @@
     "drawing": null,
     "family": "Xbox",
     "hint": null,
+    "name": "HORI Taiko Controller DX",
+    "product": "01b1",
+    "rating": "Compatible",
+    "vendor": "0f0d"
+  },
+  {
+    "art": "Offset",
+    "drawing": null,
+    "family": "Xbox",
+    "hint": null,
     "name": "HORI Fighting Commander for PC",
     "product": "01bb",
     "rating": "Compatible",
@@ -7356,6 +7436,16 @@
     "hint": null,
     "name": "HORI Split Pad Fit",
     "product": "0200",
+    "rating": "Compatible",
+    "vendor": "0f0d"
+  },
+  {
+    "art": "Offset",
+    "drawing": null,
+    "family": "Other",
+    "hint": null,
+    "name": "HORI Horipad O for Nintendo Switch 2",
+    "product": "0202",
     "rating": "Compatible",
     "vendor": "0f0d"
   },
@@ -7416,6 +7506,16 @@
     "hint": null,
     "name": "Turtle Beach Rematch for Switch",
     "product": "018f",
+    "rating": "Compatible",
+    "vendor": "10f5"
+  },
+  {
+    "art": "Offset",
+    "drawing": null,
+    "family": "Xbox",
+    "hint": null,
+    "name": "Turtle Beach REACT-R",
+    "product": "7024",
     "rating": "Compatible",
     "vendor": "10f5"
   },
@@ -7590,6 +7690,26 @@
     "vendor": "1532"
   },
   {
+    "art": "Offset",
+    "drawing": "razerWolverineV3",
+    "family": "Xbox",
+    "hint": null,
+    "name": "Razer Wolverine V3 Tournament Edition 8K PC",
+    "product": "0a5a",
+    "rating": "Compatible",
+    "vendor": "1532"
+  },
+  {
+    "art": "PlayStation",
+    "drawing": null,
+    "family": "Xbox",
+    "hint": null,
+    "name": "Razer Raiju V3 Pro",
+    "product": "1025",
+    "rating": "Compatible",
+    "vendor": "1532"
+  },
+  {
     "art": "Retro",
     "drawing": null,
     "family": "Other",
@@ -7631,7 +7751,7 @@
   },
   {
     "art": "Offset",
-    "drawing": null,
+    "drawing": "gamecube",
     "family": "GameCube",
     "hint": null,
     "name": "HuiJia GameCube controller adapter",
@@ -7761,7 +7881,7 @@
   },
   {
     "art": "Retro",
-    "drawing": null,
+    "drawing": "arcadeStick",
     "family": "Other",
     "hint": null,
     "name": "iBuffalo AC02 Arcade Joystick",
@@ -7800,12 +7920,142 @@
     "vendor": "1f4f"
   },
   {
+    "art": "Offset",
+    "drawing": null,
+    "family": "Xbox",
+    "hint": null,
+    "name": "BEITONG Kunpeng 20/40",
+    "product": "5127",
+    "rating": "Compatible",
+    "vendor": "20bc"
+  },
+  {
+    "art": "Offset",
+    "drawing": null,
+    "family": "Xbox",
+    "hint": null,
+    "name": "BEITONG Kunpeng 20",
+    "product": "5128",
+    "rating": "Compatible",
+    "vendor": "20bc"
+  },
+  {
+    "art": "Offset",
+    "drawing": null,
+    "family": "Xbox",
+    "hint": null,
+    "name": "BEITONG Kunpeng 70",
+    "product": "5130",
+    "rating": "Compatible",
+    "vendor": "20bc"
+  },
+  {
+    "art": "Offset",
+    "drawing": null,
+    "family": "Xbox",
+    "hint": null,
+    "name": "BEITONG Kunpeng 40",
+    "product": "5145",
+    "rating": "Compatible",
+    "vendor": "20bc"
+  },
+  {
+    "art": "Offset",
+    "drawing": null,
+    "family": "Xbox",
+    "hint": null,
+    "name": "BEITONG Kunpeng 40",
+    "product": "5146",
+    "rating": "Compatible",
+    "vendor": "20bc"
+  },
+  {
+    "art": "Offset",
+    "drawing": null,
+    "family": "Xbox",
+    "hint": null,
+    "name": "BEITONG Kunpeng 20",
+    "product": "5159",
+    "rating": "Compatible",
+    "vendor": "20bc"
+  },
+  {
+    "art": "Offset",
+    "drawing": null,
+    "family": "Xbox",
+    "hint": null,
+    "name": "BEITONG Kunpeng 40",
+    "product": "515b",
+    "rating": "Compatible",
+    "vendor": "20bc"
+  },
+  {
+    "art": "Offset",
+    "drawing": null,
+    "family": "Xbox",
+    "hint": null,
+    "name": "BEITONG Kunpeng 40",
+    "product": "515c",
+    "rating": "Compatible",
+    "vendor": "20bc"
+  },
+  {
+    "art": "Offset",
+    "drawing": null,
+    "family": "Xbox",
+    "hint": null,
+    "name": "BEITONG Kunpeng 40",
+    "product": "5169",
+    "rating": "Compatible",
+    "vendor": "20bc"
+  },
+  {
+    "art": "Offset",
+    "drawing": null,
+    "family": "Xbox",
+    "hint": null,
+    "name": "BEITONG Kunpeng 40",
+    "product": "516a",
+    "rating": "Compatible",
+    "vendor": "20bc"
+  },
+  {
+    "art": "Offset",
+    "drawing": null,
+    "family": "Xbox",
+    "hint": null,
+    "name": "BEITONG Kunpeng 70",
+    "product": "5174",
+    "rating": "Compatible",
+    "vendor": "20bc"
+  },
+  {
+    "art": "Offset",
+    "drawing": null,
+    "family": "Xbox",
+    "hint": null,
+    "name": "BEITONG Kunpeng 20 Elite",
+    "product": "5191",
+    "rating": "Compatible",
+    "vendor": "20bc"
+  },
+  {
     "art": "Retro",
     "drawing": null,
     "family": "Other",
     "hint": null,
     "name": "NeoGeo Arcade Stick Pro",
     "product": "5501",
+    "rating": "Compatible",
+    "vendor": "20bc"
+  },
+  {
+    "art": "Offset",
+    "drawing": null,
+    "family": "Other",
+    "hint": null,
+    "name": "GameSir T4w",
+    "product": "5656",
     "rating": "Compatible",
     "vendor": "20bc"
   },
@@ -7821,7 +8071,7 @@
   },
   {
     "art": "Offset",
-    "drawing": null,
+    "drawing": "powerAXbox",
     "family": "Xbox",
     "hint": null,
     "name": "PowerA Wired Controller for Xbox Series",
@@ -7831,7 +8081,27 @@
   },
   {
     "art": "Offset",
-    "drawing": null,
+    "drawing": "powerAXbox",
+    "family": "Xbox",
+    "hint": null,
+    "name": "PowerA Enhanced Wired Controller for Xbox Series X|S",
+    "product": "2003",
+    "rating": "Compatible",
+    "vendor": "20d6"
+  },
+  {
+    "art": "Offset",
+    "drawing": "powerAXbox",
+    "family": "Xbox",
+    "hint": null,
+    "name": "PowerA Enhanced Wired Controller for Xbox Series X|S",
+    "product": "2004",
+    "rating": "Compatible",
+    "vendor": "20d6"
+  },
+  {
+    "art": "Offset",
+    "drawing": "powerAXbox",
     "family": "Xbox",
     "hint": null,
     "name": "PowerA Wired Controller for Xbox Series",
@@ -7841,7 +8111,7 @@
   },
   {
     "art": "Offset",
-    "drawing": null,
+    "drawing": "powerAXbox",
     "family": "Xbox",
     "hint": null,
     "name": "PowerA Wired Controller for Xbox Series",
@@ -7851,7 +8121,207 @@
   },
   {
     "art": "Offset",
-    "drawing": null,
+    "drawing": "powerAXbox",
+    "family": "Xbox",
+    "hint": null,
+    "name": "PowerA Enhanced Wired Controller for Xbox Series X|S",
+    "product": "200a",
+    "rating": "Compatible",
+    "vendor": "20d6"
+  },
+  {
+    "art": "Offset",
+    "drawing": "powerAXbox",
+    "family": "Xbox",
+    "hint": null,
+    "name": "PowerA Enhanced Wired Controller for Xbox Series X|S",
+    "product": "200b",
+    "rating": "Compatible",
+    "vendor": "20d6"
+  },
+  {
+    "art": "Offset",
+    "drawing": "powerAXbox",
+    "family": "Xbox",
+    "hint": null,
+    "name": "PowerA Enhanced Wired Controller for Xbox Series X|S",
+    "product": "200c",
+    "rating": "Compatible",
+    "vendor": "20d6"
+  },
+  {
+    "art": "Offset",
+    "drawing": "powerAXbox",
+    "family": "Xbox",
+    "hint": null,
+    "name": "PowerA Enhanced Wired Controller for Xbox Series X|S",
+    "product": "200d",
+    "rating": "Compatible",
+    "vendor": "20d6"
+  },
+  {
+    "art": "Offset",
+    "drawing": "powerAXbox",
+    "family": "Xbox",
+    "hint": null,
+    "name": "PowerA Enhanced Wired Controller for Xbox Series X|S",
+    "product": "200e",
+    "rating": "Compatible",
+    "vendor": "20d6"
+  },
+  {
+    "art": "Offset",
+    "drawing": "powerAXbox",
+    "family": "Xbox",
+    "hint": null,
+    "name": "PowerA Enhanced Wired Controller for Xbox Series X|S",
+    "product": "200f",
+    "rating": "Compatible",
+    "vendor": "20d6"
+  },
+  {
+    "art": "Offset",
+    "drawing": "powerAXbox",
+    "family": "Xbox",
+    "hint": null,
+    "name": "PowerA Enhanced Wired Controller for Xbox Series X|S",
+    "product": "2011",
+    "rating": "Compatible",
+    "vendor": "20d6"
+  },
+  {
+    "art": "Offset",
+    "drawing": "powerAXbox",
+    "family": "Xbox",
+    "hint": null,
+    "name": "PowerA Enhanced Wired Controller for Xbox Series X|S",
+    "product": "2012",
+    "rating": "Compatible",
+    "vendor": "20d6"
+  },
+  {
+    "art": "Offset",
+    "drawing": "powerAXbox",
+    "family": "Xbox",
+    "hint": null,
+    "name": "PowerA Enhanced Wired Controller for Xbox Series X|S",
+    "product": "2015",
+    "rating": "Compatible",
+    "vendor": "20d6"
+  },
+  {
+    "art": "Offset",
+    "drawing": "powerAXbox",
+    "family": "Xbox",
+    "hint": null,
+    "name": "PowerA Enhanced Wired Controller for Xbox Series X|S",
+    "product": "2016",
+    "rating": "Compatible",
+    "vendor": "20d6"
+  },
+  {
+    "art": "Offset",
+    "drawing": "powerAXbox",
+    "family": "Xbox",
+    "hint": null,
+    "name": "PowerA Enhanced Wired Controller for Xbox Series X|S",
+    "product": "2017",
+    "rating": "Compatible",
+    "vendor": "20d6"
+  },
+  {
+    "art": "Offset",
+    "drawing": "powerAXbox",
+    "family": "Xbox",
+    "hint": null,
+    "name": "PowerA Enhanced Wired Controller for Xbox Series X|S",
+    "product": "2018",
+    "rating": "Compatible",
+    "vendor": "20d6"
+  },
+  {
+    "art": "Offset",
+    "drawing": "powerAXbox",
+    "family": "Xbox",
+    "hint": null,
+    "name": "PowerA Enhanced Wired Controller for Xbox Series X|S",
+    "product": "2019",
+    "rating": "Compatible",
+    "vendor": "20d6"
+  },
+  {
+    "art": "Offset",
+    "drawing": "powerAXbox",
+    "family": "Xbox",
+    "hint": null,
+    "name": "PowerA Enhanced Wired Controller for Xbox Series X|S",
+    "product": "201a",
+    "rating": "Compatible",
+    "vendor": "20d6"
+  },
+  {
+    "art": "Offset",
+    "drawing": "powerAXbox",
+    "family": "Xbox",
+    "hint": null,
+    "name": "PowerA Enhanced Wired Controller for Xbox Series X|S",
+    "product": "2020",
+    "rating": "Compatible",
+    "vendor": "20d6"
+  },
+  {
+    "art": "Offset",
+    "drawing": "powerAXbox",
+    "family": "Xbox",
+    "hint": null,
+    "name": "PowerA Enhanced Wired Controller for Xbox Series X|S",
+    "product": "2021",
+    "rating": "Compatible",
+    "vendor": "20d6"
+  },
+  {
+    "art": "Offset",
+    "drawing": "powerAXbox",
+    "family": "Xbox",
+    "hint": null,
+    "name": "PowerA Enhanced Wired Controller for Xbox Series X|S",
+    "product": "2022",
+    "rating": "Compatible",
+    "vendor": "20d6"
+  },
+  {
+    "art": "Offset",
+    "drawing": "powerAXbox",
+    "family": "Xbox",
+    "hint": null,
+    "name": "PowerA Enhanced Wired Controller for Xbox Series X|S",
+    "product": "2023",
+    "rating": "Compatible",
+    "vendor": "20d6"
+  },
+  {
+    "art": "Offset",
+    "drawing": "powerAXbox",
+    "family": "Xbox",
+    "hint": null,
+    "name": "PowerA Enhanced Wired Controller for Xbox Series X|S",
+    "product": "2024",
+    "rating": "Compatible",
+    "vendor": "20d6"
+  },
+  {
+    "art": "Offset",
+    "drawing": "powerAXbox",
+    "family": "Xbox",
+    "hint": null,
+    "name": "PowerA Enhanced Wired Controller for Xbox Series X|S",
+    "product": "2027",
+    "rating": "Compatible",
+    "vendor": "20d6"
+  },
+  {
+    "art": "Offset",
+    "drawing": "powerAXbox",
     "family": "Xbox",
     "hint": null,
     "name": "PowerA Wired Controller for Xbox Series",
@@ -7861,7 +8331,7 @@
   },
   {
     "art": "Offset",
-    "drawing": null,
+    "drawing": "powerAXbox",
     "family": "Xbox",
     "hint": null,
     "name": "PowerA Wired Controller for Xbox Series",
@@ -7876,6 +8346,16 @@
     "hint": null,
     "name": "PowerA Advantage Wired Controller for Xbox Series",
     "product": "203c",
+    "rating": "Compatible",
+    "vendor": "20d6"
+  },
+  {
+    "art": "Offset",
+    "drawing": "powerAXbox",
+    "family": "Xbox",
+    "hint": null,
+    "name": "PowerA Enhanced Wired Controller for Xbox Series X|S",
+    "product": "2048",
     "rating": "Compatible",
     "vendor": "20d6"
   },
@@ -7954,6 +8434,36 @@
     "drawing": null,
     "family": "Xbox",
     "hint": null,
+    "name": "PowerA Enhanced Wired for Xbox One",
+    "product": "2801",
+    "rating": "Compatible",
+    "vendor": "20d6"
+  },
+  {
+    "art": "Offset",
+    "drawing": null,
+    "family": "Xbox",
+    "hint": null,
+    "name": "PowerA Wired for Xbox One",
+    "product": "2802",
+    "rating": "Compatible",
+    "vendor": "20d6"
+  },
+  {
+    "art": "Offset",
+    "drawing": null,
+    "family": "Xbox",
+    "hint": null,
+    "name": "PowerA Spectra Infinity for Xbox Series",
+    "product": "4002",
+    "rating": "Compatible",
+    "vendor": "20d6"
+  },
+  {
+    "art": "Offset",
+    "drawing": null,
+    "family": "Xbox",
+    "hint": null,
     "name": "PowerA Fusion Pro 3",
     "product": "4004",
     "rating": "Compatible",
@@ -7986,6 +8496,26 @@
     "hint": null,
     "name": "PowerA Fusion Pro Wireless",
     "product": "4014",
+    "rating": "Compatible",
+    "vendor": "20d6"
+  },
+  {
+    "art": "Offset",
+    "drawing": null,
+    "family": "Other",
+    "hint": null,
+    "name": "PowerA Battle Dragon Wireless",
+    "product": "4023",
+    "rating": "Compatible",
+    "vendor": "20d6"
+  },
+  {
+    "art": "Offset",
+    "drawing": null,
+    "family": "Xbox",
+    "hint": null,
+    "name": "PowerA Battle Dragon Wireless",
+    "product": "4024",
     "rating": "Compatible",
     "vendor": "20d6"
   },
@@ -8056,6 +8586,26 @@
     "hint": null,
     "name": "Mobapad Chitu HD",
     "product": "e015",
+    "rating": "Compatible",
+    "vendor": "2345"
+  },
+  {
+    "art": "Offset",
+    "drawing": null,
+    "family": "Xbox",
+    "hint": null,
+    "name": "Machenike G5 Pro",
+    "product": "e02f",
+    "rating": "Compatible",
+    "vendor": "2345"
+  },
+  {
+    "art": "Offset",
+    "drawing": null,
+    "family": "Xbox",
+    "hint": null,
+    "name": "EasySMX D10 (dongle)",
+    "product": "e062",
     "rating": "Compatible",
     "vendor": "2345"
   },
@@ -8201,12 +8751,22 @@
   },
   {
     "art": "Retro",
-    "drawing": null,
+    "drawing": "arcadeStick",
     "family": "Other",
     "hint": null,
     "name": "8BitDo Arcade Stick for Xbox",
     "product": "2007",
     "rating": "Compatible",
+    "vendor": "2dc8"
+  },
+  {
+    "art": "Retro",
+    "drawing": null,
+    "family": "EightBitDo",
+    "hint": "EightBitDoForXbox",
+    "name": "8BitDo M30 Wired for Xbox",
+    "product": "200a",
+    "rating": "Caveats",
     "vendor": "2dc8"
   },
   {
@@ -8277,6 +8837,16 @@
     "name": "8BitDo Ultimate 3-mode for Xbox",
     "product": "2030",
     "rating": "Caveats",
+    "vendor": "2dc8"
+  },
+  {
+    "art": "Offset",
+    "drawing": null,
+    "family": "Xbox",
+    "hint": null,
+    "name": "8BitDo Ultimate 3C+ (dongle)",
+    "product": "2069",
+    "rating": "Compatible",
     "vendor": "2dc8"
   },
   {
@@ -8380,6 +8950,16 @@
     "vendor": "2dc8"
   },
   {
+    "art": "Offset",
+    "drawing": null,
+    "family": "Xbox",
+    "hint": null,
+    "name": "8BitDo Ultimate 3E for Xbox (dongle)",
+    "product": "3024",
+    "rating": "Compatible",
+    "vendor": "2dc8"
+  },
+  {
     "art": "Retro",
     "drawing": null,
     "family": "EightBitDo",
@@ -8421,7 +9001,7 @@
   },
   {
     "art": "Retro",
-    "drawing": null,
+    "drawing": "arcadeStick",
     "family": "Other",
     "hint": null,
     "name": "8BitDo Arcade Stick (receiver)",
@@ -8471,7 +9051,7 @@
   },
   {
     "art": "Symmetric",
-    "drawing": null,
+    "drawing": "bitdoPro3",
     "family": "EightBitDoFour",
     "hint": null,
     "name": "8BitDo Pro 3 (Bluetooth adapter)",
@@ -8501,7 +9081,7 @@
   },
   {
     "art": "Symmetric",
-    "drawing": null,
+    "drawing": "bitdoPro3",
     "family": "EightBitDoFour",
     "hint": null,
     "name": "8BitDo Pro 3 (charging dock)",
@@ -8571,7 +9151,7 @@
   },
   {
     "art": "Retro",
-    "drawing": null,
+    "drawing": "arcadeStick",
     "family": "Other",
     "hint": null,
     "name": "8BitDo Arcade Stick",
@@ -8588,6 +9168,26 @@
     "product": "901b",
     "rating": "Caveats",
     "vendor": "2dc8"
+  },
+  {
+    "art": "Offset",
+    "drawing": null,
+    "family": "Xbox",
+    "hint": null,
+    "name": "Hyperkin DuchesS",
+    "product": "0424",
+    "rating": "Compatible",
+    "vendor": "2e24"
+  },
+  {
+    "art": "Offset",
+    "drawing": null,
+    "family": "Xbox",
+    "hint": null,
+    "name": "Hyperkin Xenon",
+    "product": "072e",
+    "rating": "Compatible",
+    "vendor": "2e24"
   },
   {
     "art": "Offset",
@@ -8811,6 +9411,16 @@
   },
   {
     "art": "Offset",
+    "drawing": null,
+    "family": "Other",
+    "hint": null,
+    "name": "Nacon GC-100",
+    "product": "0c03",
+    "rating": "Compatible",
+    "vendor": "3285"
+  },
+  {
+    "art": "Offset",
     "drawing": "gamesirCyclone",
     "family": "Xbox",
     "hint": null,
@@ -8871,11 +9481,31 @@
   },
   {
     "art": "Offset",
+    "drawing": "gamesirSuperNova",
+    "family": "Xbox",
+    "hint": null,
+    "name": "GameSir Super Nova",
+    "product": "100e",
+    "rating": "Compatible",
+    "vendor": "3537"
+  },
+  {
+    "art": "Offset",
     "drawing": null,
     "family": "Xbox",
     "hint": null,
     "name": "GameSir Kaleid (K1) for Xbox",
     "product": "1012",
+    "rating": "Compatible",
+    "vendor": "3537"
+  },
+  {
+    "art": "Offset",
+    "drawing": null,
+    "family": "Xbox",
+    "hint": null,
+    "name": "GameSir T4 Cyclone",
+    "product": "1014",
     "rating": "Compatible",
     "vendor": "3537"
   },
@@ -8920,8 +9550,18 @@
     "vendor": "3537"
   },
   {
+    "art": "Offset",
+    "drawing": "gamesirG7Pro",
+    "family": "Xbox",
+    "hint": null,
+    "name": "GameSir G7 Pro 8K",
+    "product": "1035",
+    "rating": "Compatible",
+    "vendor": "3537"
+  },
+  {
     "art": "PlayStation",
-    "drawing": null,
+    "drawing": "gamesirTarantula",
     "family": "Xbox",
     "hint": null,
     "name": "GameSir Tarantula 8K",
@@ -8931,7 +9571,7 @@
   },
   {
     "art": "PlayStation",
-    "drawing": null,
+    "drawing": "gamesirTarantula",
     "family": "Xbox",
     "hint": null,
     "name": "GameSir Tarantula Pro 8K",
@@ -8956,6 +9596,26 @@
     "hint": null,
     "name": "GameSir Nova Lite",
     "product": "1041",
+    "rating": "Compatible",
+    "vendor": "3537"
+  },
+  {
+    "art": "Offset",
+    "drawing": null,
+    "family": "Other",
+    "hint": null,
+    "name": "Anbernic RG P01",
+    "product": "1046",
+    "rating": "Compatible",
+    "vendor": "3537"
+  },
+  {
+    "art": "PlayStation",
+    "drawing": "gamesirTarantula",
+    "family": "Xbox",
+    "hint": null,
+    "name": "GameSir Tarantula Pro",
+    "product": "1050",
     "rating": "Compatible",
     "vendor": "3537"
   },
@@ -9084,6 +9744,16 @@
     "drawing": null,
     "family": "Xbox",
     "hint": null,
+    "name": "GameSir Kaleid (K1) for Xbox",
+    "product": "1086",
+    "rating": "Compatible",
+    "vendor": "3537"
+  },
+  {
+    "art": "Offset",
+    "drawing": null,
+    "family": "Xbox",
+    "hint": null,
     "name": "GameSir Tegenaria Lite",
     "product": "1093",
     "rating": "Compatible",
@@ -9161,6 +9831,16 @@
   },
   {
     "art": "Offset",
+    "drawing": "gamesirG7",
+    "family": "Xbox",
+    "hint": null,
+    "name": "GameSir G7 SE / G7 HE",
+    "product": "10a0",
+    "rating": "Compatible",
+    "vendor": "3537"
+  },
+  {
+    "art": "Offset",
     "drawing": "gamesirG7Pro",
     "family": "Xbox",
     "hint": null,
@@ -9174,8 +9854,38 @@
     "drawing": "gamesirG7Pro",
     "family": "Xbox",
     "hint": null,
+    "name": "GameSir G7 Pro",
+    "product": "10a8",
+    "rating": "Compatible",
+    "vendor": "3537"
+  },
+  {
+    "art": "Offset",
+    "drawing": "gamesirG7Pro",
+    "family": "Xbox",
+    "hint": null,
+    "name": "GameSir G7 Pro 8K",
+    "product": "10b7",
+    "rating": "Compatible",
+    "vendor": "3537"
+  },
+  {
+    "art": "Offset",
+    "drawing": "gamesirG7Pro",
+    "family": "Xbox",
+    "hint": null,
     "name": "GameSir G7 Pro (8K mode)",
     "product": "10b8",
+    "rating": "Compatible",
+    "vendor": "3537"
+  },
+  {
+    "art": "Offset",
+    "drawing": "gamesirG7Pro",
+    "family": "Xbox",
+    "hint": null,
+    "name": "GameSir G7 Pro 8K",
+    "product": "10b9",
     "rating": "Compatible",
     "vendor": "3537"
   },
@@ -9261,11 +9971,41 @@
   },
   {
     "art": "Offset",
-    "drawing": null,
+    "drawing": "gamesirG7Pro",
+    "family": "Xbox",
+    "hint": null,
+    "name": "GameSir G7 Pro",
+    "product": "6700",
+    "rating": "Compatible",
+    "vendor": "3537"
+  },
+  {
+    "art": "Offset",
+    "drawing": "gamesirG7Pro",
+    "family": "Xbox",
+    "hint": null,
+    "name": "GameSir G7 Pro",
+    "product": "6701",
+    "rating": "Compatible",
+    "vendor": "3537"
+  },
+  {
+    "art": "Offset",
+    "drawing": "flydigiDirewolf4",
     "family": "Flydigi",
     "hint": "FlydigiThirdParty",
     "name": "Flydigi Direwolf 4",
     "product": "2414",
+    "rating": "Caveats",
+    "vendor": "37d7"
+  },
+  {
+    "art": "Offset",
+    "drawing": "flydigiDirewolf4",
+    "family": "Flydigi",
+    "hint": "FlydigiThirdParty",
+    "name": "Flydigi Direwolf 4",
+    "product": "2601",
     "rating": "Caveats",
     "vendor": "37d7"
   },
@@ -9276,6 +10016,16 @@
     "hint": null,
     "name": "Flydigi Vader 5S",
     "product": "2801",
+    "rating": "Compatible",
+    "vendor": "37d7"
+  },
+  {
+    "art": "Offset",
+    "drawing": "flydigiVader",
+    "family": "Xbox",
+    "hint": null,
+    "name": "Flydigi Vader 5S Pro",
+    "product": "2815",
     "rating": "Compatible",
     "vendor": "37d7"
   },

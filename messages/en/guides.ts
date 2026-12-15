@@ -247,7 +247,7 @@ const guides = {
    * changes, in English and the translations alike; a translation sets its own only when it changed
    * alone, later (lib/guides.ts takes the newer).
    */
-  updated: "2026-12-09",
+  updated: "2026-12-15",
   names: names as Record<GuideSlug, GuideName>,
 
   /** The page's h1 and link text: "DualSense on PC". */

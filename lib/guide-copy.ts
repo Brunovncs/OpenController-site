@@ -13,7 +13,9 @@ export type GuideSection = { id: string; title: string; body: string[]; drawing?
 type Drawing = { name: string; vendor: string };
 
 const DRAWINGS: Partial<Record<GuideSlug, Record<string, Drawing>>> = {
-  "flydigi-apex": { "apex-2": { name: "Flydigi Apex 2", vendor: "04b4" } },
+  "flydigi-vader": { which: { name: "Flydigi Vader 4 Pro / 5 Pro", vendor: "37d7" } },
+  "flydigi-apex": { which: { name: "Flydigi Apex 5", vendor: "37d7" }, "apex-2": { name: "Flydigi Apex 2", vendor: "04b4" } },
+  "stadia-controller": { "after-stadia": { name: "Google Stadia Controller", vendor: "18d1" } },
 };
 
 export function guideCopy(slug: GuideSlug, lang: Lang): { title: string; description: string; sections: GuideSection[] } | undefined {

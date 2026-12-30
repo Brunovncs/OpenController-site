@@ -7782,6 +7782,26 @@
   {
     "art": "Offset",
     "drawing": null,
+    "family": "Other",
+    "hint": null,
+    "name": "SCUF Valor Pro Wireless (Bluetooth)",
+    "product": "3a17",
+    "rating": "Compatible",
+    "vendor": "1b1c"
+  },
+  {
+    "art": "Offset",
+    "drawing": null,
+    "family": "Xbox",
+    "hint": null,
+    "name": "SCUF Valor Pro Wireless",
+    "product": "3a1b",
+    "rating": "Compatible",
+    "vendor": "1b1c"
+  },
+  {
+    "art": "Offset",
+    "drawing": null,
     "family": "Xbox",
     "hint": null,
     "name": "SCUF Valor Pro",

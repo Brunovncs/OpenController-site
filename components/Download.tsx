@@ -5,7 +5,7 @@ import { ArrowIcon, DownloadIcon } from "./icons";
 import { t } from "@/lib/i18n-server";
 import { fmt } from "@/lib/text";
 import { AfterDownload } from "./AfterDownload";
-import { FirstRun } from "./FirstRun";
+import { FirstRun, osOf } from "./FirstRun";
 import { LocalLink } from "./LocalLink";
 import { TextLink } from "./TextLink";
 
@@ -35,7 +35,7 @@ export function MissingBuild({ platform, release }: { platform: Platform; releas
 }
 
 function Primary({ platform, release, children }: { platform: Platform; release: Release | null; children?: ReactNode }) {
-  const m = t().home.download;
+  const { download: m, platforms } = t().home;
 
   if (!release) {
     return (
@@ -81,6 +81,7 @@ function Primary({ platform, release, children }: { platform: Platform; release:
       <p className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[12px] text-faint">
         <span>
           {release.version} · {fileKind(asset.name)} · {formatSize(asset.size)}
+          {osOf(platform) === "mac" && ` · ${platforms.mac.title}`}
         </span>
         <span aria-hidden>·</span>
         <LocalLink path={`/changelog#v${release.version}`} className="underline decoration-line-strong underline-offset-4 hover:text-fg">

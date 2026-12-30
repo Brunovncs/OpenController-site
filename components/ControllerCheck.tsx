@@ -400,6 +400,9 @@ export function ControllerCheck({ xbox }: { xbox: Pad }) {
                 <div>
                   <h3 className="text-[26px] font-semibold leading-tight tracking-[-0.025em] sm:text-[30px]">{pad ? gamepadName(pad.id) : ""}</h3>
                   {parsed ? <p className="mt-2 font-mono text-[13px] text-faint">{`${parsed.vendor}:${parsed.product}`}</p> : null}
+                  {pad && pad.mapping !== "standard" ? (
+                    <p className="mt-3 text-[13.5px] leading-relaxed text-faint">{t.mapping}</p>
+                  ) : null}
                   <p className="mt-5 text-[16px] leading-relaxed">
                     {state === "unknown"
                       ? rich(t.unknown, {

@@ -7800,6 +7800,46 @@
     "vendor": "1b1c"
   },
   {
+    "art": "PlayStation",
+    "drawing": null,
+    "family": "DualSense",
+    "hint": null,
+    "name": "SCUF Omega (PS5 mode wired)",
+    "product": "3a27",
+    "rating": "Compatible",
+    "vendor": "1b1c"
+  },
+  {
+    "art": "Offset",
+    "drawing": null,
+    "family": "Xbox",
+    "hint": null,
+    "name": "SCUF Omega (PC mode wired)",
+    "product": "3a28",
+    "rating": "Compatible",
+    "vendor": "1b1c"
+  },
+  {
+    "art": "PlayStation",
+    "drawing": null,
+    "family": "DualSense",
+    "hint": null,
+    "name": "SCUF Omega (PS5 mode with receiver)",
+    "product": "3a29",
+    "rating": "Compatible",
+    "vendor": "1b1c"
+  },
+  {
+    "art": "Offset",
+    "drawing": null,
+    "family": "Xbox",
+    "hint": null,
+    "name": "SCUF Omega (PC mode with receiver)",
+    "product": "3a2a",
+    "rating": "Compatible",
+    "vendor": "1b1c"
+  },
+  {
     "art": "Offset",
     "drawing": null,
     "family": "Xbox",

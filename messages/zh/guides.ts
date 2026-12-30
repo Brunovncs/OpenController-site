@@ -281,12 +281,13 @@ const guides: GuidesMessages = {
     metaTitle: "代码签名政策 | OpenController",
     description: "OpenController 的 Windows 程序和安装程序如何签名，谁来批准每个版本，以及应用会通过网络发送什么。",
     title: "代码签名政策",
-    status: "SignPath Foundation 接受本项目之后的第一个版本开始签名。在此之前安装程序没有签名，每个下载都附有 SHA-256，可以用来核对。",
+    status: "OpenController 于 2026 年 12 月获得 SignPath Foundation 接受。1.0.7 将是第一个签名版本。在此之前，Windows 可能会对安装程序发出警告，每个下载都附有 SHA-256，可以用来核对。",
     sections: [
       { h: "谁来签名", p: "免费代码签名由 <signpath>SignPath.io</signpath> 提供，证书由 <foundation>SignPath Foundation</foundation> 颁发。" },
       { h: "团队", p: "提交与审查：<dev>Brunovncs</dev>。批准：<dev>Brunovncs</dev>。" },
-      { h: "签名的内容", p: "发布工作流从 <repo>GitHub 仓库</repo>构建的 Windows 程序和安装程序，每个带标签的版本都会签名。每一次签名请求都由人工批准。" },
-      { h: "隐私", p: "窗口会向 GitHub 查询是否有新版本（“设置”中的“检查更新”，默认开启），并在你选择更新时从 GitHub 下载。驱动只在你安装时才从它们的 GitHub 发布页下载，报告只有在你发送时才会到达本站。除此之外，没有任何内容离开电脑。" },
+      { h: "签名的内容", p: "每个版本的 Windows 程序和安装程序。GitHub 从<repo>公开的源代码</repo>构建它们，签名之前由我亲自逐一批准。" },
+      { h: "如何核对", p: "对于已签名的版本，右键点击安装程序，打开“属性”，再打开“数字签名”。签名者显示的是 SignPath Foundation，而不是 OpenController。这是正常的：证书属于他们。" },
+      { h: "隐私", p: "应用会向 GitHub 查询是否有新版本，可以在“设置”中关闭。更新和驱动只有在你选择安装时才会下载。报告只有在你发送时才会发出。除此之外，没有任何内容离开你的电脑。" },
     ],
   },
 };

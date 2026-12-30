@@ -292,12 +292,13 @@ const guides: GuidesMessages = {
     metaTitle: "Politique de signature du code | OpenController",
     description: "Comment les programmes et installateurs Windows d'OpenController sont signés, qui approuve chaque version, et ce que l'app envoie sur le réseau.",
     title: "Politique de signature du code",
-    status: "La signature commence avec la première version publiée après que la SignPath Foundation a accepté le projet. D'ici là, les installateurs ne sont pas signés, et chaque téléchargement affiche son SHA-256 pour que tu puisses le vérifier.",
+    status: "La SignPath Foundation a accepté OpenController en décembre 2026. La version 1.0.7 sera la première signée. D'ici là, Windows peut afficher un avertissement sur l'installateur, et chaque téléchargement affiche son SHA-256 pour que tu puisses le vérifier.",
     sections: [
       { h: "Qui signe", p: "Signature du code gratuite fournie par <signpath>SignPath.io</signpath>, certificat de <foundation>SignPath Foundation</foundation>." },
       { h: "Équipe", p: "Commits et relectures : <dev>Brunovncs</dev>. Approbation : <dev>Brunovncs</dev>." },
-      { h: "Ce qui est signé", p: "Les programmes et installateurs Windows que le workflow de publication construit à partir du <repo>dépôt GitHub</repo>, pour chaque version étiquetée. Une personne approuve chaque demande de signature." },
-      { h: "Confidentialité", p: "La fenêtre demande à GitHub s'il existe une nouvelle version (« Settings », « Check for updates », activé par défaut) et la télécharge depuis GitHub quand tu choisis de mettre à jour. Les pilotes sont téléchargés depuis leurs pages de versions sur GitHub seulement quand tu en installes un, et un rapport n'arrive sur ce site que quand tu l'envoies. Rien d'autre ne quitte l'ordinateur." },
+      { h: "Ce qui est signé", p: "Les programmes et installateurs Windows de chaque version. GitHub les construit à partir du <repo>code source public</repo>, et j'approuve chacun moi-même avant sa signature." },
+      { h: "Comment vérifier", p: "Sur une version signée, fais un clic droit sur l'installateur, ouvre Propriétés, puis Signatures numériques. Le signataire affiché est SignPath Foundation, pas OpenController. C'est normal : le certificat est à eux." },
+      { h: "Confidentialité", p: "L'app demande à GitHub s'il existe une nouvelle version, et tu peux désactiver cela dans « Settings ». Les mises à jour et les pilotes ne sont téléchargés que quand tu choisis de les installer. Un rapport n'est envoyé que quand tu l'envoies. Rien d'autre ne quitte ton ordinateur." },
     ],
   },
 };

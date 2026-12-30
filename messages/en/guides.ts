@@ -348,17 +348,18 @@ const guides = {
   },
   codeSigning: {
     /** The day the policy's text last changed, for the sitemap. */
-    updated: "2026-12-11",
+    updated: "2026-12-30",
     metaTitle: "Code signing policy | OpenController",
     description: "How OpenController's Windows programs and installers are signed, who approves each release, and what the app sends over the network.",
     title: "Code signing policy",
     /** Above the policy until SIGNING_LIVE (lib/site.ts) turns on. */
-    status: "Signing starts with the first release after the SignPath Foundation accepts the project. Until then the installers are not signed, and each download lists its SHA-256 so you can check it.",
+    status: "OpenController was accepted by the SignPath Foundation in December 2026. Version 1.0.7 will be the first signed release. Until then, Windows may warn you about the installer, and every download lists its SHA-256 so you can check it.",
     sections: [
       { h: "Who signs", p: "Free code signing provided by <signpath>SignPath.io</signpath>, certificate by <foundation>SignPath Foundation</foundation>." },
       { h: "Team", p: "Committers and reviewers: <dev>Brunovncs</dev>. Approvers: <dev>Brunovncs</dev>." },
-      { h: "What is signed", p: "The Windows programs and installers that the release workflow builds from the <repo>GitHub repository</repo>, for each tagged version. A person approves every signing request." },
-      { h: "Privacy", p: "The window asks GitHub whether there is a new version (Settings, Check for updates, on by default), and downloads it from GitHub when you choose to update. Drivers are downloaded from their GitHub releases only when you install one, and a report reaches this site only when you send it. Nothing else leaves the computer." },
+      { h: "What is signed", p: "The Windows programs and installers of every release. GitHub builds them from the <repo>public source code</repo>, and I approve each one myself before it is signed." },
+      { h: "How to check", p: "On a signed version, right-click the installer, open Properties, then Digital Signatures. You will see SignPath Foundation as the signer, not OpenController. That is expected: the certificate belongs to them." },
+      { h: "Privacy", p: "The app checks GitHub for new versions, and you can turn that off in Settings. Updates and drivers are downloaded only when you choose to install them. A report is sent only when you send it. Nothing else leaves your computer." },
     ],
   },
 };

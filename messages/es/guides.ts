@@ -285,12 +285,13 @@ const guides: GuidesMessages = {
     metaTitle: "Política de firma de código | OpenController",
     description: "Cómo se firman los programas e instaladores de OpenController para Windows, quién aprueba cada versión y qué envía la app por la red.",
     title: "Política de firma de código",
-    status: "La firma empieza con la primera versión publicada después de que la SignPath Foundation acepte el proyecto. Hasta entonces los instaladores no están firmados, y cada descarga muestra su SHA-256 para que puedas comprobarla.",
+    status: "La SignPath Foundation aceptó OpenController en diciembre de 2026. La versión 1.0.7 será la primera firmada. Hasta entonces, Windows puede mostrar un aviso sobre el instalador, y cada descarga muestra su SHA-256 para que puedas comprobarla.",
     sections: [
       { h: "Quién firma", p: "Firma de código gratuita proporcionada por <signpath>SignPath.io</signpath>, con certificado de <foundation>SignPath Foundation</foundation>." },
       { h: "Equipo", p: "Quien hace commits y revisa: <dev>Brunovncs</dev>. Quien aprueba: <dev>Brunovncs</dev>." },
-      { h: "Qué se firma", p: "Los programas e instaladores para Windows que el workflow de publicación genera a partir del <repo>repositorio de GitHub</repo>, en cada versión etiquetada. Una persona aprueba cada solicitud de firma." },
-      { h: "Privacidad", p: "La ventana pregunta a GitHub si hay una versión nueva (\"Settings\", \"Check for updates\", activado por defecto) y la descarga de GitHub cuando eliges actualizar. Los drivers se descargan de sus páginas de versiones en GitHub solo cuando instalas uno, y un informe solo llega a este sitio cuando lo envías. Nada más sale del ordenador." },
+      { h: "Qué se firma", p: "Los programas e instaladores para Windows de cada versión. GitHub los genera a partir del <repo>código fuente público</repo>, y yo mismo apruebo cada uno antes de que se firme." },
+      { h: "Cómo comprobarlo", p: "En una versión firmada, haz clic derecho en el instalador, abre Propiedades y luego Firmas digitales. Como firmante verás SignPath Foundation, no OpenController. Es lo normal: el certificado es suyo." },
+      { h: "Privacidad", p: "La app consulta GitHub para ver si hay una versión nueva, y puedes desactivarlo en \"Settings\". Las actualizaciones y los drivers solo se descargan cuando eliges instalarlos. Un informe solo se envía cuando tú lo envías. Nada más sale de tu ordenador." },
     ],
   },
 };

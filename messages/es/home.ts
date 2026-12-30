@@ -180,7 +180,7 @@ const home: HomeMessages = {
       {
         id: "dataReports",
         q: "¿Envía algún dato mío?",
-        a: "Nada sobre ti: sin cuenta, sin rastreo. Al abrir la ventana, y cada pocas horas mientras sigue abierta, consulta GitHub para ver si hay una versión nueva, algo que puedes desactivar en \"Settings\", en \"Check for updates\". En Windows también descarga las actualizaciones y los drivers que decidas instalar. \"Report a problem\" envía solo los datos técnicos de ese mando, y puedes leerlos antes de enviarlos.",
+        a: "Nada sobre ti: sin cuenta, sin rastreo. Al abrir la ventana, y cada pocas horas mientras sigue abierta, consulta GitHub para ver si hay una versión nueva, algo que puedes desactivar en \"Settings\", en \"Check for updates\". En Windows también descarga las actualizaciones y los drivers que decidas instalar. \"Report a problem\" envía solo datos técnicos: los de ese mando, los modelos de los demás conectados, la versión de tu sistema y qué programas que usan mandos están abiertos, como Steam. Puedes leerlo todo antes de enviarlo.",
       },
       {
         id: "languages",

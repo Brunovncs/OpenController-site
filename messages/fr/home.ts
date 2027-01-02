@@ -138,6 +138,7 @@ const home: HomeMessages = {
     verify: "Vérifie le fichier avec <c>{cmd}</c>",
     smartscreen: "L'app n'est pas encore signée, donc la première fois Windows peut afficher « Windows a protégé votre ordinateur » : clique sur Informations complémentaires, puis sur Exécuter quand même.",
     winget: "Ou dans un terminal : <c>{cmd}</c>",
+    wingetVersion: "Pour l'instant, cela installe la version {version}.",
     soon: "bientôt",
     copyCommand: "Copier la commande",
     release: "Version {version} sur GitHub",

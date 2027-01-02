@@ -138,6 +138,7 @@ const home: HomeMessages = {
     verify: "可用 <c>{cmd}</c> 校验文件",
     smartscreen: "应用还没有签名，所以第一次运行时 Windows 可能显示“Windows 已保护你的电脑”：点击“更多信息”，再点击“仍要运行”。",
     winget: "也可以在终端中运行：<c>{cmd}</c>",
+    wingetVersion: "目前安装的是 {version} 版本。",
     soon: "即将推出",
     copyCommand: "复制命令",
     release: "GitHub 上的 {version} 版本",

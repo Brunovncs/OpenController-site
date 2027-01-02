@@ -138,6 +138,7 @@ const home: HomeMessages = {
     verify: "<c>{cmd}</c> でファイルを確認できます",
     smartscreen: "アプリはまだ署名されていないため、初回はWindowsが「WindowsによってPCが保護されました」と表示することがあります。「詳細情報」をクリックし、「実行」を押してください。",
     winget: "ターミナルからも：<c>{cmd}</c>",
+    wingetVersion: "現在インストールされるのはバージョン {version} です。",
     soon: "近日対応",
     copyCommand: "コマンドをコピー",
     release: "GitHubのリリース {version}",

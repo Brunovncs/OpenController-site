@@ -141,6 +141,8 @@ const home = {
     smartscreen: "The app isn't signed yet, so Windows may say “Windows protected your PC” the first time: click More info, then Run anyway.",
     // {cmd} is the winget command, in <c>.
     winget: "Or in a terminal: <c>{cmd}</c>",
+    // Beside that command while winget has an older version than the last release.
+    wingetVersion: "For now, this installs version {version}.",
     soon: "coming soon",
     copyCommand: "Copy command",
     release: "Release {version} on GitHub",
